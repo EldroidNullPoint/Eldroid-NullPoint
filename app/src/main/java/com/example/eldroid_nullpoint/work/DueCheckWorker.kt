@@ -12,10 +12,10 @@ import androidx.work.Worker
 import androidx.work.WorkerParameters
 import com.example.eldroid_nullpoint.model.AppNotification
 import com.example.eldroid_nullpoint.model.Equipment
-import com.example.eldroid_nullpoint.util.LoanPolicy
-import com.example.eldroid_nullpoint.util.NotificationPrefs
+import com.example.eldroid_nullpoint.data.LoanPolicy
+import com.example.eldroid_nullpoint.prefs.NotificationPrefs
+import com.example.eldroid_nullpoint.data.SmartDockRepository
 import com.example.eldroid_nullpoint.util.Notifier
-import com.example.eldroid_nullpoint.util.SmartDockRepository
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore

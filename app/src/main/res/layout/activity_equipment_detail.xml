@@ -157,6 +157,75 @@
         </LinearLayout>
 
         <!-- ============ Borrow / Return / Extension actions ============ -->
+        <!--
+            The RFID gate overlay (rfidGateOverlay) is always shown at a fixed
+            minimum height. When locked it covers the entire action card and
+            swallows all touch events so the buttons are unreachable.
+            When unlocked (presenter calls showRfidGate(false)) the overlay
+            disappears and the buttons become interactive.
+        -->
+
+        <!-- Gate overlay — always rendered at fixed height, sits on top via elevation -->
+        <LinearLayout
+            android:id="@+id/rfidGateOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:minHeight="160dp"
+            android:background="@drawable/bg_card_muted"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="4dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:visibility="visible">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_rfid"
+                app:tint="@color/brand_dark_green" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="@string/rfid_gate_title"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="@string/rfid_gate_subtitle"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <!-- Optional link to Rules and Regulations -->
+            <TextView
+                android:id="@+id/tvRulesLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:padding="4dp"
+                android:text="@string/rfid_gate_rules_link"
+                android:textColor="@color/brand_dark_green"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Action area — sits below the gate in normal flow.
+             When the gate is hidden (unlocked) this area is fully interactive. -->
         <LinearLayout
             android:id="@+id/actionArea"
             android:layout_width="match_parent"

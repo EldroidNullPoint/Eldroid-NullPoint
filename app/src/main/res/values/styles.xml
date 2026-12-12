@@ -27,6 +27,18 @@
         <item name="cornerSize">18dp</item>
     </style>
 
+    <!--
+        Full-width hero image on confirmation screens.
+        Rounds only the bottom two corners so it bleeds to screen edges at the top.
+    -->
+    <style name="HeroImageShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeBottomLeft">24dp</item>
+        <item name="cornerSizeBottomRight">24dp</item>
+        <item name="cornerSizeTopLeft">0dp</item>
+        <item name="cornerSizeTopRight">0dp</item>
+    </style>
+
     <!-- Label / value pair on the equipment detail screen. -->
     <style name="DetailRow">
         <item name="android:layout_width">match_parent</item>

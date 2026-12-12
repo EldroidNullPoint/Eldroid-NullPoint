@@ -388,6 +388,25 @@
                                 tools:text="Sep 10, 3:12 PM" />
                         </LinearLayout>
                     </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCurrentExtend"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="16dp"
+                        android:elevation="0dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/btn_extend_time"
+                        android:textAllCaps="false"
+                        android:textColor="@color/brand_dark_green"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="23dp"
+                        app:rippleColor="@color/brand_green_light"
+                        app:strokeColor="@color/brand_green"
+                        app:strokeWidth="2dp" />
                 </LinearLayout>
 
                 <!-- Nothing borrowed empty state -->
@@ -507,32 +526,6 @@
                         android:text="@string/empty_equipment"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
-
-                    <FrameLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp">
-
-                        <Button
-                            android:id="@+id/btnSeedEquipment"
-                            android:layout_width="match_parent"
-                            android:layout_height="48dp"
-                            android:background="@drawable/selector_button_primary"
-                            android:elevation="0dp"
-                            android:text="@string/btn_seed_equipment"
-                            android:textAllCaps="false"
-                            android:textColor="@color/white"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ProgressBar
-                            android:id="@+id/progressSeed"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_gravity="center"
-                            android:indeterminateTint="@color/white"
-                            android:visibility="gone" />
-                    </FrameLayout>
                 </LinearLayout>
 
                 <!-- == Recent activity == -->

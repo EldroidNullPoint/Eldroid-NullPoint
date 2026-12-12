@@ -10,7 +10,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.example.eldroid_nullpoint.EquipmentDetailActivity
+import com.example.eldroid_nullpoint.ui.equipment.EquipmentDetailActivity
 import com.example.eldroid_nullpoint.R
 import com.example.eldroid_nullpoint.model.AppNotification
 

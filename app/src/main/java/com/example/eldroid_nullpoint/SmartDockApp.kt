@@ -1,12 +1,38 @@
 package com.example.eldroid_nullpoint
 
+import android.app.Activity
 import android.app.Application
+import android.os.Bundle
+import com.example.eldroid_nullpoint.util.MaintenanceManager
+import com.example.eldroid_nullpoint.util.RfidSessionManager
+import com.example.eldroid_nullpoint.util.UserWarningManager
 
 /** Application class — entry point for app-level initialisation. */
 class SmartDockApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // Add any future app-level setup here (analytics, DI graph, etc.)
+        MaintenanceManager.start()
+        RfidSessionManager.start(this)
+        UserWarningManager.start(this)
+        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
+            override fun onActivityResumed(activity: Activity) {
+                MaintenanceManager.attach(activity)
+                RfidSessionManager.attach(activity)
+                UserWarningManager.attach(activity)
+            }
+
+            override fun onActivityDestroyed(activity: Activity) {
+                MaintenanceManager.detach(activity)
+                RfidSessionManager.detach(activity)
+                UserWarningManager.detach(activity)
+            }
+
+            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
+            override fun onActivityStarted(activity: Activity) = Unit
+            override fun onActivityPaused(activity: Activity) = Unit
+            override fun onActivityStopped(activity: Activity) = Unit
+            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+        })
     }
 }

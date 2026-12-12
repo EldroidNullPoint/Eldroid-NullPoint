@@ -45,27 +45,31 @@ data class User(
 
     /** True when the account is fully active and RFID is assigned and active. */
     val canBorrow: Boolean
-        get() = accountStatus == ACCOUNT_ACTIVE && rfidStatus == RFID_ACTIVE
+        get() = accountStatus.equals(ACCOUNT_ACTIVE, ignoreCase = true) &&
+                rfidStatus.equals(RFID_ACTIVE, ignoreCase = true)
 
     /** True when the borrower may still return equipment (even if suspended). */
     val canReturn: Boolean
-        get() = accountStatus != ACCOUNT_REJECTED
+        get() = !accountStatus.equals(ACCOUNT_REJECTED, ignoreCase = true)
 
     companion object {
+        // Canonical enum values shared with Firestore rules and the Web admin.
+        // Keep these UPPERCASE; see DATA_CONTRACT.md.
+
         // ── Account status constants (spec §2) ────────────────────
-        const val ACCOUNT_PENDING  = "pending_verification"
-        const val ACCOUNT_APPROVED_NO_RFID = "approved_no_rfid"
-        const val ACCOUNT_ACTIVE   = "active"
-        const val ACCOUNT_REJECTED = "rejected"
-        const val ACCOUNT_SUSPENDED = "suspended"
-        const val ACCOUNT_OVERDUE_RESTRICTED = "overdue_restricted"
-        const val ACCOUNT_INACTIVE = "inactive"
+        const val ACCOUNT_PENDING  = "REGISTERED_PENDING_VERIFICATION"
+        const val ACCOUNT_APPROVED_NO_RFID = "APPROVED_NO_RFID"
+        const val ACCOUNT_ACTIVE   = "ACTIVE"
+        const val ACCOUNT_REJECTED = "REJECTED"
+        const val ACCOUNT_SUSPENDED = "SUSPENDED"
+        const val ACCOUNT_OVERDUE_RESTRICTED = "OVERDUE_RESTRICTED"
+        const val ACCOUNT_INACTIVE = "INACTIVE"
 
         // ── RFID status constants (spec §4) ────────────────────────
-        const val RFID_NOT_ISSUED  = "not_issued"
-        const val RFID_ACTIVE      = "active"
-        const val RFID_DISABLED    = "disabled"
-        const val RFID_LOST        = "lost"
-        const val RFID_REPLACEMENT_REQUIRED = "replacement_required"
+        const val RFID_NOT_ISSUED  = "NONE"
+        const val RFID_ACTIVE      = "ACTIVE"
+        const val RFID_DISABLED    = "DISABLED"
+        const val RFID_LOST        = "LOST"
+        const val RFID_REPLACEMENT_REQUIRED = "REPLACED"
     }
 }

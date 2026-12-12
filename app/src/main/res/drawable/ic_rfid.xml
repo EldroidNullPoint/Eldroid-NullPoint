@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!--
+        RFID / NFC tap icon.
+        Represents a contactless card tap — used in the RFID gate overlay on the
+        Equipment Detail screen to indicate the user must tap their card at the tower.
+    -->
+
+    <!-- Card body -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M2,7 C2,5.895 2.895,5 4,5 L14,5 C15.105,5 16,5.895 16,7 L16,17 C16,18.105 15.105,19 14,19 L4,19 C2.895,19 2,18.105 2,17 Z"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8" />
+
+    <!-- Magnetic stripe / chip indicator line -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M2,9 L16,9"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8" />
+
+    <!-- NFC signal arcs (right side of card) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18.5,9.5 A3.5,3.5 0 0 1 18.5,14.5"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M20.5,7.5 A6,6 0 0 1 20.5,16.5"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+</vector>

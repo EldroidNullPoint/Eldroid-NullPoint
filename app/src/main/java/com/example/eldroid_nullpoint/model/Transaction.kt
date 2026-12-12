@@ -16,6 +16,10 @@ data class Transaction(
     val boxNumber: Int = 0,
     /** "borrow", "return", "overdue" or "alert". */
     val type: String = "",
+    /** "COMPLETED", "ALERT", "OVERDUE", etc. Empty on legacy rows. */
+    val status: String = "",
+    /** "tower", "web", "android" when present. */
+    val source: String = "",
     /** Unix epoch millis. */
     val timestamp: Long = 0L,
     /** Original due time when the loan was created. Unix epoch millis, 0 for return records. */
@@ -42,6 +46,8 @@ data class Transaction(
             equipmentName = doc.getString("equipmentName").orEmpty(),
             boxNumber     = (doc.get("boxNumber") as? Number)?.toInt() ?: 0,
             type          = doc.getString("type").orEmpty(),
+            status        = doc.getString("status").orEmpty(),
+            source        = doc.getString("source").orEmpty(),
             timestamp     = (doc.get("timestamp") as? Number)?.toLong() ?: 0L,
             originalDueAt = (doc.get("originalDueAt") as? Number)?.toLong() ?: 0L,
             currentDueAt  = (doc.get("currentDueAt") as? Number)?.toLong() ?: 0L,
