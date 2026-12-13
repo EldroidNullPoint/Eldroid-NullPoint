@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.Eldroid_NullPoint" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.Eldroid_NullPoint" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/brand_dark_green</item>
         <item name="colorPrimaryDark">@color/brand_dark_green</item>
         <item name="colorOnPrimary">@color/white</item>

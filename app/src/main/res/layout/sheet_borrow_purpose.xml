@@ -14,7 +14,7 @@
     android:paddingHorizontal="24dp"
     android:paddingTop="8dp"
     android:paddingBottom="32dp"
-    android:background="@color/white">
+    android:background="@drawable/bg_sheet_top_rounded">
 
     <!-- Drag handle -->
     <View
@@ -99,7 +99,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="20dp"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        app:boxCornerRadiusBottomEnd="16dp"
+        app:boxCornerRadiusBottomStart="16dp"
+        app:boxCornerRadiusTopEnd="16dp"
+        app:boxCornerRadiusTopStart="16dp"
+        app:boxStrokeColor="@color/brand_green"
+        app:hintTextColor="@color/brand_green"
+        app:cursorColor="@color/brand_green">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etPurpose"

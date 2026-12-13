@@ -21,11 +21,11 @@
 
         <ImageView
             android:id="@+id/ivBack"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/cd_back"
-            android:padding="7dp"
+            android:padding="12dp"
             android:src="@drawable/ic_back" />
 
         <TextView
