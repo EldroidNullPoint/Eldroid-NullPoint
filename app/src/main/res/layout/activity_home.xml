@@ -348,10 +348,10 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:alpha="0.6"
+                                android:alpha="0.8"
                                 android:text="@string/label_borrowed_at"
                                 android:textColor="@color/white"
-                                android:textSize="11sp"
+                                android:textSize="12sp"
                                 android:textAllCaps="true" />
 
                             <TextView
@@ -373,10 +373,10 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:alpha="0.6"
+                                android:alpha="0.8"
                                 android:text="@string/label_due_at"
                                 android:textColor="@color/white"
-                                android:textSize="11sp"
+                                android:textSize="12sp"
                                 android:textAllCaps="true" />
 
                             <TextView

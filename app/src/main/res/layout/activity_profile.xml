@@ -4,6 +4,7 @@
     (Change password, Log out) that used to live in the dashboard header.
 -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -23,6 +24,7 @@
             android:id="@+id/ivBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
+            android:layout_marginStart="-6dp"
             android:layout_marginBottom="6dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@null"
@@ -307,6 +309,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:background="@drawable/selector_button_primary"
+                    app:backgroundTint="@null"
                     android:elevation="0dp"
                     android:text="@string/btn_save_profile"
                     android:textAllCaps="false"
