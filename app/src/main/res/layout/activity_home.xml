@@ -60,89 +60,96 @@
                 android:layout_marginBottom="8dp" />
 
             <!-- ============ Header / greeting ============ -->
+            <!-- Actions sit on a row of their own so the greeting gets the full width. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:background="@drawable/bg_header_greeting"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="24dp">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvGreeting"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-medium"
-                        android:textColor="@color/text_primary"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
-                        tools:text="Good morning, Bryce" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/tvSubtitle"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/dashboard_subtitle"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="@color/brand_green"
                         android:textSize="13sp" />
-                </LinearLayout>
-
-                <ImageView
-                    android:id="@+id/ivRefresh"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/action_refresh"
-                    android:padding="10dp"
-                    android:src="@drawable/ic_refresh" />
-
-                <FrameLayout
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="2dp">
 
                     <ImageView
-                        android:id="@+id/ivNotifications"
+                        android:id="@+id/ivRefresh"
                         android:layout_width="44dp"
                         android:layout_height="44dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/action_notifications"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_icon_circle_white"
+                        android:contentDescription="@string/action_refresh"
                         android:padding="10dp"
-                        android:src="@drawable/ic_bell"
+                        android:src="@drawable/ic_refresh" />
+
+                    <FrameLayout
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="8dp">
+
+                        <ImageView
+                            android:id="@+id/ivNotifications"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_icon_circle_white"
+                            android:contentDescription="@string/action_notifications"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_bell"
+                            app:tint="@color/brand_dark_green" />
+
+                        <TextView
+                            android:id="@+id/tvUnreadBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="18dp"
+                            android:layout_gravity="top|end"
+                            android:background="@drawable/bg_badge"
+                            android:gravity="center"
+                            android:minWidth="18dp"
+                            android:paddingHorizontal="4dp"
+                            android:textColor="@color/white"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            tools:text="2"
+                            tools:visibility="visible" />
+                    </FrameLayout>
+
+                    <ImageView
+                        android:id="@+id/ivProfile"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_icon_circle_white"
+                        android:contentDescription="@string/action_profile"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_person"
                         app:tint="@color/brand_dark_green" />
+                </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvUnreadBadge"
-                        android:layout_width="wrap_content"
-                        android:layout_height="18dp"
-                        android:layout_gravity="top|end"
-                        android:background="@drawable/bg_badge"
-                        android:gravity="center"
-                        android:minWidth="18dp"
-                        android:paddingHorizontal="4dp"
-                        android:textColor="@color/white"
-                        android:textSize="10sp"
-                        android:textStyle="bold"
-                        android:visibility="gone"
-                        tools:text="2"
-                        tools:visibility="visible" />
-                </FrameLayout>
-
-                <ImageView
-                    android:id="@+id/ivProfile"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="2dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/action_profile"
-                    android:padding="10dp"
-                    android:src="@drawable/ic_person"
-                    app:tint="@color/brand_dark_green" />
+                <TextView
+                    android:id="@+id/tvGreeting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/brand_dark_green"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    tools:text="Good afternoon, Bryce" />
             </LinearLayout>
 
             <!-- ============ Error state ============ -->
