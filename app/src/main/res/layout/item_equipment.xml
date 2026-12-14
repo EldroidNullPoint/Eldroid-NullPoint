@@ -59,6 +59,19 @@
             tools:text="Box 1  ·  Audio Visual" />
 
         <TextView
+            android:id="@+id/tvEquipmentStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_pill_available"
+            android:paddingHorizontal="11dp"
+            android:paddingVertical="5dp"
+            android:textColor="@color/brand_dark_green"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            tools:text="Available" />
+
+        <TextView
             android:id="@+id/tvEquipmentDue"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -71,18 +84,5 @@
             android:visibility="gone"
             tools:text="Sep 10, 3:12 PM  ·  Due in 3h 20m" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvEquipmentStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:background="@drawable/bg_pill_available"
-        android:paddingHorizontal="11dp"
-        android:paddingVertical="5dp"
-        android:textColor="@color/brand_dark_green"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        tools:text="Available" />
 
 </LinearLayout>

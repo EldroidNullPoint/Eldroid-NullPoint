@@ -295,7 +295,9 @@
                     android:id="@+id/switchReminders"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp" />
+                    android:layout_marginStart="12dp"
+                    app:thumbTint="@color/switch_thumb"
+                    app:trackTint="@color/switch_track" />
             </LinearLayout>
 
             <!-- ============ Save ============ -->
@@ -386,7 +388,7 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_alert" />
+                    android:src="@drawable/ic_document" />
 
                 <TextView
                     android:layout_width="0dp"
