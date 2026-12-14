@@ -180,12 +180,20 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxCornerRadiusBottomEnd="16dp"
+                app:boxCornerRadiusBottomStart="16dp"
+                app:boxCornerRadiusTopEnd="16dp"
+                app:boxCornerRadiusTopStart="16dp"
+                app:boxStrokeColor="@color/brand_green"
+                app:cursorColor="@color/brand_green"
+                app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etReason"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="top|start"
                     android:hint="@string/extension_reason_hint"
                     android:inputType="textMultiLine|textCapSentences"
                     android:lines="3"
@@ -237,7 +245,7 @@
                 android:background="@drawable/bg_card_muted"
                 android:lineSpacingExtra="3dp"
                 android:padding="14dp"
-                android:text="@string/extension_pending_notice"
+                android:text="@string/extension_due_unchanged_note"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>

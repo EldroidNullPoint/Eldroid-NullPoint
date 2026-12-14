@@ -291,7 +291,8 @@
                 android:textColor="@color/brand_dark_green"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                android:visibility="gone" />
+                android:visibility="gone"
+                app:backgroundTint="@null" />
 
             <TextView
                 android:layout_width="match_parent"

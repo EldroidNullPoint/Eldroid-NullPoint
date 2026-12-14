@@ -63,8 +63,8 @@
     <string name="error_current_password_required">Current password is required</string>
     <string name="error_password_same_as_current">New password must be different from your current password</string>
 
-    <!-- Connectivity / offline state (spec Â§4.5, Â§17.4) -->
-    <string name="offline_banner">You\'re offline â€” showing last known data. Availability may have changed.</string>
+    <!-- Connectivity / offline state (spec §4.5, §17.4) -->
+    <string name="offline_banner">You\'re offline — showing last known data. Availability may have changed.</string>
     <string name="last_updated">Last updated %1$s</string>
     <string name="status_unavailable">Temporarily Unavailable</string>
     <string name="detail_hint_unavailable_maintenance">This item is temporarily unavailable. Please check back later or contact the equipment room administrator.</string>
@@ -72,7 +72,7 @@
     <string name="error_offline_action">You\'re offline. Connect to the internet to borrow or return equipment.</string>
     <string name="error_contact_admin">Borrowing unavailable. Please contact the administrator.</string>
 
-    <!-- Account / RFID status banners (spec Â§3, Â§4, Â§35) -->
+    <!-- Account / RFID status banners (spec §3, §4, §35) -->
     <string name="account_status_pending">Account created. Borrower access is awaiting administrator verification.</string>
     <string name="account_status_approved_no_rfid">Account approved. RFID card issuance required before borrowing at the tower.</string>
     <string name="account_status_suspended">Your account has been suspended. Please contact the administrator.</string>
@@ -91,7 +91,7 @@
     <string name="incident_box_restricted">This box is temporarily unavailable. Please contact the administrator.</string>
     <string name="incident_system_offline">SmartDock is temporarily unable to verify this transaction. Please try again later or contact the administrator.</string>
 
-    <!-- Profile RFID status labels (spec Â§4) -->
+    <!-- Profile RFID status labels (spec §4) -->
     <string name="rfid_status_not_issued">RFID Not Yet Issued</string>
     <string name="rfid_status_active">RFID Active</string>
     <string name="rfid_status_disabled">RFID Disabled</string>
@@ -99,13 +99,14 @@
     <string name="rfid_status_replacement">RFID Replacement Required</string>
     <!-- Account status label for profile screen -->
     <string name="account_label_pending">Pending Verification</string>
-    <string name="account_label_approved_no_rfid">Approved â€” RFID Required</string>
+    <string name="account_label_approved_no_rfid">Approved — RFID Required</string>
     <string name="account_label_active">Active</string>
     <string name="account_label_suspended">Suspended</string>
     <string name="account_label_overdue_restricted">Overdue Restricted</string>
     <string name="account_label_rejected">Rejected</string>
-    <!-- Extension request screen (spec Â§15) -->
+    <!-- Extension request screen (spec §15) -->
     <string name="title_extension_request">Request Extension</string>
+    <string name="extension_due_unchanged_note">Your current due time stays the same until an administrator approves your request.</string>
     <string name="extension_pending_notice">Extension request submitted. Your current due time remains unchanged until approved.</string>
     <string name="extension_approved_notice">Extension approved. New due time: %1$s</string>
     <string name="extension_rejected_notice">Extension declined. Original due time remains: %1$s</string>
@@ -168,25 +169,25 @@
     <string name="terms_section_eligibility_body">You must be a currently enrolled student or authorized personnel to register for a SmartDock account. Creating an account does not automatically grant borrowing privileges. Your account must be reviewed and approved by an administrator. An RFID card must be issued and linked to your account before you can borrow equipment at the tower.</string>
 
     <string name="terms_section_account_title">3. Account Responsibilities</string>
-    <string name="terms_section_account_body">You are responsible for:\n\nâ€¢ Providing accurate registration information.\nâ€¢ Keeping your login credentials confidential.\nâ€¢ Not sharing your RFID card with another person.\nâ€¢ Reporting a lost or stolen RFID card to the administrator immediately.\nâ€¢ Ensuring your contact information remains up to date.\n\nThe RFID card identifies you at the tower. You are accountable for all transactions recorded under your card UID.</string>
+    <string name="terms_section_account_body">You are responsible for:\n\n• Providing accurate registration information.\n• Keeping your login credentials confidential.\n• Not sharing your RFID card with another person.\n• Reporting a lost or stolen RFID card to the administrator immediately.\n• Ensuring your contact information remains up to date.\n\nThe RFID card identifies you at the tower. You are accountable for all transactions recorded under your card UID.</string>
 
     <string name="terms_section_borrowing_title">4. Borrowing Rules</string>
-    <string name="terms_section_borrowing_body">â€¢ Borrowing is permitted only during configured operating hours.\nâ€¢ The default loan duration is 1 hour 30 minutes from the time of borrowing.\nâ€¢ You may borrow one item at a time unless the administrator configures otherwise.\nâ€¢ Viewing an item as \'Available\' in the app does not reserve it. Items are allocated on a first-come, first-served basis at the tower.\nâ€¢ You must return the item to its assigned box. Placing an item in the wrong box does not complete a return.\nâ€¢ An overdue item may restrict your ability to borrow new equipment until it is returned.</string>
+    <string name="terms_section_borrowing_body">• Borrowing is permitted only during configured operating hours.\n• The default loan duration is 1 hour 30 minutes from the time of borrowing.\n• You may borrow one item at a time unless the administrator configures otherwise.\n• Viewing an item as \'Available\' in the app does not reserve it. Items are allocated on a first-come, first-served basis at the tower.\n• You must return the item to its assigned box. Placing an item in the wrong box does not complete a return.\n• An overdue item may restrict your ability to borrow new equipment until it is returned.</string>
 
     <string name="terms_section_overdue_title">5. Overdue Items</string>
-    <string name="terms_section_overdue_body">If you do not return an item by its due time:\n\nâ€¢ The item will be marked overdue in the system.\nâ€¢ You will receive an overdue notification.\nâ€¢ The administrator will be alerted.\nâ€¢ Your borrowing privileges may be suspended until the item is returned.\nâ€¢ Late returns are still accepted â€” return the item as soon as possible.\n\nIf you need more time, submit an Extension Request before your due time expires. Extension requests require administrator approval and do not automatically extend your loan.</string>
+    <string name="terms_section_overdue_body">If you do not return an item by its due time:\n\n• The item will be marked overdue in the system.\n• You will receive an overdue notification.\n• The administrator will be alerted.\n• Your borrowing privileges may be suspended until the item is returned.\n• Late returns are still accepted — return the item as soon as possible.\n\nIf you need more time, submit an Extension Request before your due time expires. Extension requests require administrator approval and do not automatically extend your loan.</string>
 
     <string name="terms_section_rfid_title">6. RFID Card</string>
-    <string name="terms_section_rfid_body">Your RFID card is issued by the equipment room administrator. It is the physical authentication token that identifies you at the SmartDock tower. You must:\n\nâ€¢ Keep your card safe and in good condition.\nâ€¢ Not lend your card to any other person.\nâ€¢ Report loss or damage immediately so the card can be deactivated and replaced.\n\nAll tower transactions using your card are your responsibility, regardless of who physically presented the card.</string>
+    <string name="terms_section_rfid_body">Your RFID card is issued by the equipment room administrator. It is the physical authentication token that identifies you at the SmartDock tower. You must:\n\n• Keep your card safe and in good condition.\n• Not lend your card to any other person.\n• Report loss or damage immediately so the card can be deactivated and replaced.\n\nAll tower transactions using your card are your responsibility, regardless of who physically presented the card.</string>
 
     <string name="terms_section_care_title">7. Equipment Care</string>
-    <string name="terms_section_care_body">You are responsible for the equipment from the moment you remove it from its box until it is returned and confirmed by the SmartDock sensor.\n\nâ€¢ Handle all equipment with care.\nâ€¢ Do not modify, disassemble, or attempt to repair any equipment.\nâ€¢ Report damage to the administrator on return.\nâ€¢ Lost or damaged equipment may result in replacement charges and account suspension.\n\nThe SmartDock sensor detects box occupancy but cannot verify item identity. Returning the correct item to the correct box is your responsibility.</string>
+    <string name="terms_section_care_body">You are responsible for the equipment from the moment you remove it from its box until it is returned and confirmed by the SmartDock sensor.\n\n• Handle all equipment with care.\n• Do not modify, disassemble, or attempt to repair any equipment.\n• Report damage to the administrator on return.\n• Lost or damaged equipment may result in replacement charges and account suspension.\n\nThe SmartDock sensor detects box occupancy but cannot verify item identity. Returning the correct item to the correct box is your responsibility.</string>
 
     <string name="terms_section_violations_title">8. Violations and Suspension</string>
-    <string name="terms_section_violations_body">The following may result in account suspension or termination:\n\nâ€¢ Removing equipment without a valid RFID session.\nâ€¢ Failing to return overdue equipment after administrator contact.\nâ€¢ Sharing your RFID card.\nâ€¢ Attempting to interfere with the SmartDock hardware or software.\nâ€¢ Providing false information during registration.\nâ€¢ Repeated late returns.\n\nAdministrators may suspend borrowing privileges, require an in-person meeting, or escalate to institutional disciplinary processes where appropriate.</string>
+    <string name="terms_section_violations_body">The following may result in account suspension or termination:\n\n• Removing equipment without a valid RFID session.\n• Failing to return overdue equipment after administrator contact.\n• Sharing your RFID card.\n• Attempting to interfere with the SmartDock hardware or software.\n• Providing false information during registration.\n• Repeated late returns.\n\nAdministrators may suspend borrowing privileges, require an in-person meeting, or escalate to institutional disciplinary processes where appropriate.</string>
 
     <string name="terms_section_privacy_title">9. Data and Privacy</string>
-    <string name="terms_section_privacy_body">SmartDock records your borrowing activity to manage equipment accountability. This includes your name, email, RFID card reference, borrow times, due times, and return times.\n\nThis data is:\nâ€¢ Visible to authorized equipment room administrators.\nâ€¢ Used only for equipment management and accountability.\nâ€¢ Not shared with external parties outside the institution.\n\nYour borrowing history remains attached to your account for the duration of your registration and institutional record-keeping period.</string>
+    <string name="terms_section_privacy_body">SmartDock records your borrowing activity to manage equipment accountability. This includes your name, email, RFID card reference, borrow times, due times, and return times.\n\nThis data is:\n• Visible to authorized equipment room administrators.\n• Used only for equipment management and accountability.\n• Not shared with external parties outside the institution.\n\nYour borrowing history remains attached to your account for the duration of your registration and institutional record-keeping period.</string>
 
     <string name="terms_section_amendments_title">10. Changes to These Terms</string>
     <string name="terms_section_amendments_body">The equipment room administrator may update these terms to reflect changes in operating policy, equipment availability, or institutional requirements. You will be notified of significant changes through the app. Continued use of SmartDock after notification of changes constitutes acceptance of the updated terms.\n\nFor questions about these terms, contact the equipment room administrator directly.</string>
@@ -254,12 +255,12 @@
 
     <!-- Borrow purpose bottom sheet -->
     <string name="sheet_borrow_title">Borrow Equipment</string>
-    <string name="sheet_borrow_box_due">Box %1$d  Â·  Due back in 1 hour 30 minutes</string>
+    <string name="sheet_borrow_box_due">Box %1$d  ·  Due back in 1 hour 30 minutes</string>
     <string name="sheet_borrow_policy_heading">Borrowing rules</string>
-    <string name="sheet_borrow_policy_body">â€¢ Maximum loan time is 1 hour 30 minutes.\nâ€¢ Return to the correct box on time.\nâ€¢ If you need more time, submit an Extension Request before your due time â€” extensions require administrator approval.\nâ€¢ Overdue items restrict your borrowing until returned.</string>
+    <string name="sheet_borrow_policy_body">• Maximum loan time is 1 hour 30 minutes.\n• Return to the correct box on time.\n• If you need more time, submit an Extension Request before your due time — extensions require administrator approval.\n• Overdue items restrict your borrowing until returned.</string>
     <string name="label_purpose">Purpose</string>
     <string name="label_purpose_required">What is this for? *</string>
-    <string name="hint_purpose">e.g. Class presentation, lab activity, recording sessionâ€¦</string>
+    <string name="hint_purpose">e.g. Class presentation, lab activity, recording session…</string>
     <string name="error_purpose_required">Please state what you are borrowing this for.</string>
     <string name="btn_confirm_borrow">Confirm Borrow</string>
 

@@ -181,7 +181,8 @@
             android:text="@string/btn_decline_terms"
             android:textAllCaps="false"
             android:textColor="@color/text_secondary"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            app:backgroundTint="@null" />
     </LinearLayout>
 
 </LinearLayout>
