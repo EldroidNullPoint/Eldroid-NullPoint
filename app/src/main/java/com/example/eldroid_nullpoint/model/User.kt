@@ -1,5 +1,7 @@
 package com.example.eldroid_nullpoint.model
 
+import com.google.firebase.firestore.Exclude
+
 /**
  * Firestore user profile document stored under the "users" collection,
  * keyed by the Firebase Auth uid.
@@ -44,11 +46,15 @@ data class User(
             .joinToString(" ")
 
     /** True when the account is fully active and RFID is assigned and active. */
+    // Derived; not stored. firestore.rules rejects a users/{uid} create with extra keys.
+    @get:Exclude
     val canBorrow: Boolean
         get() = accountStatus.equals(ACCOUNT_ACTIVE, ignoreCase = true) &&
                 rfidStatus.equals(RFID_ACTIVE, ignoreCase = true)
 
     /** True when the borrower may still return equipment (even if suspended). */
+    // Derived; not stored. firestore.rules rejects a users/{uid} create with extra keys.
+    @get:Exclude
     val canReturn: Boolean
         get() = !accountStatus.equals(ACCOUNT_REJECTED, ignoreCase = true)
 
