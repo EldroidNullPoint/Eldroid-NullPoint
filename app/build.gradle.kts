@@ -18,23 +18,36 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // smartdock-signing.jks is intentionally NOT committed (keystores are secrets
+    // and are git-ignored). When the file is present (the SmartDock maintainer
+    // machine, or a teammate who received it privately) builds are signed with
+    // it so the registered SHA-1 matches Firebase. On a fresh clone without the
+    // file we fall back to the standard Android debug keystore so the project
+    // still builds; Google Sign-In then requires adding that machine's debug
+    // SHA-1 to Firebase.
+    val smartdockKeystore = rootProject.file("smartdock-signing.jks")
     signingConfigs {
-        create("smartdock") {
-            storeFile = file("../smartdock-signing.jks")
-            storePassword = "smartdock123"
-            keyAlias = "smartdock"
-            keyPassword = "smartdock123"
+        if (smartdockKeystore.exists()) {
+            create("smartdock") {
+                storeFile = smartdockKeystore
+                storePassword = "smartdock123"
+                keyAlias = "smartdock"
+                keyPassword = "smartdock123"
+            }
         }
     }
 
     buildTypes {
         debug {
-            // Dedicated SmartDock signing key (unique SHA-1 for the new Firebase project)
-            signingConfig = signingConfigs.getByName("smartdock")
+            if (smartdockKeystore.exists()) {
+                signingConfig = signingConfigs.getByName("smartdock")
+            }
         }
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("smartdock")
+            if (smartdockKeystore.exists()) {
+                signingConfig = signingConfigs.getByName("smartdock")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
