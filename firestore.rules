@@ -55,6 +55,12 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Transaction photos captured by the camera service (Admin SDK writes).
+    match /transactionPhotos/{photoId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
     // Camera evidence is written by the monitor's Firebase Admin SDK.
     match /cameraEvents/{eventId} {
       allow read: if isAdmin();
@@ -78,7 +84,8 @@ service cloud.firestore {
           'extension_decision', 'borrower_flagged', 'borrower_unflagged',
           'incident_review', 'equipment_created', 'equipment_updated',
           'equipment_deleted', 'notification_settings_updated',
-          'surveillance_viewed', 'maintenance_toggled'
+          'surveillance_viewed', 'surveillance_downloaded', 'transaction_photo_viewed',
+          'maintenance_toggled', 'report_review'
         ]
         && request.resource.data.targetType is string
         && request.resource.data.targetId is string
@@ -118,6 +125,8 @@ service cloud.firestore {
         );
       }
 
+      // The tower may record wrong-compartment/violation sanctions only. It
+      // can never change a borrower back to ACTIVE (only an admin can do that).
       function deviceWarningOnly() {
         return isDevice()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
@@ -126,15 +135,25 @@ service cloud.firestore {
             'accountStatusReason', 'accountStatusUpdatedAt',
             'blockedReason', 'blockedAt'
           ])
-          && request.resource.data.wrongBoxWarnings is number
-          && request.resource.data.wrongBoxWarnings >= 1
-          && request.resource.data.wrongBoxWarnings <= 3
+          && (
+            !request.resource.data.keys().hasAny(['wrongBoxWarnings'])
+            || (
+              request.resource.data.wrongBoxWarnings is number
+              && request.resource.data.wrongBoxWarnings >= 1
+              && request.resource.data.wrongBoxWarnings <= 3
+            )
+          )
           && (
             request.resource.data.get('accountStatus', '') == resource.data.get('accountStatus', '')
             || (
               request.resource.data.get('accountStatus', '') == 'SUSPENDED'
-              && request.resource.data.wrongBoxWarnings == 3
-              && request.resource.data.get('blockedReason', '') == 'WRONG_BOX_WARNINGS'
+              && request.resource.data.get('blockedReason', '') in [
+                'WRONG_BOX_WARNINGS', 'WRONG_COMPARTMENT_RETURN', 'MULTIPLE_ITEMS_REMOVED', 'MULTIPLE_ITEMS_RETURNED', 'BORROW_LIMIT_REACHED', 'RETURN_WITHOUT_BORROW', 'RETURN_NOT_ALLOWED'
+              ]
+              && request.resource.data.blockedAt is number
+              && request.resource.data.blockedAt > 0
+              && request.resource.data.accountStatusUpdatedAt is number
+              && request.resource.data.accountStatusReason is string
             )
           );
       }
@@ -182,6 +201,19 @@ service cloud.firestore {
             'firstName', 'lastName', 'notificationsEnabled'
           ])
         )
+        // Borrower self-service lost RFID report: may only flip rfidStatus from
+        // ACTIVE to LOST. Cannot touch accountStatus (an existing block stays).
+        || (
+          isMe(userId)
+          && request.resource.data.uid == userId
+          && resource.data.rfidStatus == 'ACTIVE'
+          && request.resource.data.rfidStatus == 'LOST'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'rfidStatus', 'rfidStatusReason', 'rfidStatusUpdatedAt'
+          ])
+          && request.resource.data.get('rfidStatusReason', '') is string
+          && request.resource.data.get('rfidStatusUpdatedAt', 0) is number
+        )
         || (isAdmin() && adminEditableOnly())
         || deviceWarningOnly();
 
@@ -196,8 +228,10 @@ service cloud.firestore {
     }
 
     // ESP32 tower heartbeat (devices/{deviceId}), written by the firmware.
+    // Public read so the borrower app can detect tower power-off/offline even
+    // on the login screen (devices contain no secrets).
     match /devices/{deviceId} {
-      allow read: if isAdmin();
+      allow read: if true;
       allow create, update: if isDevice();
       allow delete: if false;
     }
@@ -213,7 +247,20 @@ service cloud.firestore {
     // to show the remaining seconds.
     match /rfidSessions/{uid} {
       allow read: if isMe(uid) || isAdmin();
-      allow create, update: if isDevice();
+      allow create: if isDevice();
+      // The tower writes the session. The signed-in borrower may only write
+      // the single acknowledgement field when pressing "Confirm Borrow".
+      allow update: if isDevice()
+        || (
+          isMe(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['borrowConfirmedAt', 'borrowPurpose'])
+          && request.resource.data.borrowConfirmedAt is number
+          && request.resource.data.borrowConfirmedAt > 0
+          && (
+            !request.resource.data.keys().hasAny(['borrowPurpose'])
+            || (request.resource.data.borrowPurpose is string && request.resource.data.borrowPurpose.size() <= 300)
+          )
+        );
       allow delete: if false;
     }
 
@@ -260,11 +307,26 @@ service cloud.firestore {
 
       allow read: if isAdmin() || isDevice();
       allow create: if isAdmin() && validCardDocument();
-      allow update: if isAdmin()
-        && validCardDocument()
-        && (
-          resource.data.status != 'ACTIVE'
-          || resource.data.borrowerUid == request.resource.data.borrowerUid
+      allow update: if (isAdmin()
+          && validCardDocument()
+          && (
+            resource.data.status != 'ACTIVE'
+            || resource.data.borrowerUid == request.resource.data.borrowerUid
+          ))
+        // Borrower self-service lost RFID report: only their own ACTIVE card,
+        // only to LOST, and only the deactivation fields may change.
+        || (
+          signedIn()
+          && resource.data.borrowerUid == request.auth.uid
+          && resource.data.status == 'ACTIVE'
+          && request.resource.data.status == 'LOST'
+          && request.resource.data.uid == cardUid
+          && request.resource.data.borrowerUid == resource.data.borrowerUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'disabledAt', 'updatedAt', 'reason'
+          ])
+          && request.resource.data.updatedAt is number
+          && request.resource.data.get('reason', '') is string
         );
       allow delete: if false;
     }
@@ -532,6 +594,43 @@ service cloud.firestore {
         && resource.data.uid == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
         && request.resource.data.read == true;
+
+      allow delete: if false;
+    }
+    // Borrower-submitted incident reports (Report a Happening).
+    // Borrower creates own NEW report only; admin reviews; never deletable.
+    match /userReports/{reportId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.userName is string
+        && request.resource.data.email is string
+        && request.resource.data.category in [
+          'SNATCHED_ITEM', 'WRONG_ATTRIBUTION', 'UNAUTHORIZED_RFID_USE',
+          'WRONG_ITEM_IN_BOX', 'BOX_HARDWARE_ISSUE', 'OTHER'
+        ]
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 10
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.occurredAt is number
+        && request.resource.data.occurredAt <= request.time.toMillis() + 300000
+        && request.resource.data.boxNumber is number
+        && request.resource.data.boxNumber >= 0
+        && request.resource.data.boxNumber <= 4
+        && request.resource.data.status == 'NEW'
+        && request.resource.data.createdAt is number;
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'adminNotes', 'resolution', 'reviewedBy',
+          'reviewedByEmail', 'reviewedAt'
+        ])
+        && request.resource.data.status in ['NEW', 'UNDER_REVIEW', 'RESOLVED', 'DISMISSED']
+        && request.resource.data.get('adminNotes', '') is string
+        && request.resource.data.get('resolution', '') is string
+        && request.resource.data.reviewedBy == request.auth.uid
+        && request.resource.data.reviewedAt is number;
 
       allow delete: if false;
     }

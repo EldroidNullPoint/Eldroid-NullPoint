@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -44,14 +45,36 @@ object RfidSessionManager {
     private var sessionActive = false
     private var correctionWindow = false
     private var expiresAt = 0L
+    // Countdown anchored to elapsedRealtime using the server's own expiresAt vs
+    // updatedAt pair, so a skewed phone/emulator wall clock cannot break it.
+    private var anchorRemainingMs = 0L
+    private var anchorElapsedMs = 0L
+
+    private fun computeRemainingMs(): Long {
+        if (anchorElapsedMs == 0L) return 0L
+        return anchorRemainingMs - (SystemClock.elapsedRealtime() - anchorElapsedMs)
+    }
+
+    private fun setAnchor(expiresEpoch: Long, serverUpdatedAt: Long) {
+        val maxWindow = 120_000L
+        val remaining = when {
+            expiresEpoch > 0L && serverUpdatedAt > 0L -> expiresEpoch - serverUpdatedAt
+            expiresEpoch > 0L -> expiresEpoch - System.currentTimeMillis()
+            else -> DEFAULT_WINDOW_MS
+        }
+        anchorRemainingMs = remaining.coerceIn(0L, maxWindow)
+        anchorElapsedMs = SystemClock.elapsedRealtime()
+        expiresAt = expiresEpoch
+    }
     private var lastSessionId: String? = null
     private var lastShownSecond = -1
     private var endedToastShown = false
+    private var lastRepeatedTapAt = 0L
 
     private val ticker = object : Runnable {
         override fun run() {
             if (!sessionActive) return
-            val remainingMs = expiresAt - System.currentTimeMillis()
+            val remainingMs = computeRemainingMs()
             val seconds = ((remainingMs + 999) / 1000).toInt()
 
             if (remainingMs <= 0) {
@@ -84,7 +107,7 @@ object RfidSessionManager {
     fun attach(activity: Activity) {
         hideBanner()
         currentActivity = WeakReference(activity)
-        if (sessionActive && expiresAt > System.currentTimeMillis()) {
+        if (sessionActive && computeRemainingMs() > 0) {
             showBanner(activity)
         }
     }
@@ -109,14 +132,14 @@ object RfidSessionManager {
     /** Remaining seconds in the current tap/correction window. */
     fun remainingSeconds(): Int {
         if (expiresAt <= 0L) return 0
-        val remainingMs = expiresAt - System.currentTimeMillis()
+        val remainingMs = computeRemainingMs()
         return ((remainingMs + 999) / 1000).toInt().coerceAtLeast(0)
     }
 
     /** Re-show the countdown after a full-screen warning page closes. */
     fun resumeCountdown() {
         if (correctionWindow) return
-        if (expiresAt <= System.currentTimeMillis()) return
+        if (computeRemainingMs() <= 0) return
         sessionActive = true
         lastShownSecond = -1
         handler.removeCallbacks(ticker)
@@ -137,9 +160,34 @@ object RfidSessionManager {
                 val active = data["active"] == true
                 val sessionId = data["sessionId"] as? String ?: ""
                 val expires = (data["expiresAt"] as? Number)?.toLong() ?: 0L
+                val serverUpdatedAt = (data["updatedAt"] as? Number)?.toLong() ?: 0L
                 val correction = data["correction"] == true
+                val repeatedTapAt = (data["repeatedTapAt"] as? Number)?.toLong() ?: 0L
 
-                if (!active || expires <= System.currentTimeMillis()) {
+                // Repeated tap while a transaction is active: the tower does not
+                // restart the timer; just notify the borrower.
+                if (repeatedTapAt > 0L && repeatedTapAt != lastRepeatedTapAt) {
+                    lastRepeatedTapAt = repeatedTapAt
+                    appContext?.let { context ->
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.rfid_repeated_tap_toast),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
+
+                // Post-borrow monitoring (waiting for "Confirm Borrow"): the
+                // tap window is over, so never show the 15-second tap banner.
+                if (data["awaitingConfirmation"] == true) {
+                    if (sessionActive || correctionWindow) endSession(notify = false)
+                    handler.removeCallbacks(ticker)
+                    hideBanner()
+                    return@addSnapshotListener
+                }
+
+                val expiredOnServer = expires > 0L && serverUpdatedAt > 0L && expires <= serverUpdatedAt
+                if (!active || expiredOnServer) {
                     if (sessionId == lastSessionId) {
                         endSession(notify = false)
                     }
@@ -149,7 +197,7 @@ object RfidSessionManager {
                 // Only start a countdown for a fresh tap, not the initial snapshot.
                 if (sessionId == lastSessionId) return@addSnapshotListener
                 lastSessionId = sessionId
-                expiresAt = if (expires > 0L) expires else System.currentTimeMillis() + DEFAULT_WINDOW_MS
+                setAnchor(expires, serverUpdatedAt)
                 lastShownSecond = -1
                 endedToastShown = false
                 correctionWindow = correction
@@ -219,7 +267,7 @@ object RfidSessionManager {
     }
 
     private fun currentSeconds(): Int {
-        val remainingMs = expiresAt - System.currentTimeMillis()
+        val remainingMs = computeRemainingMs()
         return ((remainingMs + 999) / 1000).toInt().coerceAtLeast(0)
     }
 
@@ -245,6 +293,7 @@ object RfidSessionManager {
         sessionRegistration?.remove()
         sessionRegistration = null
         lastSessionId = null
+        lastRepeatedTapAt = 0L
         sessionActive = false
         correctionWindow = false
         expiresAt = 0L

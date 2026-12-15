@@ -1,6 +1,7 @@
 package com.example.eldroid_nullpoint.ui.auth
 
 import com.example.eldroid_nullpoint.model.User
+import com.example.eldroid_nullpoint.ui.warning.BlockedActivity
 import com.example.eldroid_nullpoint.util.AuthErrors
 import com.example.eldroid_nullpoint.util.Validators
 import com.google.firebase.auth.FirebaseAuth
@@ -13,7 +14,12 @@ class LoginPresenter(
     private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
 ) : LoginContract.Presenter {
 
+    // Guards against a second callback navigating after the first result
+    // (e.g. blocked page + late home redirect).
+    private var routed = false
+
     override fun onLoginClicked(email: String, password: String) {
+        routed = false
         view?.clearErrors()
 
         var isValid = true
@@ -39,14 +45,51 @@ class LoginPresenter(
             .addOnCompleteListener { task ->
                 view?.showLoading(false)
                 if (task.isSuccessful) {
-                    view?.navigateToHome()
+                    val uid = task.result?.user?.uid.orEmpty()
+                    routeAfterAuth(uid)
                 } else {
                     view?.showPasswordError(resolveSignInError(task.exception))
                 }
             }
     }
 
+    /**
+     * After credentials succeed, check the borrower profile. A blocked account
+     * is signed out and sent to the blocked page instead of Home.
+     */
+    private fun routeAfterAuth(uid: String) {
+        if (routed) return
+        if (uid.isBlank()) {
+            routed = true
+            view?.navigateToHome()
+            return
+        }
+        // Always read the account status from the server (never a stale cache)
+        // so a freshly reinstated account can log in immediately.
+        firestore.collection("users").document(uid).get(com.google.firebase.firestore.Source.SERVER)
+            .addOnSuccessListener { snapshot ->
+                if (routed) return@addOnSuccessListener
+                routed = true
+                val data = snapshot.data.orEmpty()
+                val accountStatus = data["accountStatus"] as? String ?: ""
+                val blockedReason = data["blockedReason"] as? String ?: ""
+                val statusReason = data["accountStatusReason"] as? String ?: ""
+                if (snapshot.exists() && BlockedActivity.isBlocked(accountStatus, blockedReason)) {
+                    view?.navigateToBlocked(blockedReason.ifBlank { BlockedActivity.REASON_GENERAL }, statusReason)
+                } else {
+                    view?.navigateToHome()
+                }
+            }
+            .addOnFailureListener {
+                // Offline / lookup failure: keep the existing behaviour.
+                if (routed) return@addOnFailureListener
+                routed = true
+                view?.navigateToHome()
+            }
+    }
+
     override fun onGoogleTokenReceived(idToken: String) {
+        routed = false
         val credential = GoogleAuthProvider.getCredential(idToken, null)
         auth.signInWithCredential(credential)
             .addOnCompleteListener { task ->
@@ -101,7 +144,7 @@ class LoginPresenter(
                         }
                 } else {
                     view?.showLoading(false)
-                    view?.navigateToHome()
+                    routeAfterAuth(uid)
                 }
             }
             .addOnFailureListener {

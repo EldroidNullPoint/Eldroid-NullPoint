@@ -10,6 +10,8 @@ import com.example.eldroid_nullpoint.ui.extension.ExtensionRequestActivity
 import com.example.eldroid_nullpoint.ui.home.HomeActivity
 import com.example.eldroid_nullpoint.util.EquipmentImages
 import com.example.eldroid_nullpoint.util.TimeFormat
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 /**
  * FR-05 borrow confirmation receipt. Purely a View — the borrow has already been
@@ -75,7 +77,18 @@ class BorrowConfirmationActivity : AppCompatActivity() {
             binding.rowPurpose.visibility = android.view.View.GONE
         }
 
-        binding.btnConfirmBorrow.setOnClickListener { goHome() }
+        binding.btnConfirmBorrow.setOnClickListener {
+            val purpose = binding.etBorrowPurpose.text?.toString()?.trim().orEmpty()
+            if (purpose.isBlank()) {
+                android.widget.Toast.makeText(
+                    this, R.string.error_purpose_required, android.widget.Toast.LENGTH_LONG
+                ).show()
+                binding.etBorrowPurpose.requestFocus()
+                return@setOnClickListener
+            }
+            acknowledgeBorrowConfirmation(purpose)
+            goHome()
+        }
 
         binding.btnExtendTime.setOnClickListener {
             if (equipmentId.isNotBlank()) {
@@ -90,6 +103,24 @@ class BorrowConfirmationActivity : AppCompatActivity() {
                 )
             }
         }
+    }
+
+    /**
+     * Tells the tower that the borrower has confirmed this borrow. While the
+     * confirmation is pending the tower keeps monitoring the boxes for
+     * additional items removed in the same RFID tap.
+     */
+    private fun acknowledgeBorrowConfirmation(purpose: String) {
+        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val update = mapOf(
+            "borrowConfirmedAt" to System.currentTimeMillis(),
+            "borrowPurpose" to purpose.take(200)
+        )
+        FirebaseFirestore.getInstance()
+            .collection("rfidSessions")
+            .document(uid)
+            .update(update)
+            .addOnFailureListener { /* best-effort; tower monitor times out on its own */ }
     }
 
     private fun goHome() {

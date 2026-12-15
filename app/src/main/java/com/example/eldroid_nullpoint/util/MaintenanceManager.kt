@@ -38,6 +38,9 @@ object MaintenanceManager {
                     ?: "SmartDock is under maintenance. Please try again shortly."
                 maintenanceActivity.get()?.renderMessage()
                 if (enabled) {
+                    // Clear the task so no stale confirmation / violation page
+                    // survives underneath the maintenance gate.
+                    RfidSessionManager.silenceCountdown()
                     currentActivity.get()?.let { show(it) }
                 } else {
                     maintenanceActivity.get()?.finish()
@@ -62,6 +65,8 @@ object MaintenanceManager {
     fun show(activity: Activity) {
         if (activity is MaintenanceActivity || activity.isFinishing) return
         if (maintenanceActivity.get()?.isFinishing == false) return
-        activity.startActivity(Intent(activity, MaintenanceActivity::class.java))
+        val intent = Intent(activity, MaintenanceActivity::class.java)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        activity.startActivity(intent)
     }
 }

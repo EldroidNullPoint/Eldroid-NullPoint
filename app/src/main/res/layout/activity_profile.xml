@@ -231,6 +231,33 @@
                 android:visibility="gone"
                 tools:ignore="MissingConstraints" />
 
+            <Button
+                android:id="@+id/btnReportProblem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_button_outline"
+                android:paddingHorizontal="18dp"
+                android:text="@string/report_problem_button"
+                android:textAllCaps="false"
+                android:textColor="@color/brand_dark_green"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnReportLost"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_button_outline"
+                android:paddingHorizontal="18dp"
+                android:text="@string/report_lost_button"
+                android:textAllCaps="false"
+                android:textColor="@color/error_red"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
             <TextView
                 android:id="@+id/tvRfidError"
                 android:layout_width="wrap_content"

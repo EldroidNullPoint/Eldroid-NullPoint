@@ -84,11 +84,27 @@ class EquipmentAdapter(
             val statusLabel: String
             val pillBackground: Int
             val pillTextColor: Int
+            val underMaintenance = equipment.isUnderMaintenance
+            val root = binding.root
+            root.alpha = if (underMaintenance) 0.5f else 1f
+            binding.tvEquipmentName.paintFlags = if (underMaintenance) {
+                binding.tvEquipmentName.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
+            } else {
+                binding.tvEquipmentName.paintFlags and android.graphics.Paint.STRIKE_THRU_TEXT_FLAG.inv()
+            }
 
             when {
+                // Sensor / LED fault or admin maintenance: greyed + crossed out.
+                underMaintenance -> {
+                    statusLabel = context.getString(R.string.status_under_maintenance)
+                    pillBackground = R.drawable.bg_pill_due_soon
+                    pillTextColor = R.color.warning_amber
+                }
                 // Spec §5.1, §16.6 — admin-set unavailable states shown as
                 // "Temporarily Unavailable" without exposing hardware details.
-                equipment.isUnavailable || equipment.isStale() -> {
+                // (No lastUpdatedAt stale rule: equipment is event-driven now
+                // and tower-offline is handled by the system gate.)
+                equipment.isUnavailable -> {
                     statusLabel = context.getString(R.string.status_unavailable)
                     pillBackground = R.drawable.bg_pill_neutral
                     pillTextColor = R.color.text_secondary
@@ -105,6 +121,11 @@ class EquipmentAdapter(
                 }
                 equipment.isBorrowed -> {
                     statusLabel = context.getString(R.string.status_borrowed)
+                    pillBackground = R.drawable.bg_pill_neutral
+                    pillTextColor = R.color.text_secondary
+                }
+                equipment.isEmpty -> {
+                    statusLabel = context.getString(R.string.status_empty)
                     pillBackground = R.drawable.bg_pill_neutral
                     pillTextColor = R.color.text_secondary
                 }

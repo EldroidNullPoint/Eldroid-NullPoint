@@ -107,6 +107,10 @@
             <TextView style="@style/TermsHeading" android:text="@string/terms_section_privacy_title" />
             <TextView style="@style/TermsBody"    android:text="@string/terms_section_privacy_body" />
 
+            <!-- Section: Transaction photos and CCTV -->
+            <TextView style="@style/TermsHeading" android:text="@string/terms_section_photos_title" />
+            <TextView style="@style/TermsBody"    android:text="@string/terms_section_photos_body" />
+
             <!-- Section: Amendments -->
             <TextView style="@style/TermsHeading" android:text="@string/terms_section_amendments_title" />
             <TextView style="@style/TermsBody"    android:text="@string/terms_section_amendments_body" />

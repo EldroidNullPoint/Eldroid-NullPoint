@@ -211,5 +211,15 @@
             android:textStyle="bold"
             tools:text="Take the item out of Box 2 and place it in Box 1 now." />
 
+        <TextView
+            android:id="@+id/tvSurveillanceNotice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="@string/surveillance_notice"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
     </LinearLayout>
 </ScrollView>

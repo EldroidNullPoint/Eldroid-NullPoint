@@ -68,26 +68,19 @@ object UserWarningManager {
                     return@addSnapshotListener
                 }
 
+                // Account blocks are shown by ViolationManager -> BlockedActivity.
+                // Here we only open the legacy warning page for a new warning.
                 val warningRaised = warningAt > 0L && warningAt > lastWarningAt && box > 0
-                val blockedNow = accountStatus == "SUSPENDED" &&
-                    blockedReason == "WRONG_BOX_WARNINGS"
-                val newlyBlocked = blockedNow && accountStatus != lastAccountStatus
-
-                if (warningRaised || newlyBlocked) {
-                    if (warningRaised) lastWarningAt = warningAt
+                if (warningRaised && accountStatus != "SUSPENDED") {
+                    lastWarningAt = warningAt
                     RfidSessionManager.silenceCountdown()
 
                     val activity = currentActivity.get()
                     if (activity != null && !activity.isFinishing) {
-                        val mode = if (blockedNow) {
-                            WrongBoxWarningActivity.MODE_BLOCKED
-                        } else {
-                            WrongBoxWarningActivity.MODE_WARNING
-                        }
                         activity.startActivity(
                             WrongBoxWarningActivity.intent(
                                 context = activity,
-                                mode = mode,
+                                mode = WrongBoxWarningActivity.MODE_WARNING,
                                 actualBox = box,
                                 expectedBox = expectedBox,
                                 warnings = warningCount.coerceIn(0, 3)
@@ -96,6 +89,8 @@ object UserWarningManager {
                     }
                     // When the app is in the background the warning is still
                     // available from the notification inbox.
+                } else if (warningRaised) {
+                    lastWarningAt = warningAt
                 }
                 lastAccountStatus = accountStatus
             }

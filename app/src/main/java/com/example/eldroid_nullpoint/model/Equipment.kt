@@ -37,17 +37,29 @@ data class Equipment(
     /** Epoch ms of the last tower/box update; 0 when never reported. */
     val lastUpdatedAt: Long = 0L,
     /** True when the tower last reported the item present; null when unknown. */
-    val occupied: Boolean? = null
+    val occupied: Boolean? = null,
+    /** Per-box hardware health mirrored by the tower heartbeat; null when unknown. */
+    val sensorOk: Boolean? = null,
+    val ledOk: Boolean? = null,
+    val hardwareFault: Boolean? = null
 ) {
     val isBorrowed: Boolean get() = status == STATUS_BORROWED
+
+    /** True when the box must be greyed out as "Under Maintenance". */
+    val isUnderMaintenance: Boolean
+        get() = status == STATUS_MAINTENANCE || hardwareFault == true ||
+                sensorOk == false || ledOk == false
 
     /** True when the box reading is too old to trust. */
     fun isStale(now: Long = System.currentTimeMillis()): Boolean =
         lastUpdatedAt > 0L && now - lastUpdatedAt > STALE_AFTER_MS
 
-    /** True only when the item is available and the box reading is fresh. */
+    /** True only when the item is available, physically present, and fresh. */
     fun isBorrowable(now: Long = System.currentTimeMillis()): Boolean =
-        status == STATUS_AVAILABLE && !isStale(now)
+        status == STATUS_AVAILABLE && occupied != false && !isStale(now) && !isUnderMaintenance
+
+    /** True when the tower reports the box as physically empty. */
+    val isEmpty: Boolean get() = occupied == false
 
     /** True when the equipment is in any state that prevents borrowing. */
     val isUnavailable: Boolean
@@ -99,7 +111,10 @@ data class Equipment(
             itemId = doc.getString("itemId").orEmpty(),
             itemTagUid = doc.getString("itemTagUid").orEmpty(),
             lastUpdatedAt = (doc.get("lastUpdatedAt") as? Number)?.toLong() ?: 0L,
-            occupied = doc.getBoolean("occupied")
+            occupied = doc.getBoolean("occupied"),
+            sensorOk = doc.getBoolean("sensorOk"),
+            ledOk = doc.getBoolean("ledOk"),
+            hardwareFault = doc.getBoolean("hardwareFault")
         )
     }
 }

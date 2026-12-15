@@ -83,7 +83,10 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
 
     override fun onStart() {
         super.onStart()
-        if (currentUid.isNotBlank()) presenter.onStart(currentUid)
+        // onCreate can return early (signed out / blocked account) before the
+        // presenter exists; never touch lateinit state in that case.
+        if (currentUid.isBlank() || !::presenter.isInitialized) return
+        presenter.onStart(currentUid)
 
         // Start the IoT event listener so the app auto-detects firmware borrow/return
         // events and navigates to the confirmation screen without any button press.
@@ -91,24 +94,20 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
         IotEventListener.start(
             uid            = currentUid,
             sessionStartMs = sessionStartMs,
-            onBorrow       = { txn, equipment ->
-                runOnUiThread {
-                    RfidSessionManager.silenceCountdown()
-                    val boxNum = txn.boxId.removePrefix("box_").removePrefix("box").toIntOrNull() ?: 0
-                    startActivity(
-                        BorrowConfirmationActivity.intentFromIot(
-                            context    = this,
-                            equipment  = equipment,
-                            boxNumber  = boxNum,
-                            itemName   = equipment?.name ?: txn.boxId,
-                            borrowedAt = txn.timestamp,
-                            dueAt      = txn.dueTime
-                        )
-                    )
-                }
+            onBorrow       = { _, _ ->
+                // The Confirm Borrow receipt is driven by the pending-borrow
+                // state in rfidSessions (handled by ViolationManager), not by
+                // the committed borrow transaction, so a reset tap never shows it.
+                runOnUiThread { RfidSessionManager.silenceCountdown() }
             },
             onReturn       = { txn, equipment ->
                 runOnUiThread {
+                    if (com.example.eldroid_nullpoint.util.ViolationManager.isViolationActive() ||
+                        com.example.eldroid_nullpoint.util.ViolationManager.shouldSuppressReturnConfirmation()) {
+                        // The violation page shows the "thank you for returning
+                        // in the right box" confirmation itself.
+                        return@runOnUiThread
+                    }
                     RfidSessionManager.silenceCountdown()
                     val boxNum = txn.boxId.removePrefix("box_").removePrefix("box").toIntOrNull() ?: 0
                     // Pass borrowedAt from equipment (if available) so duration can be shown
@@ -127,13 +126,13 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
 
     override fun onStop() {
         super.onStop()
-        presenter.onStop()
+        if (::presenter.isInitialized) presenter.onStop()
         IotEventListener.stop()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        presenter.detach()
+        if (::presenter.isInitialized) presenter.detach()
     }
 
     // ---------------------------------------------------------------

@@ -1,4 +1,4 @@
-﻿<resources>
+<resources>
     <string name="app_name">SmartDock</string>
 
     <!-- ============================================================
@@ -76,7 +76,7 @@
     <string name="account_status_pending">Account created. Borrower access is awaiting administrator verification.</string>
     <string name="account_status_approved_no_rfid">Account approved. RFID card issuance required before borrowing at the tower.</string>
     <string name="account_status_suspended">Your account has been suspended. Please contact the administrator.</string>
-    <string name="account_status_overdue_restricted">You have an overdue item. Return it before borrowing again.</string>
+    <string name="account_status_overdue_restricted">Your borrowing period has expired. Please bring the borrowed item directly to the SmartDock administrator\'s office. Your account has been temporarily restricted.</string>
     <string name="account_rfid_disabled">Your RFID card has been disabled. Contact the administrator.</string>
     <string name="account_rfid_lost">Your RFID card has been reported lost. Contact the administrator for a replacement.</string>
     <string name="account_rfid_replacement">RFID card replacement required. Contact the administrator.</string>
@@ -144,7 +144,7 @@
     <string name="blocked_page_subtitle">You reached 3 wrong-box warnings.</string>
     <string name="blocked_page_instruction">Take the item out of Box %1$d and place it in Box %2$d within the remaining time. Then appeal in person at the main office.</string>
     <string name="blocked_action">Close</string>
-    <string name="blocked_generic_body">Your account is blocked after 3 wrong-box warnings. Appeal in person at the main office.</string>
+    <string name="blocked_generic_body">To unblock your account, visit the SmartDock administrator\'s office and bring the item(s) you took.</string>
     <string name="notification_type_warning">Warning</string>
     <string name="extension_duration_30min">+30 minutes</string>
     <string name="extension_duration_60min">+1 hour</string>
@@ -155,10 +155,10 @@
     <!-- Terms and Conditions -->
     <string name="title_terms">SmartDock Borrower Terms</string>
     <string name="terms_effective_date">Effective from the date of account registration.</string>
-    <string name="terms_agree_label">I have read and agree to the SmartDock Borrower Terms and Conditions.</string>
+    <string name="terms_agree_label">I have read and agree to the SmartDock Borrower Terms and Conditions, including transaction photo capture and CCTV monitoring.</string>
     <string name="btn_accept_terms">Accept and Continue</string>
     <string name="btn_decline_terms">Decline</string>
-    <string name="btn_view_terms">View Terms &amp; Conditions</string>
+    <string name="btn_view_terms">View Terms &amp; Privacy</string>
     <string name="terms_decline_message">You must accept the terms and conditions to create a SmartDock borrower account.</string>
     <string name="error_terms_not_accepted">Please read and accept the terms and conditions to continue.</string>
 
@@ -187,9 +187,12 @@
     <string name="terms_section_violations_body">The following may result in account suspension or termination:\n\n• Removing equipment without a valid RFID session.\n• Failing to return overdue equipment after administrator contact.\n• Sharing your RFID card.\n• Attempting to interfere with the SmartDock hardware or software.\n• Providing false information during registration.\n• Repeated late returns.\n\nAdministrators may suspend borrowing privileges, require an in-person meeting, or escalate to institutional disciplinary processes where appropriate.</string>
 
     <string name="terms_section_privacy_title">9. Data and Privacy</string>
-    <string name="terms_section_privacy_body">SmartDock records your borrowing activity to manage equipment accountability. This includes your name, email, RFID card reference, borrow times, due times, and return times.\n\nThis data is:\n• Visible to authorized equipment room administrators.\n• Used only for equipment management and accountability.\n• Not shared with external parties outside the institution.\n\nYour borrowing history remains attached to your account for the duration of your registration and institutional record-keeping period.</string>
+    <string name="terms_section_privacy_body">SmartDock records your borrowing activity to manage equipment accountability. This includes your name, email, RFID card reference, borrow times, due times, return times, and the transaction photos and surveillance recordings described in section 10.\n\nThis data is:\n? Visible only to authorized equipment room administrators.\n? Used for equipment management, accountability, incident investigation, and dispute resolution.\n? Not sold or shared with external parties outside the institution, except as required by institutional policy or law.\n\nYour borrowing history and related records remain attached to your account for the duration of your registration and the institution\'s record-keeping period.</string>
 
-    <string name="terms_section_amendments_title">10. Changes to These Terms</string>
+    <string name="terms_section_photos_title">10. Transaction Photos and CCTV Monitoring</string>
+    <string name="terms_section_photos_body">The SmartDock tower has a camera. It captures still images during RFID taps, borrows, returns, and incidents, and records hourly surveillance video while the camera service is running.\n\nPurpose:\n? Verify that transactions are performed by the account holder.\n? Investigate incidents, disputes, wrong-box returns, and unauthorized activity.\n? Enforce borrowing rules and support account suspension decisions.\n\nAccess and retention:\n? Photos and recordings are visible only to authorized administrators.\n? Transaction photos are retained for up to 30 days.\n? Hourly surveillance is retained for 3 days, unless an incident requires preservation.\n? Administrators may download specific recordings for evidence; downloaded copies are kept under institutional policy.\n\nPrivacy controls:\n? The system does not record audio.\n? The system does not use facial recognition.\n? Images are not sold or shared outside the institution except as required by policy or law.\n? You may request access, correction, or information about these records through the equipment room administrator or the institution\'s Data Protection Officer.\n\nBy accepting these Terms, you acknowledge this monitoring as part of using the SmartDock tower.</string>
+
+    <string name="terms_section_amendments_title">11. Changes to These Terms</string>
     <string name="terms_section_amendments_body">The equipment room administrator may update these terms to reflect changes in operating policy, equipment availability, or institutional requirements. You will be notified of significant changes through the app. Continued use of SmartDock after notification of changes constitutes acceptance of the updated terms.\n\nFor questions about these terms, contact the equipment room administrator directly.</string>
 
     <!-- Dashboard -->
@@ -234,6 +237,7 @@
     <string name="detail_hint_borrow">This item is in Box %1$d. Tap your registered RFID card at the tower, then take it from Box %1$d. The tower records your due time.</string>
     <string name="detail_hint_return">Place this item back in Box %1$d at the tower and tap your registered RFID card. Need more time? Tap Request Extension below before your due time expires.</string>
     <string name="detail_hint_unavailable">This item is currently borrowed. It will show as available here as soon as it is returned to Box %1$d.</string>
+    <string name="detail_hint_empty">This box is empty. The item cannot be borrowed here; please check with the equipment room administrator.</string>
     <string name="detail_hint_overdue">This item is overdue. Please return it to Box %1$d as soon as possible - overdue items are escalated to the administrator.</string>
     <string name="detail_not_found">This equipment is no longer registered on the SmartDock tower.</string>
 
@@ -243,6 +247,7 @@
     <string name="rfid_card_missing_hint">Ask the equipment room administrator to register your card before borrowing.</string>
     <string name="box_label">Box %1$d</string>
     <string name="status_available">Available</string>
+    <string name="status_empty">Empty</string>
     <string name="status_borrowed">Borrowed</string>
     <string name="status_yours">Yours</string>
     <string name="status_overdue">Overdue</string>
@@ -385,4 +390,155 @@
     <string name="empty_my_items">You have no items currently borrowed from the SmartDock tower.</string>
     <string name="label_borrowed_at_time">Borrowed: %1$s</string>
     <string name="label_due_at_time">Due: %1$s</string>
+
+    <!-- Violation / transaction integrity pages -->
+    <string name="surveillance_notice">SECURITY NOTICE: This SmartDock facility is under 24-hour camera surveillance. Activities may be recorded and reviewed by authorized administrators for security and incident investigation.</string>
+    <string name="violation_detected_compartments">Detected compartment(s)</string>
+    <string name="violation_additional_items">Additional item(s)</string>
+    <string name="violation_items_detected">Items detected</string>
+    <string name="violation_total_taken">Total items taken</string>
+    <string name="violation_countdown_label">Time left to correct</string>
+    <string name="violation_time_left_value">%1$d s</string>
+    <string name="violation_time_expired">Time expired</string>
+    <string name="violation_warning">Failure to return the additional items within the allotted time will result in an automatic account block.</string>
+    <string name="violation_status_waiting">Return verification: waiting for sensors to confirm the additional item(s) are back in their original compartments.</string>
+    <string name="violation_status_corrected">Return arrangement verified. You may continue your transaction.</string>
+    <string name="violation_status_reset">All items restored. Transaction reset - no borrow or return was recorded. Tap your RFID card again for a new transaction.</string>
+    <string name="violation_title_fixed">THANK YOU FOR FIXING</string>
+    <string name="violation_btn_back_dashboard">Back to Dashboard</string>
+    <string name="violation_time_fixed">Fixed</string>
+    <string name="violation_status_verifying">Time is up - waiting for the tower to confirm...</string>
+    <string name="violation_status_return_first">Extras restored. Return the first item taken from Box %1$d to reset the transaction.</string>
+    <string name="violation_status_take_out_all">Take out all returned items, including the first one placed, to reset the transaction.</string>
+    <string name="violation_status_failed">Time is up. Your account is blocked. Visit the administrator\'s office to unblock it and bring the item(s) you took.</string>
+    <string name="violation_status_blocked">Time is up. Your account is blocked. Visit the administrator\'s office to unblock it and bring the item(s) you took.</string>
+
+    <string name="violation_title_multi_removed">MULTIPLE ITEMS DETECTED</string>
+    <string name="violation_msg_multi_removed">SmartDock detected that multiple items were removed during one borrowing transaction. Only one item is allowed per transaction.</string>
+    <string name="violation_instr_multi_removed">Please return the additional item(s) to their original compartments within 30 seconds to avoid an account restriction.</string>
+
+    <string name="violation_title_multi_returned">MULTIPLE ITEMS RETURNED DETECTED</string>
+    <string name="violation_msg_multi_returned">Multiple items were detected during your return transaction. SmartDock only allows one item per return transaction.</string>
+    <string name="violation_instr_multi_returned">Please ensure that only your currently borrowed item is being returned. Restore any additional items to their original compartments within 30 seconds.</string>
+    <string name="violation_warning_multi_returned">If not fixed within the allotted time, your account will be blocked.</string>
+
+    <string name="violation_title_wrong_compartment">WRONG COMPARTMENT DETECTED</string>
+    <string name="violation_msg_wrong_compartment">Your item was placed in the wrong compartment.</string>
+    <string name="violation_instr_wrong_compartment">Please transfer your item to Compartment %1$d within 30 seconds to avoid an account restriction.</string>
+    <string name="violation_warning_wrong_compartment">Failure to move the item to the correct compartment within the allotted time will result in an automatic account block.</string>
+    <string name="violation_status_wrong_removed">Item removed from the wrong box. Place it in Box %1$d now.</string>
+    <string name="violation_status_wrong_move">Move the item from Box %1$d to Box %2$d now.</string>
+    <string name="violation_title_wrong_compartment_corrected">THANK YOU FOR RETURNING IN THE RIGHT BOX</string>
+    <string name="violation_msg_wrong_compartment_corrected">Your item was returned to the correct compartment. Return recorded.</string>
+
+    <string name="violation_title_loan_limit">BORROW LIMIT REACHED</string>
+    <string name="violation_msg_loan_limit">You already have a borrowed item. Only one item may be borrowed at a time.</string>
+    <string name="violation_instr_loan_limit">Put the extra item you took from Box %1$d back in Box %1$d now. Your item from Box %2$d is still borrowed - to borrow another item, return the Box %2$d item first.</string>
+    <string name="violation_msg_loan_limit_continue">Extra item returned. You can now return your borrowed item from Box %1$d.</string>
+    <string name="violation_warning_loan_limit">Failure to put the item back within the allotted time will result in an automatic account block.</string>
+    <string name="violation_status_loan_limit_waiting">Return the item you just took to its original compartment to clear this message and avoid an account block.</string>
+    <string name="blocked_msg_borrow_limit">You took another item while you already had a borrowed item and did not put it back within the time limit.</string>
+    <string name="blocked_unblock_borrow_limit">TO UNBLOCK: Go to the SmartDock administrator\'s office and bring the item you took from the extra box, together with your borrowed item.</string>
+    <string name="violation_loan_limit_taken_from">Item taken from</string>
+    <string name="violation_loan_limit_borrowed_item">Your borrowed item</string>
+    <string name="violation_title_loan_limit_cleared">THANK YOU FOR RETURNING THE ITEM</string>
+    <string name="violation_msg_loan_limit_cleared">The item you took was put back in its box. Your original loan is unchanged. Tap your RFID card again to return your borrowed item.</string>
+
+    <string name="violation_title_blocked">ACCOUNT BLOCKED</string>
+    <string name="violation_msg_blocked">To unblock your account, visit the SmartDock administrator\'s office and bring the item(s) you took. Do not return or borrow at the tower. Hand the item(s) directly to the administrator.</string>
+    <string name="violation_instr_blocked">Visit the administrator\'s office to unblock your account.</string>
+
+    <string name="rfid_repeated_tap_toast">You already tapped. Please complete your current transaction.</string>
+    <string name="blocked_account_title">ACCOUNT BLOCKED</string>
+    <string name="blocked_restricted_title">ACCOUNT RESTRICTED</string>
+    <string name="blocked_back_to_login">Back to Login</string>
+    <string name="blocked_account_note">Only an administrator can remove this restriction. Logging in again will show this page until your account is unblocked.</string>
+    <string name="blocked_msg_multi_removed">You took multiple items in one borrowing transaction and did not fix it within the time limit.</string>
+    <string name="blocked_unblock_multi_removed">TO UNBLOCK: Go to the SmartDock administrator\'s office and bring all the items you took, including the first item.</string>
+    <string name="blocked_msg_multi_returned">You returned multiple items in one return transaction and did not take them back within the time limit.</string>
+    <string name="blocked_unblock_multi_returned">TO UNBLOCK: Go to the SmartDock administrator\'s office and bring the items you placed in the boxes.</string>
+    <string name="blocked_msg_wrong_compartment">You placed an item in the wrong compartment and did not retrieve it within the time limit.</string>
+    <string name="blocked_unblock_wrong_compartment">TO UNBLOCK: Go to the SmartDock administrator\'s office and bring the item you placed in the wrong compartment.</string>
+    <string name="blocked_msg_already_blocked">Previous invalid attempt still failed to fix the issue within the time limit.</string>
+    <string name="blocked_unblock_already_blocked">TO UNBLOCK: Go to the SmartDock administrator\'s office and bring the items you took.</string>
+    <string name="blocked_msg_wrong_box_warnings">Your account is blocked after repeated wrong-box warnings.</string>
+    <string name="blocked_unblock_wrong_box_warnings">TO UNBLOCK: Go to the SmartDock administrator\'s office and bring the item you placed in the wrong box.</string>
+    <string name="blocked_msg_overdue">Your borrowing period has expired.</string>
+    <string name="blocked_unblock_overdue">TO UNBLOCK: Bring the borrowed item directly to the SmartDock administrator\'s office.</string>
+    <string name="blocked_msg_general">Your account is blocked. Only an administrator can remove this restriction.</string>
+    <string name="blocked_unblock_general">TO UNBLOCK: Go to the SmartDock administrator\'s office.</string>
+    <string name="blocked_do_not_use_tower">Do not return or borrow at the tower. Hand the item(s) directly to the administrator.</string>
+    <string name="blocked_details_compartments">Compartments: %1$s</string>
+    <string name="borrow_confirm_hint">If not confirmed within 60 seconds, your borrow is recorded automatically.</string>
+    <string name="borrow_confirm_purpose_hint">Purpose of borrowing (required)</string>
+    <string name="borrow_recorded_toast">Borrow recorded. Tap your RFID card again for another transaction.</string>
+    <string name="session_outcome_borrow_cancelled">Borrow cancelled - the item was returned to its box. Tap your RFID card again to borrow.</string>
+    <string name="session_outcome_return_cancelled">Return not recorded - the item was taken out during verification. Tap your RFID card again.</string>
+    <string name="session_outcome_return_aborted">Return could not be completed. Tap your RFID card again.</string>
+    <string name="session_outcome_borrow_aborted">Borrow could not be completed. Tap your RFID card again.</string>
+    <string name="denied_blocked">Account blocked. Visit the SmartDock administrator\'s office to unblock it.</string>
+    <string name="denied_overdue">Your borrowing period has expired. Bring the borrowed item directly to the administrator\'s office.</string>
+    <string name="denied_rfid_disabled">Your RFID card is disabled or reported lost. Contact the administrator.</string>
+    <string name="denied_inactive">Your account is not active. Contact the administrator.</string>
+    <string name="denied_lookup_failed">Could not verify your record. Please tap your RFID card again.</string>
+    <string name="denied_generic">Tap denied. Please contact the SmartDock administrator.</string>
+    <string name="overdue_live_toast">Borrowing period expired. Bring the borrowed item to the administrator\'s office.</string>
+    <string name="status_under_maintenance">Under Maintenance</string>
+    <string name="gate_title_tower_offline">SMARTDOCK UNAVAILABLE</string>
+    <string name="gate_msg_tower_offline">SmartDock is currently unavailable. The tower appears to be powered off or lost its internet connection. The whole system cannot be used right now. Do not take or return items in the SmartDock during this time - go to the administrator\'s office for assistance.</string>
+    <string name="gate_title_phone_offline">YOU ARE OFFLINE</string>
+    <string name="gate_msg_phone_offline">No internet connection. SmartDock cannot be used until you reconnect. Do not take or return items in the SmartDock during this time - go to the administrator\'s office for assistance.</string>
+    <string name="gate_title_tx_offline">SMARTDOCK OFFLINE</string>
+    <string name="gate_msg_tx_borrow">The SmartDock connection was lost while you were borrowing an item. Go to the administrator\'s office and bring the item you are supposed to borrow. Do not put or get items in the SmartDock during this time.</string>
+    <string name="gate_msg_tx_return">The SmartDock connection was lost while you were returning an item. Go to the administrator\'s office and bring the item you are supposed to return. Do not put or get items in the SmartDock during this time.</string>
+    <string name="gate_msg_tx_active_loan">The SmartDock is offline. You currently have a borrowed item. For returns or any assistance, go to the administrator\'s office. Do not take or return items in the SmartDock during this time.</string>
+    <string name="gate_msg_tx_generic">A SmartDock transaction was interrupted because the connection was lost. Go to the administrator\'s office and bring the item you are supposed to borrow or return. Do not put or get items in the SmartDock during this time.</string>
+    <string name="gate_btn_login">Back to Login</string>
+    <string name="return_verifying_toast">Item detected in Box %1$d - verifying return…</string>
+    <string name="report_problem_button">Report a Problem</string>
+    <string name="report_screen_title">Report a Happening</string>
+    <string name="report_screen_subtitle">Tell the administrator what happened so they can review the surveillance footage and your records.</string>
+    <string name="report_category_label">What category of report?</string>
+    <string name="report_time_label">When did it happen?</string>
+    <string name="report_pick_date">Pick date</string>
+    <string name="report_pick_time">Pick time</string>
+    <string name="report_description_label">Describe what happened</string>
+    <string name="report_description_hint">Example: Another person grabbed an item from Box 2 during my borrowing and it was recorded as mine.</string>
+    <string name="report_box_hint">Affected box number (optional, 1-4)</string>
+    <string name="report_submit_button">Submit Report</string>
+    <string name="report_need_description">Please describe what happened (at least 10 characters).</string>
+    <string name="report_submit_success">Report submitted. The administrator will review it and the camera footage.</string>
+    <string name="report_submit_failed">Could not submit the report. Please try again.</string>
+    <string name="report_future_time">The reported time cannot be in the future.</string>
+    <string name="report_category_snatched">Another person took an item during my transaction</string>
+    <string name="report_category_wrong_attribution">A transaction/violation was recorded under my account but it wasn\'t me</string>
+    <string name="report_category_rfid_misuse">My RFID card/account was used by someone else</string>
+    <string name="report_category_wrong_item">The box contained a wrong or damaged item</string>
+    <string name="report_category_hardware">Box / sensor / LED / door hardware problem</string>
+    <string name="report_category_other">Other</string>
+    <string name="report_lost_button">Report Lost RFID Card</string>
+    <string name="report_lost_title">Report lost RFID card?</string>
+    <string name="report_lost_message">Your RFID card will be deactivated immediately and cannot be used at the SmartDock tower. Bring your student ID to the SmartDock administrator\'s office to request a replacement. Your borrowing history and any account restrictions are kept.</string>
+    <string name="report_lost_confirm">Report Lost</string>
+    <string name="report_lost_success">RFID card reported lost and deactivated. Contact the administrator for a replacement.</string>
+    <string name="report_lost_failed">Could not report the card as lost. Please try again or contact the administrator.</string>
+    <string name="report_lost_no_card">No active RFID card is linked to your account.</string>
+
+    <string name="violation_title_return_no_borrow">CANNOT RETURN THIS ITEM</string>
+    <string name="violation_msg_return_no_borrow">No active borrowing record was found for this item. You can only return an item that you currently have borrowed.</string>
+    <string name="violation_instr_return_no_borrow">Remove the item you placed in %1$s within 30 seconds to avoid an account block. You can only return an item that your account currently has borrowed.</string>
+    <string name="violation_warning_return_no_borrow">Failure to remove the item within the allotted time will result in an automatic account block.</string>
+    <string name="violation_status_return_no_borrow_waiting">Remove the item you placed from its box to clear this message.</string>
+    <string name="violation_title_return_not_allowed">RETURN NOT ALLOWED</string>
+    <string name="violation_msg_return_not_allowed">This item is not recorded as borrowed by your account. It may belong to another borrower or was already returned or moved.</string>
+    <string name="violation_instr_return_not_allowed">Remove the item you placed in %1$s within 30 seconds to avoid an account block. You can only return an item that your account currently has borrowed.</string>
+    <string name="violation_warning_return_not_allowed">Failure to remove the item within the allotted time will result in an automatic account block.</string>
+    <string name="violation_status_return_not_allowed_waiting">Remove the item you placed from its box to clear this message.</string>
+    <string name="blocked_msg_return_not_allowed">You attempted to return an item that is not recorded as borrowed by your account and did not remove it within the time limit.</string>
+    <string name="blocked_unblock_return_not_allowed">TO UNBLOCK: Go to the SmartDock administrator\'s office and bring the item(s) you placed in the box.</string>
+    <string name="violation_placed_in">Item placed in</string>
+    <string name="blocked_msg_return_no_borrow">You placed an item in a box without any active borrowing record for it and did not remove it within the time limit.</string>
+    <string name="blocked_unblock_return_no_borrow">TO UNBLOCK: Go to the SmartDock administrator\'s office and bring the item(s) you placed in the box.</string>
+    <string name="wrong_compartment_correct_label">Correct compartment</string>
+    <string name="wrong_compartment_wrong_label">Placed in</string>
 </resources>

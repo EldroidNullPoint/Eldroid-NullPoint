@@ -18,9 +18,23 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("smartdock") {
+            storeFile = file("../smartdock-signing.jks")
+            storePassword = "smartdock123"
+            keyAlias = "smartdock"
+            keyPassword = "smartdock123"
+        }
+    }
+
     buildTypes {
+        debug {
+            // Dedicated SmartDock signing key (unique SHA-1 for the new Firebase project)
+            signingConfig = signingConfigs.getByName("smartdock")
+        }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("smartdock")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

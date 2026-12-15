@@ -21,6 +21,7 @@ import com.example.eldroid_nullpoint.ui.terms.TermsActivity
 import com.example.eldroid_nullpoint.util.Notifier
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class ProfileActivity : AppCompatActivity(), ProfileContract.View {
 
@@ -69,6 +70,10 @@ class ProfileActivity : AppCompatActivity(), ProfileContract.View {
         }
 
         binding.rowLogout.setOnClickListener { confirmLogout() }
+        binding.btnReportLost.setOnClickListener { confirmReportLost(user.uid) }
+        binding.btnReportProblem.setOnClickListener {
+            startActivity(ReportIncidentActivity.intent(this))
+        }
 
         binding.switchReminders.isChecked = NotificationPrefs.isEnabled(this)
         binding.switchReminders.setOnCheckedChangeListener { _, checked ->
@@ -89,6 +94,65 @@ class ProfileActivity : AppCompatActivity(), ProfileContract.View {
     override fun onDestroy() {
         super.onDestroy()
         presenter.detach()
+    }
+
+    /**
+     * Borrower self-service lost RFID report. Deactivates the card immediately
+     * (users/{uid} rfidStatus = LOST + rfidCards/{cardUid} status = LOST) in one
+     * atomic batch. Does NOT change accountStatus, so an existing block remains.
+     */
+    private fun confirmReportLost(uid: String) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.report_lost_title)
+            .setMessage(R.string.report_lost_message)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.report_lost_confirm) { _, _ -> reportLostCard(uid) }
+            .show()
+    }
+
+    private fun reportLostCard(uid: String) {
+        val db = FirebaseFirestore.getInstance()
+        val userRef = db.collection("users").document(uid)
+        userRef.get()
+            .addOnSuccessListener { snapshot ->
+                val cardUid = snapshot.getString("rfidCardUid").orEmpty().trim()
+                val rfidStatus = snapshot.getString("rfidStatus").orEmpty()
+                if (cardUid.isBlank() || rfidStatus != User.RFID_ACTIVE) {
+                    Toast.makeText(this, R.string.report_lost_no_card, Toast.LENGTH_LONG).show()
+                    return@addOnSuccessListener
+                }
+                val now = System.currentTimeMillis()
+                val batch = db.batch()
+                batch.update(
+                    userRef,
+                    mapOf(
+                        "rfidStatus" to User.RFID_LOST,
+                        "rfidStatusReason" to "Reported lost by borrower",
+                        "rfidStatusUpdatedAt" to now
+                    )
+                )
+                batch.update(
+                    db.collection("rfidCards").document(cardUid),
+                    mapOf(
+                        "status" to "LOST",
+                        "disabledAt" to now,
+                        "updatedAt" to now,
+                        "reason" to "Reported lost by borrower"
+                    )
+                )
+                batch.commit()
+                    .addOnSuccessListener {
+                        Toast.makeText(this, R.string.report_lost_success, Toast.LENGTH_LONG).show()
+                        binding.btnReportLost.visibility = View.GONE
+                        renderRfidStatusLabel(User.RFID_LOST)
+                    }
+                    .addOnFailureListener {
+                        Toast.makeText(this, R.string.report_lost_failed, Toast.LENGTH_LONG).show()
+                    }
+            }
+            .addOnFailureListener {
+                Toast.makeText(this, R.string.report_lost_failed, Toast.LENGTH_LONG).show()
+            }
     }
 
     private fun confirmLogout() {
@@ -196,6 +260,9 @@ class ProfileActivity : AppCompatActivity(), ProfileContract.View {
         binding.tvRfidStatus.text = label
         binding.tvRfidStatus.setBackgroundResource(background)
         binding.tvRfidStatus.setTextColor(ContextCompat.getColor(this, textColor))
+        // Self-service lost-card report is only available for an active card.
+        binding.btnReportLost.visibility =
+            if (rfidStatus == User.RFID_ACTIVE) View.VISIBLE else View.GONE
     }
 
     /** Spec §2 — show the account lifecycle state. */

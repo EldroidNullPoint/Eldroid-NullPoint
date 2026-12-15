@@ -17,6 +17,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
+import com.google.firebase.auth.FirebaseAuth
 
 class LoginActivity : AppCompatActivity(), LoginContract.View {
 
@@ -150,9 +151,28 @@ class LoginActivity : AppCompatActivity(), LoginContract.View {
     }
 
     override fun navigateToHome() {
+        // Navigation is one-shot: once the blocked page / terms / home has been
+        // started (finish() sets isFinishing), a late auth callback must not
+        // open another screen on top of it.
+        if (isFinishing || isDestroyed) return
         val intent = Intent(this, HomeActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
+        finish()
+    }
+
+    override fun navigateToBlocked(blockedReason: String, statusReason: String) {
+        if (isFinishing || isDestroyed) return
+        // Blocked accounts never reach Home: show the blocked page and end the
+        // authenticated session. It stays visible until "Back to Login".
+        FirebaseAuth.getInstance().signOut()
+        startActivity(
+            com.example.eldroid_nullpoint.ui.warning.BlockedActivity.intent(
+                context = this,
+                blockedReason = blockedReason,
+                accountStatusReason = statusReason
+            )
+        )
         finish()
     }
 

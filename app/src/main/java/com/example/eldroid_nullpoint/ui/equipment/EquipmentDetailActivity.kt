@@ -170,7 +170,12 @@ class EquipmentDetailActivity : AppCompatActivity(), EquipmentDetailContract.Vie
         // sensor_fault, lost, etc.) show "Temporarily Unavailable" to borrowers
         // without exposing internal hardware/admin details.
         val (statusLabel, pillBackground, pillTextColor) = when {
-            equipment.isUnavailable || equipment.isStale() -> Triple(
+            equipment.isUnderMaintenance -> Triple(
+                getString(R.string.status_under_maintenance),
+                R.drawable.bg_pill_due_soon,
+                R.color.warning_amber
+            )
+            equipment.isUnavailable -> Triple(
                 getString(R.string.status_unavailable),
                 R.drawable.bg_pill_neutral,
                 R.color.text_secondary
@@ -190,6 +195,11 @@ class EquipmentDetailActivity : AppCompatActivity(), EquipmentDetailContract.Vie
                 R.drawable.bg_pill_neutral,
                 R.color.text_secondary
             )
+            equipment.isEmpty -> Triple(
+                getString(R.string.status_empty),
+                R.drawable.bg_pill_neutral,
+                R.color.text_secondary
+            )
             else -> Triple(
                 getString(R.string.status_available),
                 R.drawable.bg_pill_available,
@@ -202,6 +212,8 @@ class EquipmentDetailActivity : AppCompatActivity(), EquipmentDetailContract.Vie
 
         // ── Hint text ──────────────────────────────────────────────
         binding.tvHint.text = when {
+            equipment.isUnderMaintenance ->
+                getString(R.string.status_under_maintenance)
             equipment.isUnavailable ->
                 getString(R.string.detail_hint_unavailable_maintenance)
             isMine && isOverdue ->
@@ -210,6 +222,8 @@ class EquipmentDetailActivity : AppCompatActivity(), EquipmentDetailContract.Vie
                 getString(R.string.detail_hint_return, equipment.boxNumber)
             equipment.isBorrowed ->
                 getString(R.string.detail_hint_unavailable, equipment.boxNumber)
+            equipment.isEmpty ->
+                getString(R.string.detail_hint_empty)
             else ->
                 getString(R.string.detail_hint_borrow, equipment.boxNumber)
         }
