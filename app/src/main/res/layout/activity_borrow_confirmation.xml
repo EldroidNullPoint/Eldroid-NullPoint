@@ -243,8 +243,17 @@
 
         <Button
             android:id="@+id/btnExtendTime"
-            style="@style/SdSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
             android:layout_marginTop="10dp"
-            android:text="@string/btn_extend_time" />
+            android:background="@drawable/bg_button_outline_green"
+            android:backgroundTint="@null"
+            android:elevation="0dp"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:text="@string/btn_extend_time"
+            android:textAllCaps="false"
+            android:textColor="@color/sd_emerald"
+            android:textSize="15sp"
+            app:backgroundTint="@null" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
