@@ -121,30 +121,29 @@ class ProfileActivity : AppCompatActivity(), ProfileContract.View {
                     Toast.makeText(this, R.string.report_lost_no_card, Toast.LENGTH_LONG).show()
                     return@addOnSuccessListener
                 }
-                val now = System.currentTimeMillis()
-                val batch = db.batch()
-                batch.update(
-                    userRef,
-                    mapOf(
-                        "rfidStatus" to User.RFID_LOST,
-                        "rfidStatusReason" to "Reported lost by borrower",
-                        "rfidStatusUpdatedAt" to now
-                    )
+                // The borrower only SUBMITS a lost-card report. The card stays
+                // active until an administrator verifies identity, disables the
+                // card, and assigns a replacement.
+                val masked = if (cardUid.length > 4) "****" + cardUid.takeLast(4) else "****"
+                val first = snapshot.getString("firstName").orEmpty()
+                val last = snapshot.getString("lastName").orEmpty()
+                val fullName = "$first $last".trim().ifBlank {
+                    FirebaseAuth.getInstance().currentUser?.email.orEmpty()
+                }
+                val report = mapOf(
+                    "uid" to uid,
+                    "userName" to fullName,
+                    "email" to (snapshot.getString("email")
+                        ?: FirebaseAuth.getInstance().currentUser?.email.orEmpty()),
+                    "cardUidMasked" to masked,
+                    "status" to "PENDING",
+                    "createdAt" to System.currentTimeMillis()
                 )
-                batch.update(
-                    db.collection("rfidCards").document(cardUid),
-                    mapOf(
-                        "status" to "LOST",
-                        "disabledAt" to now,
-                        "updatedAt" to now,
-                        "reason" to "Reported lost by borrower"
-                    )
-                )
-                batch.commit()
+                db.collection("rfidLossReports").add(report)
                     .addOnSuccessListener {
                         Toast.makeText(this, R.string.report_lost_success, Toast.LENGTH_LONG).show()
-                        binding.btnReportLost.visibility = View.GONE
-                        renderRfidStatusLabel(User.RFID_LOST)
+                        binding.btnReportLost.isEnabled = false
+                        binding.btnReportLost.text = getString(R.string.report_lost_pending)
                     }
                     .addOnFailureListener {
                         Toast.makeText(this, R.string.report_lost_failed, Toast.LENGTH_LONG).show()

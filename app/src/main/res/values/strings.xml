@@ -518,9 +518,10 @@
     <string name="report_category_other">Other</string>
     <string name="report_lost_button">Report Lost RFID Card</string>
     <string name="report_lost_title">Report lost RFID card?</string>
-    <string name="report_lost_message">Your RFID card will be deactivated immediately and cannot be used at the SmartDock tower. Bring your student ID to the SmartDock administrator\'s office to request a replacement. Your borrowing history and any account restrictions are kept.</string>
+    <string name="report_lost_message">Submit a lost-card report to the SmartDock administrator. An administrator will verify your identity, disable the lost card, and assign a replacement card to your account. Your borrowing history and any account restrictions are kept.</string>
     <string name="report_lost_confirm">Report Lost</string>
-    <string name="report_lost_success">RFID card reported lost and deactivated. Contact the administrator for a replacement.</string>
+    <string name="report_lost_success">Lost RFID card reported. An administrator will verify and disable your card, then assign a replacement.</string>
+    <string name="report_lost_pending">Lost RFID report pending administrator</string>
     <string name="report_lost_failed">Could not report the card as lost. Please try again or contact the administrator.</string>
     <string name="report_lost_no_card">No active RFID card is linked to your account.</string>
 

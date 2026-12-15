@@ -34,8 +34,8 @@ object SystemGateManager {
     // Tower heartbeat is adaptive: 10 s while a transaction is active, 60 s idle.
     // Timeouts are measured with elapsedRealtime since the last snapshot, NOT
     // the phone wall clock (clock skew must never cause a false offline gate).
-    private const val TOWER_OFFLINE_ACTIVE_MS = 35_000L
-    private const val TOWER_OFFLINE_IDLE_MS = 180_000L
+    private const val TOWER_OFFLINE_ACTIVE_MS = 30_000L
+    private const val TOWER_OFFLINE_IDLE_MS = 35_000L
 
     private var appContext: Context? = null
     private var currentActivity = WeakReference<Activity>(null)

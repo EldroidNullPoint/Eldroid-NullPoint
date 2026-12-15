@@ -201,19 +201,6 @@ service cloud.firestore {
             'firstName', 'lastName', 'notificationsEnabled'
           ])
         )
-        // Borrower self-service lost RFID report: may only flip rfidStatus from
-        // ACTIVE to LOST. Cannot touch accountStatus (an existing block stays).
-        || (
-          isMe(userId)
-          && request.resource.data.uid == userId
-          && resource.data.rfidStatus == 'ACTIVE'
-          && request.resource.data.rfidStatus == 'LOST'
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'rfidStatus', 'rfidStatusReason', 'rfidStatusUpdatedAt'
-          ])
-          && request.resource.data.get('rfidStatusReason', '') is string
-          && request.resource.data.get('rfidStatusUpdatedAt', 0) is number
-        )
         || (isAdmin() && adminEditableOnly())
         || deviceWarningOnly();
 
@@ -313,21 +300,7 @@ service cloud.firestore {
             resource.data.status != 'ACTIVE'
             || resource.data.borrowerUid == request.resource.data.borrowerUid
           ))
-        // Borrower self-service lost RFID report: only their own ACTIVE card,
-        // only to LOST, and only the deactivation fields may change.
-        || (
-          signedIn()
-          && resource.data.borrowerUid == request.auth.uid
-          && resource.data.status == 'ACTIVE'
-          && request.resource.data.status == 'LOST'
-          && request.resource.data.uid == cardUid
-          && request.resource.data.borrowerUid == resource.data.borrowerUid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'status', 'disabledAt', 'updatedAt', 'reason'
-          ])
-          && request.resource.data.updatedAt is number
-          && request.resource.data.get('reason', '') is string
-        );
+;
       allow delete: if false;
     }
 
@@ -631,6 +604,32 @@ service cloud.firestore {
         && request.resource.data.get('resolution', '') is string
         && request.resource.data.reviewedBy == request.auth.uid
         && request.resource.data.reviewedAt is number;
+
+      allow delete: if false;
+    }
+
+    // Borrower lost-RFID reports. The borrower only SUBMITS a request; the
+    // administrator verifies identity, disables the card and reassigns one.
+    match /rfidLossReports/{reportId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.userName is string
+        && request.resource.data.email is string
+        && request.resource.data.cardUidMasked is string
+        && request.resource.data.cardUidMasked.size() <= 12
+        && request.resource.data.status == 'PENDING'
+        && request.resource.data.createdAt is number;
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'reviewedBy', 'reviewedByEmail', 'reviewedAt', 'resolution'
+        ])
+        && request.resource.data.status in ['PENDING', 'DISABLED', 'COMPLETED', 'REJECTED']
+        && request.resource.data.reviewedBy == request.auth.uid
+        && request.resource.data.reviewedAt is number
+        && request.resource.data.get('resolution', '') is string;
 
       allow delete: if false;
     }
