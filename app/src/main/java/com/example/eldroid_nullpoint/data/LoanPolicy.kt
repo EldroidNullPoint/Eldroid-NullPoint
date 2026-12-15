@@ -52,7 +52,7 @@ object LoanPolicy {
         type: String,
         now: Long
     ): AppNotification {
-        val name = equipment.name.ifBlank { "Equipment" }
+        val name = equipment.name.ifBlank { "Item" }
         val title: String
         val body: String
         if (type == AppNotification.TYPE_OVERDUE) {

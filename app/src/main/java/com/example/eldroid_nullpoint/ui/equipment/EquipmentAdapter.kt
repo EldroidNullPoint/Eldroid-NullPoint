@@ -52,7 +52,7 @@ class EquipmentAdapter(
 
             binding.root.setOnClickListener { onItemClick(equipment) }
 
-            binding.tvEquipmentName.text = equipment.name.ifBlank { "Unnamed equipment" }
+            binding.tvEquipmentName.text = equipment.name.ifBlank { "Unnamed item" }
 
             // Photo: use admin-uploaded image if present, otherwise resolve from category/name.
             EquipmentImages.bindInto(

@@ -175,14 +175,6 @@ class BlockedActivity : AppCompatActivity() {
         binding.tvBlockedTitle.setText(title)
         binding.tvBlockedMessage.setText(message)
         binding.tvBlockedToUnblock.setText(unblock)
-        binding.tvBlockedNote.text = if (showTowerNote) {
-            getString(R.string.blocked_do_not_use_tower)
-        } else if (statusReason.isNotBlank() && statusReason.length <= 220) {
-            statusReason
-        } else {
-            getString(R.string.blocked_account_note)
-        }
-
         if (boxes.isNotBlank()) {
             val formatted = boxes.split(",")
                 .mapNotNull { it.trim().toIntOrNull() }

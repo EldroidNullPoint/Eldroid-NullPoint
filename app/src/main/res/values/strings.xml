@@ -36,7 +36,7 @@
 
     <!-- Sign up screen -->
     <string name="title_signup">Create Account</string>
-    <string name="subtitle_signup">Sign up to start borrowing equipment from the SmartDock tower</string>
+    <string name="subtitle_signup">Sign up to start borrowing items from the SmartDock tower</string>
     <string name="hint_first_name">First Name</string>
     <string name="hint_last_name">Last Name</string>
     <string name="hint_confirm_password">Confirm Password</string>
@@ -67,9 +67,9 @@
     <string name="offline_banner">You\'re offline — showing last known data. Availability may have changed.</string>
     <string name="last_updated">Last updated %1$s</string>
     <string name="status_unavailable">Temporarily Unavailable</string>
-    <string name="detail_hint_unavailable_maintenance">This item is temporarily unavailable. Please check back later or contact the equipment room administrator.</string>
+    <string name="detail_hint_unavailable_maintenance">This item is temporarily unavailable. Please check back later or contact the SmartDock administrator.</string>
     <string name="detail_hint_unavailable_offline">Availability could not be confirmed. Check your connection and try again.</string>
-    <string name="error_offline_action">You\'re offline. Connect to the internet to borrow or return equipment.</string>
+    <string name="error_offline_action">You\'re offline. Connect to the internet to borrow or return items.</string>
     <string name="error_contact_admin">Borrowing unavailable. Please contact the administrator.</string>
 
     <!-- Account / RFID status banners (spec §3, §4, §35) -->
@@ -168,37 +168,37 @@
     <string name="error_terms_not_accepted">Please read and accept the terms and conditions to continue.</string>
 
     <string name="terms_section_purpose_title">1. Purpose</string>
-    <string name="terms_section_purpose_body">SmartDock is an RFID-based equipment borrowing system operated by the equipment room. This application allows registered borrowers to monitor equipment availability, track their active loans, receive due-date reminders, and request loan extensions. Physical borrowing and returning is performed at the SmartDock tower using your registered RFID card.</string>
+    <string name="terms_section_purpose_body">SmartDock is an RFID-based item borrowing system operated by the SmartDock administrator. This application allows registered borrowers to monitor item availability, track their active loans, receive due-date reminders, and request loan extensions. Physical borrowing and returning is performed at the SmartDock tower using your registered RFID card.</string>
 
     <string name="terms_section_eligibility_title">2. Eligibility</string>
-    <string name="terms_section_eligibility_body">You must be a currently enrolled student or authorized personnel to register for a SmartDock account. Creating an account does not automatically grant borrowing privileges. Your account must be reviewed and approved by an administrator. An RFID card must be issued and linked to your account before you can borrow equipment at the tower.</string>
+    <string name="terms_section_eligibility_body">You must be a currently enrolled student or authorized personnel to register for a SmartDock account. Creating an account does not automatically grant borrowing privileges. Your account must be reviewed and approved by an administrator. An RFID card must be issued and linked to your account before you can borrow items at the tower.</string>
 
     <string name="terms_section_account_title">3. Account Responsibilities</string>
     <string name="terms_section_account_body">You are responsible for:\n\n• Providing accurate registration information.\n• Keeping your login credentials confidential.\n• Not sharing your RFID card with another person.\n• Reporting a lost or stolen RFID card to the administrator immediately.\n• Ensuring your contact information remains up to date.\n\nThe RFID card identifies you at the tower. You are accountable for all transactions recorded under your card UID.</string>
 
     <string name="terms_section_borrowing_title">4. Borrowing Rules</string>
-    <string name="terms_section_borrowing_body">• Borrowing is permitted only during configured operating hours.\n• The default loan duration is 1 hour 30 minutes from the time of borrowing.\n• You may borrow one item at a time unless the administrator configures otherwise.\n• Viewing an item as \'Available\' in the app does not reserve it. Items are allocated on a first-come, first-served basis at the tower.\n• You must return the item to its assigned box. Placing an item in the wrong box does not complete a return.\n• An overdue item may restrict your ability to borrow new equipment until it is returned.</string>
+    <string name="terms_section_borrowing_body">• Borrowing is permitted only during configured operating hours.\n• The default loan duration is 1 hour 30 minutes from the time of borrowing.\n• You may borrow one item at a time unless the administrator configures otherwise.\n• Viewing an item as \'Available\' in the app does not reserve it. Items are allocated on a first-come, first-served basis at the tower.\n• You must return the item to its assigned box. Placing an item in the wrong box does not complete a return.\n• An overdue item may restrict your ability to borrow new items until it is returned.</string>
 
     <string name="terms_section_overdue_title">5. Overdue Items</string>
     <string name="terms_section_overdue_body">If you do not return an item by its due time:\n\n• The item will be marked overdue in the system.\n• You will receive an overdue notification.\n• The administrator will be alerted.\n• Your borrowing privileges may be suspended until the item is returned.\n• Late returns are still accepted — return the item as soon as possible.\n\nIf you need more time, submit an Extension Request before your due time expires. Extension requests require administrator approval and do not automatically extend your loan.</string>
 
     <string name="terms_section_rfid_title">6. RFID Card</string>
-    <string name="terms_section_rfid_body">Your RFID card is issued by the equipment room administrator. It is the physical authentication token that identifies you at the SmartDock tower. You must:\n\n• Keep your card safe and in good condition.\n• Not lend your card to any other person.\n• Report loss or damage immediately so the card can be deactivated and replaced.\n\nAll tower transactions using your card are your responsibility, regardless of who physically presented the card.</string>
+    <string name="terms_section_rfid_body">Your RFID card is issued by the SmartDock administrator. It is the physical authentication token that identifies you at the SmartDock tower. You must:\n\n• Keep your card safe and in good condition.\n• Not lend your card to any other person.\n• Report loss or damage immediately so the card can be deactivated and replaced.\n\nAll tower transactions using your card are your responsibility, regardless of who physically presented the card.</string>
 
-    <string name="terms_section_care_title">7. Equipment Care</string>
-    <string name="terms_section_care_body">You are responsible for the equipment from the moment you remove it from its box until it is returned and confirmed by the SmartDock sensor.\n\n• Handle all equipment with care.\n• Do not modify, disassemble, or attempt to repair any equipment.\n• Report damage to the administrator on return.\n• Lost or damaged equipment may result in replacement charges and account suspension.\n\nThe SmartDock sensor detects box occupancy but cannot verify item identity. Returning the correct item to the correct box is your responsibility.</string>
+    <string name="terms_section_care_title">7. Item Care</string>
+    <string name="terms_section_care_body">You are responsible for the item from the moment you remove it from its box until it is returned and confirmed by the SmartDock sensor.\n\n• Handle all items with care.\n• Do not modify, disassemble, or attempt to repair any item.\n• Report damage to the administrator on return.\n• Lost or damaged items may result in replacement charges and account suspension.\n\nThe SmartDock sensor detects box occupancy but cannot verify item identity. Returning the correct item to the correct box is your responsibility.</string>
 
     <string name="terms_section_violations_title">8. Violations and Suspension</string>
-    <string name="terms_section_violations_body">The following may result in account suspension or termination:\n\n• Removing equipment without a valid RFID session.\n• Failing to return overdue equipment after administrator contact.\n• Sharing your RFID card.\n• Attempting to interfere with the SmartDock hardware or software.\n• Providing false information during registration.\n• Repeated late returns.\n\nAdministrators may suspend borrowing privileges, require an in-person meeting, or escalate to institutional disciplinary processes where appropriate.</string>
+    <string name="terms_section_violations_body">The following may result in account suspension or termination:\n\n• Removing items without a valid RFID session.\n• Failing to return overdue items after administrator contact.\n• Sharing your RFID card.\n• Attempting to interfere with the SmartDock hardware or software.\n• Providing false information during registration.\n• Repeated late returns.\n\nAdministrators may suspend borrowing privileges, require an in-person meeting, or escalate to institutional disciplinary processes where appropriate.</string>
 
     <string name="terms_section_privacy_title">9. Data and Privacy</string>
-    <string name="terms_section_privacy_body">SmartDock records your borrowing activity to manage equipment accountability. This includes your name, email, RFID card reference, borrow times, due times, return times, and the transaction photos and surveillance recordings described in section 10.\n\nThis data is:\n? Visible only to authorized equipment room administrators.\n? Used for equipment management, accountability, incident investigation, and dispute resolution.\n? Not sold or shared with external parties outside the institution, except as required by institutional policy or law.\n\nYour borrowing history and related records remain attached to your account for the duration of your registration and the institution\'s record-keeping period.</string>
+    <string name="terms_section_privacy_body">SmartDock records your borrowing activity to manage item accountability. This includes your name, email, RFID card reference, borrow times, due times, return times, and the transaction photos and surveillance recordings described in section 10.\n\nThis data is:\n? Visible only to authorized SmartDock administrators.\n? Used for item management, accountability, incident investigation, and dispute resolution.\n? Not sold or shared with external parties outside the institution, except as required by institutional policy or law.\n\nYour borrowing history and related records remain attached to your account for the duration of your registration and the institution\'s record-keeping period.</string>
 
     <string name="terms_section_photos_title">10. Transaction Photos and CCTV Monitoring</string>
-    <string name="terms_section_photos_body">The SmartDock tower has a camera. It captures still images during RFID taps, borrows, returns, and incidents, and records hourly surveillance video while the camera service is running.\n\nPurpose:\n? Verify that transactions are performed by the account holder.\n? Investigate incidents, disputes, wrong-box returns, and unauthorized activity.\n? Enforce borrowing rules and support account suspension decisions.\n\nAccess and retention:\n? Photos and recordings are visible only to authorized administrators.\n? Transaction photos are retained for up to 30 days.\n? Hourly surveillance is retained for 3 days, unless an incident requires preservation.\n? Administrators may download specific recordings for evidence; downloaded copies are kept under institutional policy.\n\nPrivacy controls:\n? The system does not record audio.\n? The system does not use facial recognition.\n? Images are not sold or shared outside the institution except as required by policy or law.\n? You may request access, correction, or information about these records through the equipment room administrator or the institution\'s Data Protection Officer.\n\nBy accepting these Terms, you acknowledge this monitoring as part of using the SmartDock tower.</string>
+    <string name="terms_section_photos_body">The SmartDock tower has a camera. It captures still images during RFID taps, borrows, returns, and incidents, and records hourly surveillance video while the camera service is running.\n\nPurpose:\n? Verify that transactions are performed by the account holder.\n? Investigate incidents, disputes, wrong-box returns, and unauthorized activity.\n? Enforce borrowing rules and support account suspension decisions.\n\nAccess and retention:\n? Photos and recordings are visible only to authorized administrators.\n? Transaction photos are retained for up to 30 days.\n? Hourly surveillance is retained for 3 days, unless an incident requires preservation.\n? Administrators may download specific recordings for evidence; downloaded copies are kept under institutional policy.\n\nPrivacy controls:\n? The system does not record audio.\n? The system does not use facial recognition.\n? Images are not sold or shared outside the institution except as required by policy or law.\n? You may request access, correction, or information about these records through the SmartDock administrator or the institution\'s Data Protection Officer.\n\nBy accepting these Terms, you acknowledge this monitoring as part of using the SmartDock tower.</string>
 
     <string name="terms_section_amendments_title">11. Changes to These Terms</string>
-    <string name="terms_section_amendments_body">The equipment room administrator may update these terms to reflect changes in operating policy, equipment availability, or institutional requirements. You will be notified of significant changes through the app. Continued use of SmartDock after notification of changes constitutes acceptance of the updated terms.\n\nFor questions about these terms, contact the equipment room administrator directly.</string>
+    <string name="terms_section_amendments_body">The SmartDock administrator may update these terms to reflect changes in operating policy, items availability, or institutional requirements. You will be notified of significant changes through the app. Continued use of SmartDock after notification of changes constitutes acceptance of the updated terms.\n\nFor questions about these terms, contact the SmartDock administrator directly.</string>
 
     <!-- Dashboard -->
     <string name="greeting_morning">Good morning</string>
@@ -206,12 +206,12 @@
     <string name="greeting_evening">Good evening</string>
     <string name="dashboard_subtitle">SmartDock borrower</string>
     <string name="section_current_status">Current Borrowing Status</string>
-    <string name="section_equipment">Equipment Availability</string>
+    <string name="section_equipment">Items Available</string>
     <string name="section_my_items">My Borrowed Items</string>
     <string name="section_activity">Recent Activity</string>
-    <string name="empty_current_status">You currently have no borrowed equipment.</string>
+    <string name="empty_current_status">You currently have no borrowed items.</string>
     <string name="empty_current_status_hint">Open an available item below, or tap your registered RFID card at the SmartDock tower.</string>
-    <string name="empty_equipment">No equipment has been registered on the SmartDock tower yet. Add the sample boxes to try the app.</string>
+    <string name="empty_equipment">No items has been registered on the SmartDock tower yet. Add the sample boxes to try the app.</string>
     <string name="empty_activity">No activity yet. Your borrow and return history will appear here.</string>
     <string name="error_load_dashboard">We couldn\'t load your SmartDock data. Check your connection and try again.</string>
     <string name="btn_retry">Try Again</string>
@@ -220,17 +220,17 @@
     <string name="action_logout">Log out</string>
     <string name="rfid_notice">Borrowing and returning happen at the SmartDock tower with your registered RFID card. This screen always shows the live status.</string>
     <string name="see_all">See all</string>
-    <string name="demo_subtitle">Sample data - no equipment registered yet</string>
+    <string name="demo_subtitle">Sample data - no items registered yet</string>
     <string name="available_count">%1$d of %2$d available</string>
 
     <!-- Equipment list / history screens -->
-    <string name="title_equipment_list">Equipment</string>
+    <string name="title_equipment_list">Items</string>
     <string name="title_activity_history">My Activity</string>
     <string name="subtitle_equipment_list">Live status of every SmartDock box</string>
     <string name="subtitle_activity_history">Your complete borrow and return history</string>
 
     <!-- Equipment detail -->
-    <string name="title_equipment_detail">Equipment Details</string>
+    <string name="title_equipment_detail">Item Details</string>
     <string name="detail_category">Category</string>
     <string name="detail_box">SmartDock box</string>
     <string name="detail_status">Status</string>
@@ -242,14 +242,14 @@
     <string name="detail_hint_borrow">This item is in Box %1$d. Tap your registered RFID card at the tower, then take it from Box %1$d. The tower records your due time.</string>
     <string name="detail_hint_return">Place this item back in Box %1$d at the tower and tap your registered RFID card. Need more time? Tap Request Extension below before your due time expires.</string>
     <string name="detail_hint_unavailable">This item is currently borrowed. It will show as available here as soon as it is returned to Box %1$d.</string>
-    <string name="detail_hint_empty">This box is empty. The item cannot be borrowed here; please check with the equipment room administrator.</string>
+    <string name="detail_hint_empty">This box is empty. The item cannot be borrowed here; please check with the SmartDock administrator.</string>
     <string name="detail_hint_overdue">This item is overdue. Please return it to Box %1$d as soon as possible - overdue items are escalated to the administrator.</string>
-    <string name="detail_not_found">This equipment is no longer registered on the SmartDock tower.</string>
+    <string name="detail_not_found">This items is no longer registered on the SmartDock tower.</string>
 
     <!-- RFID card registration status -->
     <string name="rfid_card_registered">RFID card registered</string>
     <string name="rfid_card_missing">No RFID card linked to your account</string>
-    <string name="rfid_card_missing_hint">Ask the equipment room administrator to register your card before borrowing.</string>
+    <string name="rfid_card_missing_hint">Ask the SmartDock administrator to register your card before borrowing.</string>
     <string name="box_label">Box %1$d</string>
     <string name="status_available">Available</string>
     <string name="status_empty">Empty</string>
@@ -264,7 +264,7 @@
     <string name="activity_alert">Alert for %1$s</string>
 
     <!-- Borrow purpose bottom sheet -->
-    <string name="sheet_borrow_title">Borrow Equipment</string>
+    <string name="sheet_borrow_title">Borrow Item</string>
     <string name="sheet_borrow_box_due">Box %1$d  ·  Due back in 1 hour 30 minutes</string>
     <string name="sheet_borrow_policy_heading">Borrowing rules</string>
     <string name="sheet_borrow_policy_body">• Maximum loan time is 1 hour 30 minutes.\n• Return to the correct box on time.\n• If you need more time, submit an Extension Request before your due time — extensions require administrator approval.\n• Overdue items restrict your borrowing until returned.</string>
@@ -324,7 +324,7 @@
     <string name="mark_all_read">Mark all read</string>
     <string name="unread_badge_max">9+</string>
     <string name="notification_channel_name">Due-date reminders</string>
-    <string name="notification_channel_description">Reminders before borrowed equipment is due and alerts when it is overdue.</string>
+    <string name="notification_channel_description">Reminders before borrowed items is due and alerts when it is overdue.</string>
     <string name="notification_type_borrow">Borrowed</string>
     <string name="notification_type_return">Returned</string>
     <string name="notification_type_due_soon">Due soon</string>
@@ -340,7 +340,7 @@
     <string name="section_personal_details">Personal details</string>
     <string name="section_rfid_card">RFID card</string>
     <string name="hint_rfid_card_uid">RFID card UID (e.g. 04 A3 2B 1C)</string>
-    <string name="rfid_card_helper">RFID cards are issued and replaced only by the equipment room administrator.</string>
+    <string name="rfid_card_helper">RFID cards are issued and replaced only by the SmartDock administrator.</string>
     <string name="error_rfid_invalid">Use 4 to 32 letters, numbers, spaces, colons or dashes</string>
     <string name="section_preferences">Preferences</string>
     <string name="pref_due_reminders">Due-date reminders</string>
@@ -564,4 +564,5 @@
     <string name="violation_stat_detected_boxes">DETECTED BOXES</string>
     <string name="violation_stat_items_taken">ITEMS TAKEN</string>
     <string name="terms_subtitle_short">Effective from the date of account registration.</string>
+    <string name="see_all_items">See all items</string>
 </resources>

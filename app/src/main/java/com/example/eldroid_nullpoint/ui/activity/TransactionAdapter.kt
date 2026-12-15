@@ -97,7 +97,7 @@ class TransactionAdapter(
 
     private fun bindRow(binding: ItemTransactionBinding, transaction: Transaction) {
         val context = binding.root.context
-        val equipmentName = transaction.equipmentName.ifBlank { "equipment" }
+        val equipmentName = transaction.equipmentName.ifBlank { "item" }
 
         binding.root.setOnClickListener { onItemClick(transaction) }
 
@@ -109,10 +109,14 @@ class TransactionAdapter(
         }
         binding.tvActivityTitle.text = context.getString(titleRes, equipmentName)
 
-        val boxLabel = context.getString(R.string.box_label, transaction.boxNumber)
+        val boxPrefix = if (transaction.boxNumber > 0) {
+            context.getString(R.string.box_label, transaction.boxNumber) + " · "
+        } else {
+            ""
+        }
         val sourceSuffix = transaction.source.takeIf { it.isNotBlank() }?.let { " · $it" }.orEmpty()
         binding.tvActivityMeta.text =
-            "$boxLabel · ${TimeFormat.dateTime(transaction.timestamp)}$sourceSuffix"
+            "$boxPrefix${TimeFormat.dateTime(transaction.timestamp)}$sourceSuffix"
 
         val isWarning = isWarning(transaction)
         if (isWarning) {

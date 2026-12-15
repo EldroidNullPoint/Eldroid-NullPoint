@@ -493,7 +493,8 @@
                     android:id="@+id/btnSeeAllEquipment"
                     style="@style/SeeAllButton"
                     android:layout_gravity="end"
-                    android:layout_marginTop="2dp" />
+                    android:layout_marginTop="2dp"
+                    android:text="@string/see_all_items" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvEquipment"

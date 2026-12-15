@@ -94,7 +94,10 @@ class HomePresenter(
                 }
                 val transactions = snapshot?.documents
                     ?.map { Transaction.from(it) }
-                    ?.filter { it.uid.isNotBlank() }
+                    // Recent Activity on Home shows only real borrow/return/overdue
+                    // events; incident alert rows (e.g. TRANSACTION_TIMEOUT with no
+                    // box) are excluded here and remain in My Activity and admin.
+                    ?.filter { it.uid.isNotBlank() && it.type != Transaction.TYPE_ALERT }
                     ?.sortedByDescending { it.timestamp }
                     .orEmpty()
 

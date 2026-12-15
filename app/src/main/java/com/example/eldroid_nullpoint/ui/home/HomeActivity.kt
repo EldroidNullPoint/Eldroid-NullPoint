@@ -297,7 +297,7 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
         binding.rvEquipment.visibility = if (equipment.isEmpty()) View.GONE else View.VISIBLE
         binding.emptyEquipmentCard.visibility = if (equipment.isEmpty()) View.VISIBLE else View.GONE
         // "See All" only shown when there are more than 4 items
-        binding.btnSeeAllEquipment.visibility = if (hasMore) View.VISIBLE else View.GONE
+        binding.btnSeeAllEquipment.visibility = View.VISIBLE
 
         if (totalCount == 0) {
             binding.tvAvailableCount.visibility = View.GONE

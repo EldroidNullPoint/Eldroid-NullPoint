@@ -89,18 +89,6 @@
             android:textSize="14sp"
             tools:text="TO UNBLOCK: Go to the SmartDock administrator\'s office and bring all the items you took." />
 
-        <TextView
-            android:id="@+id/tvBlockedNote"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:fontFamily="@font/plus_jakarta_sans_medium"
-            android:gravity="center"
-            android:lineSpacingExtra="2dp"
-            android:text="@string/blocked_account_note"
-            android:textColor="@color/sd_muted"
-            android:textSize="13sp" />
-
         <Button
             android:id="@+id/btnBackToLogin"
             style="@style/SdPrimaryButton"

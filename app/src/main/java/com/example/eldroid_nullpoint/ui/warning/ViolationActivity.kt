@@ -215,8 +215,6 @@ class ViolationActivity : AppCompatActivity() {
         }
         binding.tvViolationTitle.setText(title)
         binding.tvViolationMessage.setText(message)
-        binding.tvViolationInstruction.text = instruction
-        binding.tvViolationWarning.text = warning
         binding.ivViolationMark.setImageResource(if (blocked) R.drawable.ic_lock else R.drawable.ic_alert)
         binding.violationHero.setBackgroundResource(
             if (blocked) R.drawable.bg_status_red else R.drawable.bg_status_red
@@ -273,7 +271,6 @@ class ViolationActivity : AppCompatActivity() {
             else -> getString(R.string.violation_status_waiting)
         }
         if (blocked) {
-            binding.tvViolationWarning.visibility = View.GONE
         }
     }
 
@@ -360,9 +357,7 @@ class ViolationActivity : AppCompatActivity() {
                     binding.tvViolationMessage.setText(R.string.violation_status_reset)
                     binding.tvViolationTimeLeft.setText(R.string.violation_time_fixed)
                 }
-                binding.tvViolationInstruction.visibility = View.GONE
-                binding.tvViolationWarning.visibility = View.GONE
-                binding.tvVerificationStatus.visibility = View.GONE
+                    binding.tvVerificationStatus.visibility = View.GONE
                 binding.btnViolationBackToDashboard.visibility = View.VISIBLE
             }
             status == "RESOLVED" && violationType == TYPE_WRONG_COMPARTMENT -> {
@@ -378,9 +373,7 @@ class ViolationActivity : AppCompatActivity() {
                 binding.tvViolationMessage.setTextColor(getColor(R.color.sd_ink))
                 binding.ivViolationMark.setImageResource(R.drawable.ic_check_circle)
                 binding.cardViolationCountdown.visibility = View.GONE
-                binding.tvViolationInstruction.visibility = View.GONE
-                binding.tvViolationWarning.visibility = View.GONE
-                binding.tvVerificationStatus.visibility = View.GONE
+                    binding.tvVerificationStatus.visibility = View.GONE
                 binding.btnViolationBackToDashboard.visibility = View.VISIBLE
             }
             status == "RESOLVED" && violationType == TYPE_LOAN_LIMIT -> {
@@ -392,9 +385,7 @@ class ViolationActivity : AppCompatActivity() {
                 binding.tvViolationMessage.text =
                     getString(R.string.violation_msg_loan_limit_continue, expectedBox)
                 binding.cardViolationCountdown.visibility = View.GONE
-                binding.tvViolationInstruction.visibility = View.GONE
-                binding.tvViolationWarning.visibility = View.GONE
-                binding.tvVerificationStatus.visibility = View.GONE
+                    binding.tvVerificationStatus.visibility = View.GONE
                 finishAfter(2500L)
             }
             status == "RESOLVED" -> {
