@@ -3,20 +3,49 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Brand palette -->
-    <color name="brand_dark_green">#16362B</color>
-    <color name="brand_green">#3E8E5A</color>
-    <color name="brand_green_light">#DCEFE2</color>
-    <color name="text_primary">#1A1F1D</color>
-    <color name="text_secondary">#8A9490</color>
-    <color name="field_background">#F4F6F5</color>
-    <color name="field_border">#E3E8E5</color>
-    <color name="field_border_focused">#3E8E5A</color>
-    <color name="error_red">#E5484D</color>
-    <color name="divider">#E6E9E7</color>
+    <!-- SmartDock design tokens -->
+    <color name="sd_ink">#0F2A21</color>
+    <color name="sd_forest">#143D2E</color>
+    <color name="sd_emerald">#1B8A57</color>
+    <color name="sd_mint">#E2F3EA</color>
+    <color name="sd_mint_border">#BFE3CE</color>
+    <color name="sd_ring">#7BE0A8</color>
+    <color name="sd_muted">#58685F</color>
+    <color name="sd_body">#3A4741</color>
+    <color name="sd_hairline">#E2E9E5</color>
+    <color name="sd_soft">#F3F6F4</color>
+    <color name="sd_red">#C62F3A</color>
+    <color name="sd_red_tint">#FCEBED</color>
+    <color name="sd_amber_note">#FFF1D6</color>
+    <color name="sd_amber_icon">#8A5200</color>
+    <color name="sd_amber_dot">#E8A317</color>
 
-    <!-- Status tones used by the borrower dashboard -->
-    <color name="error_red_light">#FCE9EA</color>
-    <color name="warning_amber">#A25E00</color>
-    <color name="warning_amber_light">#FDF0DC</color>
+    <!-- Previous token names kept as aliases so every existing layout resolves -->
+    <color name="sd_dark_green">#143D2E</color>
+    <color name="sd_pale_green">#E2F3EA</color>
+    <color name="sd_soft_grey">#F3F6F4</color>
+    <color name="sd_card_border">#E2E9E5</color>
+    <color name="sd_divider">#E2E9E5</color>
+    <color name="sd_text_secondary">#58685F</color>
+    <color name="sd_accent_green">#1B8A57</color>
+    <color name="sd_link_green">#1B8A57</color>
+    <color name="sd_section_green">#1B8A57</color>
+    <color name="sd_red_text">#C62F3A</color>
+    <color name="sd_red_icon">#C62F3A</color>
+    <color name="sd_pale_red">#FCEBED</color>
+    <color name="sd_notif_subtitle">#58685F</color>
+
+    <color name="brand_dark_green">#143D2E</color>
+    <color name="brand_green">#1B8A57</color>
+    <color name="brand_green_light">#E2F3EA</color>
+    <color name="text_primary">#0F2A21</color>
+    <color name="text_secondary">#58685F</color>
+    <color name="field_background">#F3F6F4</color>
+    <color name="field_border">#E2E9E5</color>
+    <color name="field_border_focused">#1B8A57</color>
+    <color name="error_red">#C62F3A</color>
+    <color name="error_red_light">#FCEBED</color>
+    <color name="divider">#E2E9E5</color>
+    <color name="warning_amber">#8A5200</color>
+    <color name="warning_amber_light">#FFF1D6</color>
 </resources>

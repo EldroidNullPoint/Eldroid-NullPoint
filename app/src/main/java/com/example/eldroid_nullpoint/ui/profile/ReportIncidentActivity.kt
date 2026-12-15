@@ -90,6 +90,7 @@ class ReportIncidentActivity : AppCompatActivity() {
                 DateFormat.is24HourFormat(this)
             ).show()
         }
+        binding.ivBack.setOnClickListener { finish() }
         binding.btnSubmitReport.setOnClickListener { submit() }
     }
 

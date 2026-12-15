@@ -1,133 +1,165 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="34dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_back_mint"
+                android:contentDescription="@null"
+                android:padding="11dp"
+                android:src="@drawable/ic_back"
+                app:tint="@color/sd_ink" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/plus_jakarta_sans_extrabold"
+                android:text="@string/report_screen_title"
+                android:textColor="@color/sd_ink"
+                android:textSize="22sp" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/report_screen_title"
-            android:textColor="@color/brand_dark_green"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
+            android:lineSpacingExtra="2dp"
             android:text="@string/report_screen_subtitle"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/sd_muted"
             android:textSize="13sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:text="@string/report_category_label"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textColor="@color/sd_ink"
+            android:textSize="13sp" />
 
         <Spinner
             android:id="@+id/spinnerReportCategory"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="6dp"
-            android:background="@drawable/bg_edittext" />
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_field"
+            android:paddingHorizontal="12dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:text="@string/report_time_label"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textColor="@color/sd_ink"
+            android:textSize="13sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/btnReportDate"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="56dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_button_outline"
+                android:background="@drawable/bg_field"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
                 android:text="@string/report_pick_date"
                 android:textAllCaps="false"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/sd_ink"
+                android:textSize="13sp"
+                app:backgroundTint="@null" />
 
             <Button
                 android:id="@+id/btnReportTime"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="8dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_button_outline"
+                android:background="@drawable/bg_field"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
                 android:text="@string/report_pick_time"
                 android:textAllCaps="false"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/sd_ink"
+                android:textSize="13sp"
+                app:backgroundTint="@null" />
         </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:text="@string/report_description_label"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textColor="@color/sd_ink"
+            android:textSize="13sp" />
 
         <EditText
             android:id="@+id/etReportDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:background="@drawable/bg_edittext"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_field"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
             android:gravity="top"
             android:hint="@string/report_description_hint"
             android:inputType="textCapSentences|textMultiLine"
             android:maxLength="500"
             android:minLines="4"
-            android:padding="14dp"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_secondary" />
+            android:padding="16dp"
+            android:textColor="@color/sd_ink"
+            android:textColorHint="@color/sd_muted"
+            android:textSize="14sp" />
 
         <EditText
             android:id="@+id/etReportBox"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="56dp"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_edittext"
+            android:background="@drawable/bg_field"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
             android:hint="@string/report_box_hint"
             android:inputType="number"
             android:maxLength="1"
-            android:paddingHorizontal="14dp"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_secondary" />
+            android:paddingHorizontal="16dp"
+            android:textColor="@color/sd_ink"
+            android:textColorHint="@color/sd_muted"
+            android:textSize="14sp" />
 
         <Button
             android:id="@+id/btnSubmitReport"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
+            style="@style/SdPrimaryButton"
             android:layout_marginTop="20dp"
-            android:background="@drawable/selector_button_primary"
-            android:text="@string/report_submit_button"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:text="@string/report_submit_button" />
 
         <ProgressBar
             android:id="@+id/progressReport"
@@ -135,6 +167,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"
+            android:indeterminateTint="@color/sd_emerald"
             android:visibility="gone" />
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

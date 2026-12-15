@@ -5,14 +5,14 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.eldroid_nullpoint.R
-import com.example.eldroid_nullpoint.databinding.ActivitySimpleListBinding
+import com.example.eldroid_nullpoint.databinding.ActivityHistoryBinding
 import com.example.eldroid_nullpoint.model.Transaction
 import com.example.eldroid_nullpoint.ui.equipment.EquipmentDetailActivity
 import com.google.firebase.auth.FirebaseAuth
 
 class ActivityHistoryActivity : AppCompatActivity(), ActivityHistoryContract.View {
 
-    private lateinit var binding: ActivitySimpleListBinding
+    private lateinit var binding: ActivityHistoryBinding
     private lateinit var presenter: ActivityHistoryContract.Presenter
     private lateinit var adapter: TransactionAdapter
 
@@ -20,7 +20,7 @@ class ActivityHistoryActivity : AppCompatActivity(), ActivityHistoryContract.Vie
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivitySimpleListBinding.inflate(layoutInflater)
+        binding = ActivityHistoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         currentUid = FirebaseAuth.getInstance().currentUser?.uid.orEmpty()
@@ -33,11 +33,13 @@ class ActivityHistoryActivity : AppCompatActivity(), ActivityHistoryContract.Vie
         binding.tvSubtitle.text = getString(R.string.subtitle_activity_history)
         binding.tvEmpty.text = getString(R.string.empty_activity)
 
-        adapter = TransactionAdapter { transaction ->
-            if (transaction.equipmentId.isNotBlank()) {
-                startActivity(EquipmentDetailActivity.intent(this, transaction.equipmentId))
+        adapter = TransactionAdapter(
+            onItemClick = { transaction ->
+                if (transaction.equipmentId.isNotBlank()) {
+                    startActivity(EquipmentDetailActivity.intent(this, transaction.equipmentId))
+                }
             }
-        }
+        )
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.adapter = adapter
 

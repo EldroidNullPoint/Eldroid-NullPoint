@@ -5,14 +5,14 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.eldroid_nullpoint.R
-import com.example.eldroid_nullpoint.databinding.ActivitySimpleListBinding
+import com.example.eldroid_nullpoint.databinding.ActivityNotificationsBinding
 import com.example.eldroid_nullpoint.model.AppNotification
 import com.example.eldroid_nullpoint.ui.equipment.EquipmentDetailActivity
 import com.google.firebase.auth.FirebaseAuth
 
 class NotificationsActivity : AppCompatActivity(), NotificationsContract.View {
 
-    private lateinit var binding: ActivitySimpleListBinding
+    private lateinit var binding: ActivityNotificationsBinding
     private lateinit var presenter: NotificationsContract.Presenter
     private lateinit var adapter: NotificationAdapter
 
@@ -20,7 +20,7 @@ class NotificationsActivity : AppCompatActivity(), NotificationsContract.View {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivitySimpleListBinding.inflate(layoutInflater)
+        binding = ActivityNotificationsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         currentUid = FirebaseAuth.getInstance().currentUser?.uid.orEmpty()
@@ -34,7 +34,10 @@ class NotificationsActivity : AppCompatActivity(), NotificationsContract.View {
         binding.tvEmpty.text = getString(R.string.empty_notifications)
         binding.btnHeaderAction.text = getString(R.string.mark_all_read)
 
-        adapter = NotificationAdapter { notification -> presenter.onNotificationClicked(notification) }
+        adapter = NotificationAdapter(
+            onItemClick = { notification -> presenter.onNotificationClicked(notification) },
+            onDeleteClick = { notification -> presenter.onDeleteClicked(notification) }
+        )
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.adapter = adapter
 

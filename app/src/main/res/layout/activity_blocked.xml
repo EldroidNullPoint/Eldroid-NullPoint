@@ -11,103 +11,110 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:paddingTop="48dp"
-        android:paddingBottom="28dp">
+        android:paddingHorizontal="20dp"
+        android:paddingTop="56dp"
+        android:paddingBottom="24dp">
 
         <FrameLayout
             android:id="@+id/blockedMarkCircle"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:background="@drawable/bg_circle_error_solid">
+            android:layout_width="124dp"
+            android:layout_height="124dp"
+            android:background="@drawable/bg_halo_red">
 
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+            <FrameLayout
+                android:layout_width="96dp"
+                android:layout_height="96dp"
                 android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_lock"
-                android:tint="@color/white" />
+                android:background="@drawable/bg_circle_error_solid">
+
+                <ImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_lock"
+                    android:tint="@color/white" />
+            </FrameLayout>
         </FrameLayout>
 
         <TextView
             android:id="@+id/tvBlockedTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="22dp"
+            android:fontFamily="@font/plus_jakarta_sans_extrabold"
             android:gravity="center"
             android:text="@string/blocked_account_title"
-            android:textColor="@color/error_red"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:textColor="@color/sd_red"
+            android:textSize="24sp" />
 
         <TextView
             android:id="@+id/tvBlockedMessage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
             android:gravity="center"
             android:lineSpacingExtra="3dp"
-            android:textColor="@color/text_primary"
-            android:textSize="15sp"
+            android:textColor="@color/sd_ink"
+            android:textSize="14sp"
             tools:text="You took multiple items in one borrowing transaction and did not fix it within the time limit." />
 
         <TextView
             android:id="@+id/tvBlockedDetails"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             android:gravity="center"
-            android:textColor="@color/error_red"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:textColor="@color/sd_red"
+            android:textSize="13sp"
             android:visibility="gone"
-            tools:text="Compartments: Box 2, Box 3" />
+            tools:text="Boxes: Box 2, Box 3" />
 
         <TextView
             android:id="@+id/tvBlockedToUnblock"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/bg_callout_amber"
-            android:gravity="center"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_note_amber"
+            android:drawablePadding="10dp"
+            android:drawableStart="@drawable/ic_alert"
+            android:drawableTint="@color/sd_amber_icon"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:gravity="center_vertical"
             android:lineSpacingExtra="2dp"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="16dp"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold"
+            android:padding="16dp"
+            android:textColor="@color/sd_ink"
+            android:textSize="14sp"
             tools:text="TO UNBLOCK: Go to the SmartDock administrator\'s office and bring all the items you took." />
 
         <TextView
             android:id="@+id/tvBlockedNote"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             android:gravity="center"
+            android:lineSpacingExtra="2dp"
             android:text="@string/blocked_account_note"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp" />
+            android:textColor="@color/sd_muted"
+            android:textSize="13sp" />
 
         <Button
             android:id="@+id/btnBackToLogin"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_button_primary"
-            android:text="@string/blocked_back_to_login"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            style="@style/SdPrimaryButton"
+            android:layout_marginTop="22dp"
+            android:text="@string/blocked_back_to_login" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             android:gravity="center"
             android:text="@string/surveillance_notice"
-            android:textColor="@color/text_secondary"
-            android:textSize="11sp" />
+            android:textColor="@color/sd_muted"
+            android:textSize="9sp" />
     </LinearLayout>
 </ScrollView>

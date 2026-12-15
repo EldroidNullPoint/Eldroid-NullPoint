@@ -28,9 +28,12 @@ class EquipmentListActivity : AppCompatActivity(), EquipmentListContract.View {
         binding.tvSubtitle.text = getString(R.string.subtitle_equipment_list)
         binding.tvEmpty.text = getString(R.string.empty_equipment)
 
-        adapter = EquipmentAdapter(currentUid) { equipment ->
-            startActivity(EquipmentDetailActivity.intent(this, equipment.id))
-        }
+        adapter = EquipmentAdapter(
+            currentUid = currentUid,
+            onItemClick = { equipment ->
+                startActivity(EquipmentDetailActivity.intent(this, equipment.id))
+            }
+        )
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.adapter = adapter
 

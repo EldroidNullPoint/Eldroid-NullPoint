@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -11,201 +12,288 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:paddingTop="40dp"
-        android:paddingBottom="28dp">
+        android:paddingHorizontal="20dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="22dp">
 
-        <FrameLayout
-            android:id="@+id/violationMarkCircle"
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:background="@drawable/bg_circle_overdue">
-
-            <ImageView
-                android:id="@+id/ivViolationMark"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_alert"
-                android:tint="@color/error_red" />
-        </FrameLayout>
-
-        <TextView
-            android:id="@+id/tvViolationTitle"
+        <!-- Status hero -->
+        <LinearLayout
+            android:id="@+id/violationHero"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:gravity="center"
-            android:textColor="@color/error_red"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            tools:text="MULTIPLE ITEMS DETECTED" />
+            android:background="@drawable/bg_status_red"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="18dp"
+            android:paddingVertical="22dp">
 
-        <TextView
-            android:id="@+id/tvViolationMessage"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:lineSpacingExtra="2dp"
-            android:textColor="@color/text_primary"
-            android:textSize="15sp"
-            tools:text="SmartDock detected that multiple items were removed during one borrowing transaction. Only one item is allowed per transaction." />
+            <FrameLayout
+                android:id="@+id/violationMarkCircle"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:background="@drawable/bg_halo_red">
 
+                <FrameLayout
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_icon_white_circle">
+
+                    <ImageView
+                        android:id="@+id/ivViolationMark"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_alert"
+                        app:tint="@color/sd_red" />
+                </FrameLayout>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvViolationTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="@font/plus_jakarta_sans_extrabold"
+                android:gravity="center"
+                android:textColor="@color/sd_red"
+                android:textSize="22sp"
+                tools:text="Multiple items detected" />
+
+            <TextView
+                android:id="@+id/tvViolationMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/sd_ink"
+                android:textSize="13sp"
+                tools:text="SmartDock detected that multiple items were removed during one borrowing transaction. Only one item is allowed per transaction." />
+        </LinearLayout>
+
+        <!-- Two equal stat cards -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/bg_card"
+            android:layout_marginTop="14dp"
             android:baselineAligned="false"
-            android:orientation="horizontal"
-            android:paddingVertical="14dp">
+            android:orientation="horizontal">
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_card_outline"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="14dp">
 
                 <TextView
                     android:id="@+id/tvDetectedBoxesLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/violation_detected_compartments"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    style="@style/SdStatLabel"
+                    tools:text="DETECTED BOXES" />
 
                 <TextView
                     android:id="@+id/tvDetectedBoxes"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
+                    android:fontFamily="@font/plus_jakarta_sans_extrabold"
                     android:gravity="center"
-                    android:textColor="@color/error_red"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    tools:text="Box 2, Box 3" />
+                    android:textColor="@color/sd_red"
+                    android:textSize="17sp"
+                    tools:text="Box 3, Box 4" />
             </LinearLayout>
-
-            <View
-                android:layout_width="1dp"
-                android:layout_height="match_parent"
-                android:background="@color/field_border" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_card_outline"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="14dp">
 
                 <TextView
                     android:id="@+id/tvAdditionalCountLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/violation_additional_items"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    style="@style/SdStatLabel"
+                    tools:text="ITEMS TAKEN" />
 
                 <TextView
                     android:id="@+id/tvAdditionalCount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    style="@style/SdStatValue"
                     android:layout_marginTop="4dp"
-                    android:textColor="@color/error_red"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
+                    android:textColor="@color/sd_red"
                     tools:text="2" />
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Countdown card -->
         <LinearLayout
             android:id="@+id/cardViolationCountdown"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/bg_card"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_status_forest"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <FrameLayout
+                android:layout_width="92dp"
+                android:layout_height="92dp">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/progressViolationTimeLeft"
+                    android:layout_width="92dp"
+                    android:layout_height="92dp"
+                    android:layout_gravity="center"
+                    android:max="30"
+                    app:indicatorColor="@color/sd_ring"
+                    app:indicatorInset="0dp"
+                    app:indicatorSize="86dp"
+                    app:trackColor="#33FFFFFF"
+                    app:trackThickness="9dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvViolationTimeLeft"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plus_jakarta_sans_extrabold"
+                        android:textColor="@color/white"
+                        android:textSize="26sp"
+                        tools:text="30" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/plus_jakarta_sans_medium"
+                        android:text="sec"
+                        android:textColor="@color/sd_mint"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                    android:text="@string/wrong_box_time_left"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvCountdownHelper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/plus_jakarta_sans_medium"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/violation_countdown_helper"
+                    android:textColor="@color/sd_mint"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tvWaitingLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:gravity="center"
-            android:orientation="vertical"
-            android:paddingVertical="12dp">
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_amber_dot" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/violation_countdown_label"
-                android:textColor="@color/text_secondary"
+                android:layout_marginStart="7dp"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:text="@string/waiting_tower_confirm"
+                android:textColor="@color/sd_muted"
                 android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/tvViolationTimeLeft"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textColor="@color/error_red"
-                android:textSize="34sp"
-                android:textStyle="bold"
-                tools:text="30 s" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvViolationInstruction"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_callout_amber"
-            android:gravity="center"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_note_amber"
+            android:drawablePadding="10dp"
+            android:drawableStart="@drawable/ic_alert"
+            android:drawableTint="@color/sd_amber_icon"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
             android:lineSpacingExtra="2dp"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="14dp"
-            android:textColor="@color/text_primary"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            tools:text="Please return the additional item(s) to their original compartments within 30 seconds to avoid an account restriction." />
+            android:padding="14dp"
+            android:textColor="@color/sd_ink"
+            android:textSize="13sp"
+            tools:text="Please return the additional item(s) within 30 seconds." />
 
         <TextView
             android:id="@+id/tvVerificationStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
             android:gravity="center"
-            android:textColor="@color/brand_dark_green"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:textColor="@color/sd_ink"
+            android:textSize="12sp"
             tools:text="Return verification: waiting for sensors..." />
 
         <TextView
             android:id="@+id/tvViolationWarning"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             android:gravity="center"
             android:text="@string/violation_warning"
-            android:textColor="@color/error_red"
-            android:textSize="13sp" />
+            android:textColor="@color/sd_red"
+            android:textSize="12sp" />
 
         <Button
             android:id="@+id/btnViolationBackToDashboard"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/bg_button_primary"
+            style="@style/SdPrimaryButton"
+            android:layout_marginTop="18dp"
             android:text="@string/violation_btn_back_dashboard"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:textStyle="bold"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/tvSurveillanceNotice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             android:gravity="center"
             android:text="@string/surveillance_notice"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:textColor="@color/sd_muted"
+            android:textSize="9sp" />
     </LinearLayout>
 </ScrollView>

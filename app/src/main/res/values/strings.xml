@@ -129,13 +129,13 @@
     <string name="wrong_box_blocked_title">Account blocked</string>
     <string name="wrong_box_title">Wrong box</string>
     <string name="dismiss">Dismiss</string>
-    <string name="wrong_box_page_title">Wrong box</string>
-    <string name="wrong_box_page_subtitle">The item was returned to the wrong box.</string>
-    <string name="wrong_box_placed">Placed in</string>
-    <string name="wrong_box_correct">Should be in</string>
+    <string name="wrong_box_page_title">Wrong box detected</string>
+    <string name="wrong_box_page_subtitle">Your item was placed in the wrong box.</string>
+    <string name="wrong_box_placed">PLACED IN</string>
+    <string name="wrong_box_correct">CORRECT BOX</string>
     <string name="wrong_box_warnings_left">Warnings left before block</string>
     <string name="wrong_box_warnings_left_value">%1$d</string>
-    <string name="wrong_box_time_left">Time left to fix</string>
+    <string name="wrong_box_time_left">Time left to correct</string>
     <string name="wrong_box_time_left_value">%1$d s</string>
     <string name="wrong_box_time_left_ended">Ended</string>
     <string name="wrong_box_instruction">Take the item out of Box %1$d and place it in Box %2$d now.</string>
@@ -148,6 +148,11 @@
     <string name="notification_type_warning">Warning</string>
     <string name="extension_duration_30min">+30 minutes</string>
     <string name="extension_duration_60min">+1 hour</string>
+    <string name="extension_duration_hint">Enter how much extra time you need</string>
+    <string name="extension_hours_hint">Hours</string>
+    <string name="extension_minutes_hint">Minutes</string>
+    <string name="extension_duration_invalid">Enter an extension time greater than 0 minutes.</string>
+    <string name="notification_delete">Delete</string>
     <string name="error_extension_reason_required">Please provide a reason for your extension request.</string>
     <string name="error_extension_already_pending">You already have a pending extension request for this item.</string>
     <string name="time_remaining">Time remaining: %1$s</string>
@@ -299,7 +304,7 @@
     <string name="iot_return_title">Item Returned!</string>
 
     <!-- Borrow confirmation screen (FR-05) -->
-    <string name="title_borrow_confirmation">Borrowing confirmed!</string>
+    <string name="title_borrow_confirmation">Borrowing confirmed</string>
     <string name="subtitle_borrow_confirmation">Your borrow has been recorded. Here are the details.</string>
     <string name="label_item">Item</string>
     <string name="label_box_location">Box location</string>
@@ -414,7 +419,7 @@
     <string name="violation_status_failed">Time is up. Your account is blocked. Visit the administrator\'s office to unblock it and bring the item(s) you took.</string>
     <string name="violation_status_blocked">Time is up. Your account is blocked. Visit the administrator\'s office to unblock it and bring the item(s) you took.</string>
 
-    <string name="violation_title_multi_removed">MULTIPLE ITEMS DETECTED</string>
+    <string name="violation_title_multi_removed">Multiple items detected</string>
     <string name="violation_msg_multi_removed">SmartDock detected that multiple items were removed during one borrowing transaction. Only one item is allowed per transaction.</string>
     <string name="violation_instr_multi_removed">Please return the additional item(s) to their original compartments within 30 seconds to avoid an account restriction.</string>
 
@@ -423,14 +428,14 @@
     <string name="violation_instr_multi_returned">Please ensure that only your currently borrowed item is being returned. Restore any additional items to their original compartments within 30 seconds.</string>
     <string name="violation_warning_multi_returned">If not fixed within the allotted time, your account will be blocked.</string>
 
-    <string name="violation_title_wrong_compartment">WRONG COMPARTMENT DETECTED</string>
+    <string name="violation_title_wrong_compartment">Wrong box detected</string>
     <string name="violation_msg_wrong_compartment">Your item was placed in the wrong compartment.</string>
     <string name="violation_instr_wrong_compartment">Please transfer your item to Compartment %1$d within 30 seconds to avoid an account restriction.</string>
     <string name="violation_warning_wrong_compartment">Failure to move the item to the correct compartment within the allotted time will result in an automatic account block.</string>
     <string name="violation_status_wrong_removed">Item removed from the wrong box. Place it in Box %1$d now.</string>
     <string name="violation_status_wrong_move">Move the item from Box %1$d to Box %2$d now.</string>
-    <string name="violation_title_wrong_compartment_corrected">THANK YOU FOR RETURNING IN THE RIGHT BOX</string>
-    <string name="violation_msg_wrong_compartment_corrected">Your item was returned to the correct compartment. Return recorded.</string>
+    <string name="violation_title_wrong_compartment_corrected">Returned in the right box</string>
+    <string name="violation_msg_wrong_compartment_corrected">Your item was returned to the correct box. Return recorded.</string>
 
     <string name="violation_title_loan_limit">BORROW LIMIT REACHED</string>
     <string name="violation_msg_loan_limit">You already have a borrowed item. Only one item may be borrowed at a time.</string>
@@ -450,7 +455,7 @@
     <string name="violation_instr_blocked">Visit the administrator\'s office to unblock your account.</string>
 
     <string name="rfid_repeated_tap_toast">You already tapped. Please complete your current transaction.</string>
-    <string name="blocked_account_title">ACCOUNT BLOCKED</string>
+    <string name="blocked_account_title">Account blocked</string>
     <string name="blocked_restricted_title">ACCOUNT RESTRICTED</string>
     <string name="blocked_back_to_login">Back to Login</string>
     <string name="blocked_account_note">Only an administrator can remove this restriction. Logging in again will show this page until your account is unblocked.</string>
@@ -501,7 +506,7 @@
     <string name="gate_msg_tower_tx_generic">A SmartDock transaction was interrupted because the tower lost power or its internet connection. Go to the administrator\'s office and bring the item you are supposed to borrow or return. Do not put or get items in the SmartDock during this time.</string>
     <string name="gate_btn_login">Back to Login</string>
     <string name="return_verifying_toast">Item detected in Box %1$d - verifying return…</string>
-    <string name="report_problem_button">Report a Problem</string>
+    <string name="report_problem_button">Report Incident</string>
     <string name="report_screen_title">Report a Happening</string>
     <string name="report_screen_subtitle">Tell the administrator what happened so they can review the surveillance footage and your records.</string>
     <string name="report_category_label">What category of report?</string>
@@ -548,4 +553,15 @@
     <string name="blocked_unblock_return_no_borrow">TO UNBLOCK: Go to the SmartDock administrator\'s office and bring the item(s) you placed in the box.</string>
     <string name="wrong_compartment_correct_label">Correct compartment</string>
     <string name="wrong_compartment_wrong_label">Placed in</string>
+    <string name="waiting_tower_confirm">Time is up - waiting for the tower to confirm...</string>
+    <string name="extension_duration_heading">Extension duration</string>
+    <string name="extension_reason_label">Reason</string>
+    <string name="login_subtitle">Sign in to your SmartDock borrower account</string>
+    <string name="wrong_box_countdown_helper_default">Move your item to the correct box before the timer ends to avoid account restrictions.</string>
+    <string name="wrong_box_countdown_helper">Move your item to Box %1$d before the timer ends to avoid account restrictions.</string>
+    <string name="violation_countdown_helper">Return the extra item(s) before the timer ends to avoid account restrictions.</string>
+    <string name="blocked_to_unblock_full">TO UNBLOCK: Go to the SmartDock administrator\'s office and bring all the items you took.</string>
+    <string name="violation_stat_detected_boxes">DETECTED BOXES</string>
+    <string name="violation_stat_items_taken">ITEMS TAKEN</string>
+    <string name="terms_subtitle_short">Effective from the date of account registration.</string>
 </resources>

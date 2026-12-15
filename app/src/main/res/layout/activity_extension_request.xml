@@ -1,233 +1,249 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Extension Request screen (spec §15).
-    Borrower selects a duration and provides a reason.
-    Shows pending/approved/rejected status for an existing request.
--->
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:fillViewport="true"
-    tools:context=".ExtensionRequestActivity">
+    android:clipToPadding="false"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:paddingTop="24dp"
-        android:paddingBottom="40dp">
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="34dp">
 
-        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layout_marginBottom="24dp">
+            android:orientation="horizontal">
 
             <ImageView
                 android:id="@+id/ivBack"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="-5dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/cd_back"
-                android:padding="12dp"
-                android:src="@drawable/ic_back" />
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_back_mint"
+                android:contentDescription="@null"
+                android:padding="11dp"
+                android:src="@drawable/ic_back"
+                app:tint="@color/sd_ink" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
+                android:fontFamily="@font/plus_jakarta_sans_extrabold"
                 android:text="@string/title_extension_request"
-                android:textColor="@color/text_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textColor="@color/sd_ink"
+                android:textSize="23sp" />
         </LinearLayout>
 
-        <!-- Loading indicator -->
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:indeterminateTint="@color/brand_green"
+            android:layout_marginTop="24dp"
+            android:indeterminateTint="@color/sd_emerald"
             android:visibility="gone" />
 
-        <!-- Equipment info card -->
         <LinearLayout
             android:id="@+id/cardEquipmentInfo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_card_dark"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_status_forest"
             android:orientation="vertical"
-            android:padding="18dp"
-            android:layout_marginBottom="20dp">
+            android:padding="18dp">
 
-            <TextView
-                android:id="@+id/tvEquipmentName"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                tools:text="Microphone 01" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvEquipmentName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/plus_jakarta_sans_extrabold"
+                    android:textColor="@color/white"
+                    android:textSize="17sp"
+                    tools:text="Microphone 01" />
+
+                <TextView
+                    android:id="@+id/tvOverdueChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_pill_overdue"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                    android:paddingHorizontal="9dp"
+                    android:paddingVertical="4dp"
+                    android:textColor="@color/sd_red"
+                    android:textSize="11sp"
+                    android:visibility="gone"
+                    tools:text="Overdue 6h 29m"
+                    tools:visibility="visible" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvCurrentDue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:alpha="0.75"
-                android:textColor="@color/white"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:textColor="@color/sd_mint"
                 android:textSize="13sp"
-                tools:text="Due: Sep 27, 4:15 PM · Time remaining: 1h 20m" />
+                tools:text="Due: Sep 27, 4:15 PM" />
         </LinearLayout>
 
-        <!-- Existing pending/approved/rejected request status -->
         <LinearLayout
             android:id="@+id/cardExistingRequest"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_pill_due_soon"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_panel_pale"
             android:orientation="vertical"
             android:padding="16dp"
-            android:layout_marginBottom="20dp"
-            android:visibility="gone"
-            tools:visibility="visible">
+            android:visibility="gone">
 
             <TextView
                 android:id="@+id/tvExistingRequestStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                tools:text="Extension request pending" />
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:textColor="@color/sd_ink"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/tvExistingRequestDetail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp"
-                tools:text="Your current due time remains unchanged until the administrator reviews your request." />
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:textColor="@color/sd_muted"
+                android:textSize="13sp" />
         </LinearLayout>
 
-        <!-- Request form (hidden when a pending request already exists) -->
         <LinearLayout
             android:id="@+id/formContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:visibility="visible">
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/plus_jakarta_sans_extrabold"
+                android:text="@string/extension_duration_heading"
+                android:textColor="@color/sd_ink"
+                android:textSize="16sp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Extension duration"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="10dp" />
+                android:layout_marginTop="3dp"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:text="@string/extension_duration_hint"
+                android:textColor="@color/sd_muted"
+                android:textSize="12sp" />
 
-            <!-- Duration options -->
-            <RadioGroup
-                android:id="@+id/rgDuration"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp">
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
 
-                <RadioButton
-                    android:id="@+id/rb30min"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:checked="true"
-                    android:gravity="center_vertical"
-                    android:paddingStart="12dp"
-                    android:text="@string/extension_duration_30min"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
+                <EditText
+                    android:id="@+id/etHours"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_field"
+                    android:fontFamily="@font/plus_jakarta_sans_regular"
+                    android:hint="@string/extension_hours_hint"
+                    android:inputType="number"
+                    android:maxLength="3"
+                    android:maxLines="1"
+                    android:paddingHorizontal="16dp"
+                    android:textColor="@color/sd_ink"
+                    android:textColorHint="@color/sd_muted"
+                    android:textSize="15sp" />
 
-                <RadioButton
-                    android:id="@+id/rb60min"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:gravity="center_vertical"
-                    android:paddingStart="12dp"
-                    android:text="@string/extension_duration_60min"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
-            </RadioGroup>
+                <EditText
+                    android:id="@+id/etMinutes"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_field"
+                    android:fontFamily="@font/plus_jakarta_sans_regular"
+                    android:hint="@string/extension_minutes_hint"
+                    android:inputType="number"
+                    android:maxLength="3"
+                    android:maxLines="1"
+                    android:paddingHorizontal="16dp"
+                    android:textColor="@color/sd_ink"
+                    android:textColorHint="@color/sd_muted"
+                    android:textSize="15sp" />
+            </LinearLayout>
 
             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/extension_reason_label"
+                android:textColor="@color/sd_ink"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etReason"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Reason"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                app:boxCornerRadiusBottomEnd="16dp"
-                app:boxCornerRadiusBottomStart="16dp"
-                app:boxCornerRadiusTopEnd="16dp"
-                app:boxCornerRadiusTopStart="16dp"
-                app:boxStrokeColor="@color/brand_green"
-                app:cursorColor="@color/brand_green"
-                app:hintEnabled="false">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etReason"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="top|start"
-                    android:hint="@string/extension_reason_hint"
-                    android:inputType="textMultiLine|textCapSentences"
-                    android:lines="3"
-                    android:maxLines="5" />
-            </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_field"
+                android:fontFamily="@font/plus_jakarta_sans_regular"
+                android:gravity="top|start"
+                android:hint="@string/extension_reason_hint"
+                android:inputType="textMultiLine|textCapSentences"
+                android:lines="3"
+                android:maxLines="5"
+                android:minHeight="96dp"
+                android:padding="16dp"
+                android:textColor="@color/sd_ink"
+                android:textColorHint="@color/sd_muted"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/tvReasonError"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/error_red"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:textColor="@color/sd_red"
                 android:textSize="12sp"
-                android:visibility="gone"
-                android:layout_marginBottom="16dp"
-                tools:text="Please provide a reason." />
+                android:visibility="gone" />
 
-            <!-- Submit button -->
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp">
+                android:layout_marginTop="18dp">
 
                 <Button
                     android:id="@+id/btnSubmit"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:background="@drawable/selector_button_primary"
-                    app:backgroundTint="@null"
-                    android:elevation="0dp"
-                    android:text="@string/btn_request_extension"
-                    android:textAllCaps="false"
-                    android:textColor="@color/white"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    style="@style/SdPrimaryButton"
+                    android:text="@string/btn_request_extension" />
 
                 <ProgressBar
                     android:id="@+id/progressSubmit"
@@ -242,13 +258,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/bg_card_muted"
-                android:lineSpacingExtra="3dp"
+                android:background="@drawable/bg_note_mint"
+                android:drawablePadding="10dp"
+                android:drawableStart="@drawable/ic_clock"
+                android:drawableTint="@color/sd_emerald"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:gravity="center_vertical"
+                android:lineSpacingExtra="2dp"
                 android:padding="14dp"
                 android:text="@string/extension_due_unchanged_note"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/sd_ink"
                 android:textSize="12sp" />
         </LinearLayout>
-
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

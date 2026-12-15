@@ -86,15 +86,6 @@ class LoginActivity : AppCompatActivity(), LoginContract.View {
             )
         }
 
-        binding.tvForgotPassword.setOnClickListener {
-            val intent = Intent(this, ForgotPasswordActivity::class.java)
-            intent.putExtra(
-                ForgotPasswordActivity.EXTRA_EMAIL,
-                binding.etEmail.text.toString().trim()
-            )
-            startActivity(intent)
-        }
-
         binding.btnGoogleLogin.setOnClickListener {
             showLoading(true)
             googleSignInLauncher.launch(googleSignInClient.signInIntent)

@@ -18,6 +18,7 @@ interface NotificationsContract {
         fun onRetry()
         fun onNotificationClicked(notification: AppNotification)
         fun onMarkAllReadClicked()
+        fun onDeleteClicked(notification: AppNotification)
         fun detach()
     }
 }

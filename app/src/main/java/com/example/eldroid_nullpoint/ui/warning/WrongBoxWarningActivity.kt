@@ -56,11 +56,9 @@ class WrongBoxWarningActivity : AppCompatActivity() {
     private val ticker = object : Runnable {
         override fun run() {
             val seconds = RfidSessionManager.remainingSeconds()
-            binding.tvTimeLeft.text = if (seconds > 0) {
-                getString(R.string.wrong_box_time_left_value, seconds)
-            } else {
-                getString(R.string.wrong_box_time_left_ended)
-            }
+            binding.tvTimeLeft.text = seconds.coerceAtLeast(0).toString()
+            binding.progressTimeLeft.progress = seconds.coerceIn(0, 30)
+            binding.tvWaitingLine.visibility = if (seconds <= 0) View.VISIBLE else View.GONE
             handler.postDelayed(this, 250L)
         }
     }
@@ -107,10 +105,10 @@ class WrongBoxWarningActivity : AppCompatActivity() {
             if (blocked) R.drawable.ic_lock else R.drawable.ic_alert
         )
         binding.warningMarkCircle.setBackgroundResource(
-            if (blocked) R.drawable.bg_circle_error_solid else R.drawable.bg_circle_overdue
+            if (blocked) R.drawable.bg_circle_error_solid else R.drawable.bg_halo_red
         )
         binding.ivWarningMark.setColorFilter(
-            if (blocked) android.graphics.Color.WHITE else getColor(R.color.error_red)
+            if (blocked) getColor(R.color.sd_red) else getColor(R.color.sd_red)
         )
 
         val hasBoxes = actualBox > 0 && expectedBox > 0
@@ -124,14 +122,12 @@ class WrongBoxWarningActivity : AppCompatActivity() {
                 R.string.wrong_box_warnings_left_value,
                 remainingWarnings
             )
-            binding.tvWarningInstruction.text = if (blocked) {
-                getString(R.string.blocked_page_instruction, actualBox, expectedBox)
+            binding.tvCountdownHelper.text = if (blocked) {
+                getString(R.string.wrong_box_countdown_helper_default)
             } else {
-                getString(R.string.wrong_box_instruction, actualBox, expectedBox)
+                getString(R.string.wrong_box_countdown_helper, expectedBox)
             }
             watchExpectedBox(expectedBox)
-        } else {
-            binding.tvWarningInstruction.setText(R.string.blocked_generic_body)
         }
     }
 

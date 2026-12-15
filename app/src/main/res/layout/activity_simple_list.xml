@@ -1,26 +1,41 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-    Shared full-list screen: a titled list with loading / empty / error states.
-    Used by EquipmentListActivity, ActivityHistoryActivity and NotificationsActivity,
-    which only differ in what they load and which row layout they bind.
--->
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
     android:orientation="vertical"
-    android:paddingHorizontal="24dp"
-    android:paddingTop="24dp">
+    android:paddingHorizontal="20dp"
+    android:paddingTop="20dp">
 
-    <ImageView
-        android:id="@+id/ivBack"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="-6dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@null"
-        android:padding="12dp"
-        android:src="@drawable/ic_back" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/ivBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_back_mint"
+            android:contentDescription="@null"
+            android:padding="11dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/sd_ink" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/plus_jakarta_sans_extrabold"
+            android:textColor="@color/sd_ink"
+            android:textSize="23sp"
+            tools:text="Equipment" />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -30,71 +45,64 @@
         android:orientation="horizontal">
 
         <TextView
-            android:id="@+id/tvTitle"
+            android:id="@+id/tvSubtitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="@color/text_primary"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            tools:text="Equipment" />
+            android:fontFamily="@font/plus_jakarta_sans_medium"
+            android:textColor="@color/sd_muted"
+            android:textSize="13sp"
+            tools:text="Live status of every SmartDock box" />
 
-        <!-- Optional screen-level action, e.g. "Mark all read" on Notifications. -->
         <TextView
             android:id="@+id/btnHeaderAction"
-            style="@style/SeeAllButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:padding="6dp"
             android:text="@string/mark_all_read"
-            android:visibility="gone"
-            tools:visibility="visible" />
+            android:textColor="@color/sd_emerald"
+            android:textSize="13sp"
+            android:visibility="gone" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvSubtitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="16dp"
-        android:textColor="@color/text_secondary"
-        android:textSize="14sp"
-        tools:text="Live status of every SmartDock box" />
 
     <ProgressBar
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="48dp"
-        android:indeterminateTint="@color/brand_green"
-        android:visibility="gone"
-        tools:visibility="gone" />
+        android:layout_marginTop="40dp"
+        android:indeterminateTint="@color/sd_emerald"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/tvEmpty"
         style="@style/DashboardEmptyText"
-        android:visibility="gone"
-        tools:text="No equipment registered yet."
-        tools:visibility="gone" />
+        android:layout_marginTop="16dp"
+        android:textColor="@color/sd_muted"
+        android:visibility="gone" />
 
     <LinearLayout
         android:id="@+id/errorState"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_pill_overdue"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_note_amber"
         android:orientation="vertical"
         android:padding="18dp"
-        android:visibility="gone"
-        tools:visibility="gone">
+        android:visibility="gone">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:drawablePadding="10dp"
             android:drawableStart="@drawable/ic_alert"
+            android:drawableTint="@color/sd_amber_icon"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             android:gravity="center_vertical"
-            android:lineSpacingExtra="3dp"
             android:text="@string/error_load_dashboard"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/sd_ink"
             android:textSize="13sp" />
 
         <TextView
@@ -103,21 +111,21 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:background="?attr/selectableItemBackgroundBorderless"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:padding="4dp"
             android:text="@string/btn_retry"
-            android:textColor="@color/brand_dark_green"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:textColor="@color/sd_emerald"
+            android:textSize="13sp" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="14dp"
         android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingBottom="24dp"
-        tools:itemCount="6"
+        tools:itemCount="4"
         tools:listitem="@layout/item_equipment" />
-
 </LinearLayout>

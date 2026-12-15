@@ -98,14 +98,14 @@ class ViolationActivity : AppCompatActivity() {
             if (violationType == TYPE_BLOCKED) return
             val remainingMs = remainingMs()
             val seconds = ((remainingMs + 999) / 1000).toInt().coerceAtLeast(0)
+            binding.progressViolationTimeLeft.progress = seconds.coerceIn(0, 30)
+            binding.tvWaitingLine.visibility = if (remainingMs <= 0 && serverStatus != "EXPIRED") View.VISIBLE else View.GONE
             if (remainingMs > 0) {
-                binding.tvViolationTimeLeft.text = getString(R.string.violation_time_left_value, seconds)
+                binding.tvViolationTimeLeft.text = seconds.toString()
             } else if (serverStatus == "EXPIRED") {
-                binding.tvViolationTimeLeft.setText(R.string.violation_time_expired)
+                binding.tvViolationTimeLeft.text = "0"
             } else {
-                // The tower owns the timeout. Do not claim "expired" locally: the
-                // fix may have arrived at the boundary and the RESET is in flight.
-                binding.tvViolationTimeLeft.text = getString(R.string.violation_time_left_value, 0)
+                binding.tvViolationTimeLeft.text = "0"
                 binding.tvVerificationStatus.setText(R.string.violation_status_verifying)
             }
             handler.postDelayed(this, 250L)
@@ -218,11 +218,19 @@ class ViolationActivity : AppCompatActivity() {
         binding.tvViolationInstruction.text = instruction
         binding.tvViolationWarning.text = warning
         binding.ivViolationMark.setImageResource(if (blocked) R.drawable.ic_lock else R.drawable.ic_alert)
-        binding.violationMarkCircle.setBackgroundResource(
-            if (blocked) R.drawable.bg_circle_error_solid else R.drawable.bg_circle_overdue
+        binding.violationHero.setBackgroundResource(
+            if (blocked) R.drawable.bg_status_red else R.drawable.bg_status_red
         )
-        binding.ivViolationMark.setColorFilter(
-            if (blocked) android.graphics.Color.WHITE else getColor(R.color.error_red)
+        binding.violationMarkCircle.setBackgroundResource(
+            if (blocked) R.drawable.bg_circle_error_solid else R.drawable.bg_halo_red
+        )
+        binding.ivViolationMark.setColorFilter(getColor(R.color.sd_red))
+        binding.tvCountdownHelper.setText(
+            if (violationType == TYPE_WRONG_COMPARTMENT) {
+                getString(R.string.wrong_box_countdown_helper, expectedBox)
+            } else {
+                getString(R.string.violation_countdown_helper)
+            }
         )
 
         if (violationType == TYPE_RETURN_NO_BORROW || violationType == TYPE_RETURN_NOT_ALLOWED) {
@@ -364,6 +372,11 @@ class ViolationActivity : AppCompatActivity() {
                 handler.removeCallbacks(ticker)
                 binding.tvViolationTitle.setText(R.string.violation_title_wrong_compartment_corrected)
                 binding.tvViolationMessage.setText(R.string.violation_msg_wrong_compartment_corrected)
+                binding.violationHero.setBackgroundResource(R.drawable.bg_status_mint)
+                binding.tvViolationTitle.setTextColor(getColor(R.color.sd_forest))
+                binding.tvWaitingLine.visibility = View.GONE
+                binding.tvViolationMessage.setTextColor(getColor(R.color.sd_ink))
+                binding.ivViolationMark.setImageResource(R.drawable.ic_check_circle)
                 binding.cardViolationCountdown.visibility = View.GONE
                 binding.tvViolationInstruction.visibility = View.GONE
                 binding.tvViolationWarning.visibility = View.GONE

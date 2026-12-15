@@ -103,8 +103,7 @@ service cloud.firestore {
     match /users/{userId} {
       function adminEditableOnly() {
         return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'firstName', 'lastName', 'rfidCardUid', 'notificationsEnabled',
-          'flagged', 'flagReason', 'flaggedAt', 'accountStatus',
+          'rfidCardUid', 'accountStatus',
           'accountStatusReason', 'accountStatusUpdatedAt', 'rfidStatus',
           'rfidStatusReason', 'rfidStatusUpdatedAt', 'rfidAssignedAt',
           'wrongBoxWarnings', 'blockedReason', 'blockedAt'
@@ -568,7 +567,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
         && request.resource.data.read == true;
 
-      allow delete: if false;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
     // Borrower-submitted incident reports (Report a Happening).
     // Borrower creates own NEW report only; admin reviews; never deletable.

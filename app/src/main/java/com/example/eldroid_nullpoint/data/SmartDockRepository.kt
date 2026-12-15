@@ -80,4 +80,7 @@ object SmartDockRepository {
         }
         return batch.commit()
     }
+
+    fun deleteNotification(id: String): Task<Void> =
+        firestore.collection(AppNotification.COLLECTION).document(id).delete()
 }

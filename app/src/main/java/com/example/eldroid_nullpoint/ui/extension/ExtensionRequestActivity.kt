@@ -64,9 +64,16 @@ class ExtensionRequestActivity : AppCompatActivity(), ExtensionRequestContract.V
         binding.ivBack.setOnClickListener { finish() }
 
         binding.btnSubmit.setOnClickListener {
-            val minutes = when (binding.rgDuration.checkedRadioButtonId) {
-                R.id.rb60min -> 60
-                else         -> 30
+            val hours = binding.etHours.text?.toString()?.trim()?.toIntOrNull() ?: 0
+            val mins = binding.etMinutes.text?.toString()?.trim()?.toIntOrNull() ?: 0
+            val minutes = hours * 60 + mins
+            if (minutes <= 0) {
+                Toast.makeText(
+                    this,
+                    getString(R.string.extension_duration_invalid),
+                    Toast.LENGTH_LONG
+                ).show()
+                return@setOnClickListener
             }
             val reason = binding.etReason.text?.toString().orEmpty()
             binding.tvReasonError.visibility = View.GONE
@@ -100,13 +107,21 @@ class ExtensionRequestActivity : AppCompatActivity(), ExtensionRequestContract.V
 
     override fun showEquipmentInfo(name: String, dueAt: Long) {
         binding.tvEquipmentName.text = name.ifBlank { getString(R.string.label_item) }
-        val dueText = if (dueAt > 0L) {
-            val remaining = TimeFormat.dueLabel(dueAt)
-            "Due: ${TimeFormat.dateTime(dueAt)}  ·  $remaining"
+        binding.tvCurrentDue.text = if (dueAt > 0L) "Due: ${TimeFormat.dateTime(dueAt)}" else ""
+        val now = System.currentTimeMillis()
+        if (dueAt > 0L && now > dueAt) {
+            val mins = (now - dueAt) / 60000L
+            val h = mins / 60
+            val m = mins % 60
+            binding.tvOverdueChip.text = when {
+                h > 0 && m > 0 -> "Overdue ${h}h ${m}m"
+                h > 0 -> "Overdue ${h}h"
+                else -> "Overdue ${m}m"
+            }
+            binding.tvOverdueChip.visibility = View.VISIBLE
         } else {
-            ""
+            binding.tvOverdueChip.visibility = View.GONE
         }
-        binding.tvCurrentDue.text = dueText
     }
 
     /**

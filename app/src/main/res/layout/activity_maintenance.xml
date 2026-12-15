@@ -1,34 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/brand_dark_green"
+    android:background="@color/sd_forest"
     android:gravity="center"
     android:orientation="vertical"
     android:padding="32dp">
 
-    <ImageView
-        android:layout_width="96dp"
-        android:layout_height="96dp"
-        android:contentDescription="@null"
-        android:src="@drawable/eldroid_logo" />
+    <FrameLayout
+        android:layout_width="132dp"
+        android:layout_height="132dp"
+        android:background="@drawable/bg_halo_white">
+
+        <FrameLayout
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_panel_white">
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/eldroid_logo" />
+        </FrameLayout>
+    </FrameLayout>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
+        android:fontFamily="@font/plus_jakarta_sans_extrabold"
+        android:gravity="center"
         android:text="@string/maintenance_title"
         android:textColor="@color/white"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:textSize="24sp" />
 
     <TextView
         android:id="@+id/tvMaintenanceMessage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/plus_jakarta_sans_medium"
         android:gravity="center"
+        android:lineSpacingExtra="2dp"
         android:text="@string/maintenance_message"
-        android:textColor="@color/white"
-        android:textSize="15sp" />
+        android:textColor="@color/sd_mint"
+        android:textSize="14sp" />
 </LinearLayout>

@@ -19,7 +19,8 @@ import com.example.eldroid_nullpoint.util.TimeFormat
  */
 class EquipmentAdapter(
     private val currentUid: String,
-    private val onItemClick: (Equipment) -> Unit = {}
+    private val onItemClick: (Equipment) -> Unit = {},
+    private val itemLayoutRes: Int = R.layout.item_equipment
 ) : RecyclerView.Adapter<EquipmentAdapter.EquipmentViewHolder>() {
 
     private val items = mutableListOf<Equipment>()
@@ -31,9 +32,8 @@ class EquipmentAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EquipmentViewHolder {
-        val binding = ItemEquipmentBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
-        )
+        val view = LayoutInflater.from(parent.context).inflate(itemLayoutRes, parent, false)
+        val binding = ItemEquipmentBinding.bind(view)
         return EquipmentViewHolder(binding)
     }
 

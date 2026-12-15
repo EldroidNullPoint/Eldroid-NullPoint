@@ -1,15 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-    Detail for one SmartDock box. Covers FR-05 (item name, borrow time, return time,
-    box location) with a live listener, plus a Borrow / Return action that stands in
-    for the RFID tap at the tower while the hardware is being built. Exactly one of
-    the two buttons is shown, and only when the action is valid for this borrower.
--->
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:clipToPadding="false"
     android:fillViewport="true"
     tools:context=".EquipmentDetailActivity">
 
@@ -17,167 +13,230 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="28dp"
-        android:paddingTop="24dp"
-        android:paddingBottom="32dp">
+        android:paddingHorizontal="22dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="34dp">
 
-        <ImageView
-            android:id="@+id/ivBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="-6dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@null"
-            android:padding="12dp"
-            android:src="@drawable/ic_back" />
-
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/ivPhoto"
-            android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_thumbnail"
-            android:contentDescription="@null"
-            android:scaleType="centerCrop"
-            app:shapeAppearanceOverlay="@style/DetailPhotoShape"
-            tools:src="@drawable/equip_projector" />
-
-        <TextView
-            android:id="@+id/tvName"
+        <!-- Header row: back button, item name, status badge -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_back_pale_green"
+                android:contentDescription="@null"
+                android:padding="11dp"
+                android:src="@drawable/ic_back"
+                app:tint="@color/sd_dark_green" />
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/sd_dark_green"
+                android:textSize="23sp"
+                android:textStyle="bold"
+                tools:text="Epson LCD Projector" />
+
+            <TextView
+                android:id="@+id/tvStatusPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_available"
+                android:paddingHorizontal="11dp"
+                android:paddingVertical="6dp"
+                android:textColor="@color/sd_dark_green"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="Available" />
+        </LinearLayout>
+
+        <!-- Image frame -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
             android:layout_marginTop="18dp"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="@color/text_primary"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            tools:text="Epson LCD Projector" />
+            android:background="@drawable/bg_image_frame"
+            android:padding="10dp">
 
-        <TextView
-            android:id="@+id/tvStatusPill"
-            android:layout_width="wrap_content"
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter"
+                app:shapeAppearanceOverlay="@style/DetailPhotoShape"
+                tools:src="@drawable/equip_projector" />
+        </FrameLayout>
+
+        <!-- Two equal tiles: Category / SmartDock box -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/bg_pill_available"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp"
-            android:textColor="@color/brand_dark_green"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            tools:text="Available" />
+            android:layout_marginTop="16dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
 
-        <!-- What the borrower has to do at the tower, per the current status -->
+            <LinearLayout
+                android:id="@+id/rowCategory"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_outline"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detail_category"
+                    android:textColor="@color/sd_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/sd_dark_green"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="Audio Visual" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_outline"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detail_box"
+                    android:textColor="@color/sd_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/sd_dark_green"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="Box 1" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Instruction card -->
         <TextView
             android:id="@+id/tvHint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/bg_card_muted"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card_dark"
             android:drawablePadding="12dp"
             android:drawableStart="@drawable/ic_box"
+            android:drawableTint="@color/sd_mint"
             android:gravity="center_vertical"
             android:lineSpacingExtra="3dp"
             android:padding="16dp"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/white"
             android:textSize="13sp"
             tools:text="Tap your RFID card on the SmartDock tower, then take it from Box 1." />
 
-        <View
+        <!-- Remaining detail rows -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="22dp"
-            android:background="@color/divider" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card_outline"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
 
-        <LinearLayout
-            android:id="@+id/rowCategory"
-            style="@style/DetailRow">
+            <LinearLayout
+                android:id="@+id/rowHolder"
+                style="@style/DetailRow"
+                tools:visibility="visible">
 
-            <TextView
-                style="@style/DetailRowLabel"
-                android:text="@string/detail_category" />
+                <TextView
+                    style="@style/DetailRowLabel"
+                    android:text="@string/detail_holder" />
 
-            <TextView
-                android:id="@+id/tvCategory"
-                style="@style/DetailRowValue"
-                tools:text="Audio Visual" />
+                <TextView
+                    android:id="@+id/tvHolder"
+                    style="@style/DetailRowValue"
+                    tools:text="You" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/sd_divider" />
+
+            <LinearLayout
+                android:id="@+id/rowBorrowedAt"
+                style="@style/DetailRow">
+
+                <TextView
+                    style="@style/DetailRowLabel"
+                    android:text="@string/detail_borrowed_at" />
+
+                <TextView
+                    android:id="@+id/tvBorrowedAt"
+                    style="@style/DetailRowValue"
+                    tools:text="Sep 10, 9:12 AM" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/sd_divider" />
+
+            <LinearLayout
+                android:id="@+id/rowDueAt"
+                style="@style/DetailRow">
+
+                <TextView
+                    style="@style/DetailRowLabel"
+                    android:text="@string/detail_due_at" />
+
+                <TextView
+                    android:id="@+id/tvDueAt"
+                    style="@style/DetailRowValue"
+                    tools:text="Sep 10, 3:12 PM" />
+            </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout style="@style/DetailRow">
-
-            <TextView
-                style="@style/DetailRowLabel"
-                android:text="@string/detail_box" />
-
-            <TextView
-                android:id="@+id/tvBox"
-                style="@style/DetailRowValue"
-                tools:text="Box 1" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/rowHolder"
-            style="@style/DetailRow"
-            tools:visibility="visible">
-
-            <TextView
-                style="@style/DetailRowLabel"
-                android:text="@string/detail_holder" />
-
-            <TextView
-                android:id="@+id/tvHolder"
-                style="@style/DetailRowValue"
-                tools:text="You" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/rowBorrowedAt"
-            style="@style/DetailRow">
-
-            <TextView
-                style="@style/DetailRowLabel"
-                android:text="@string/detail_borrowed_at" />
-
-            <TextView
-                android:id="@+id/tvBorrowedAt"
-                style="@style/DetailRowValue"
-                tools:text="Sep 10, 9:12 AM" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/rowDueAt"
-            style="@style/DetailRow">
-
-            <TextView
-                style="@style/DetailRowLabel"
-                android:text="@string/detail_due_at" />
-
-            <TextView
-                android:id="@+id/tvDueAt"
-                style="@style/DetailRowValue"
-                tools:text="Sep 10, 3:12 PM" />
-        </LinearLayout>
-
-        <!-- ============ Borrow / Return / Extension actions ============ -->
-        <!--
-            The RFID gate overlay (rfidGateOverlay) is always shown at a fixed
-            minimum height. When locked it covers the entire action card and
-            swallows all touch events so the buttons are unreachable.
-            When unlocked (presenter calls showRfidGate(false)) the overlay
-            disappears and the buttons become interactive.
-        -->
-
-        <!-- Gate overlay — always rendered at fixed height, sits on top via elevation -->
+        <!-- RFID gate overlay -->
         <LinearLayout
             android:id="@+id/rfidGateOverlay"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:minHeight="160dp"
-            android:background="@drawable/bg_card_muted"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_panel_soft"
             android:clickable="true"
-            android:focusable="true"
             android:elevation="4dp"
+            android:focusable="true"
             android:gravity="center"
+            android:minHeight="160dp"
             android:orientation="vertical"
             android:padding="24dp"
             android:visibility="visible">
@@ -187,7 +246,7 @@
                 android:layout_height="40dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_rfid"
-                app:tint="@color/brand_dark_green" />
+                app:tint="@color/sd_dark_green" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -196,7 +255,7 @@
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:text="@string/rfid_gate_title"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/sd_dark_green"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -206,10 +265,9 @@
                 android:layout_marginTop="6dp"
                 android:gravity="center"
                 android:text="@string/rfid_gate_subtitle"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/sd_text_secondary"
                 android:textSize="13sp" />
 
-            <!-- Optional link to Rules and Regulations -->
             <TextView
                 android:id="@+id/tvRulesLink"
                 android:layout_width="wrap_content"
@@ -219,19 +277,17 @@
                 android:gravity="center"
                 android:padding="4dp"
                 android:text="@string/rfid_gate_rules_link"
-                android:textColor="@color/brand_dark_green"
+                android:textColor="@color/sd_link_green"
                 android:textSize="13sp"
                 android:textStyle="bold" />
-
         </LinearLayout>
 
-        <!-- Action area — sits below the gate in normal flow.
-             When the gate is hidden (unlocked) this area is fully interactive. -->
+        <!-- Action area -->
         <LinearLayout
             android:id="@+id/actionArea"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="18dp"
             android:orientation="vertical"
             android:visibility="gone"
             tools:visibility="visible">
@@ -243,31 +299,31 @@
                 <Button
                     android:id="@+id/btnBorrow"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="54dp"
                     android:background="@drawable/selector_button_primary"
-                    app:backgroundTint="@null"
                     android:elevation="0dp"
                     android:text="@string/btn_borrow"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
                     android:visibility="gone"
+                    app:backgroundTint="@null"
                     tools:visibility="visible" />
 
                 <Button
                     android:id="@+id/btnReturn"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="54dp"
                     android:background="@drawable/selector_button_primary"
-                    app:backgroundTint="@null"
                     android:elevation="0dp"
                     android:text="@string/btn_return"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    app:backgroundTint="@null" />
 
                 <ProgressBar
                     android:id="@+id/progressAction"
@@ -278,7 +334,6 @@
                     android:visibility="gone" />
             </FrameLayout>
 
-            <!-- Spec §15: Extension request button — shown when borrower owns the active loan -->
             <Button
                 android:id="@+id/btnRequestExtension"
                 android:layout_width="match_parent"
@@ -288,7 +343,7 @@
                 android:elevation="0dp"
                 android:text="@string/btn_request_extension"
                 android:textAllCaps="false"
-                android:textColor="@color/brand_dark_green"
+                android:textColor="@color/sd_dark_green"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:visibility="gone"
@@ -300,7 +355,7 @@
                 android:layout_marginTop="12dp"
                 android:gravity="center"
                 android:text="@string/action_stand_in_note"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/sd_text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
 

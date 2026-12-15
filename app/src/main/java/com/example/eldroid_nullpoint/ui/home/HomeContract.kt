@@ -11,7 +11,7 @@ interface HomeContract {
         fun showError()
         fun updateGreeting(text: String)
         fun showRfidWarning(visible: Boolean)
-        fun renderEquipmentList(equipment: List<Equipment>, hasMore: Boolean)
+        fun renderEquipmentList(equipment: List<Equipment>, hasMore: Boolean, availableCount: Int, totalCount: Int)
         fun renderMyItems(myItems: List<Equipment>)
         fun renderCurrentItem(item: Equipment?)
         fun renderActivity(transactions: List<Transaction>, hasMore: Boolean)

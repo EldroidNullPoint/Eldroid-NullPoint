@@ -1,14 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-    Borrower profile: identity summary, editable name and RFID card UID (written to
-    users/{uid}), the due-date reminder preference, and account actions
-    (Change password, Log out) that used to live in the dashboard header.
--->
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:clipToPadding="false"
     android:fillViewport="true"
     tools:context=".ProfileActivity">
 
@@ -16,38 +13,52 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="28dp"
-        android:paddingTop="24dp"
-        android:paddingBottom="32dp">
+        android:paddingHorizontal="22dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="36dp">
 
-        <ImageView
-            android:id="@+id/ivBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="-6dp"
-            android:layout_marginBottom="6dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@null"
-            android:padding="12dp"
-            android:src="@drawable/ic_back" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:fontFamily="sans-serif-medium"
-            android:text="@string/title_profile"
-            android:textColor="@color/text_primary"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <TextView
+        <!-- Header row -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="@string/subtitle_profile"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_back_mint"
+                android:contentDescription="@null"
+                android:padding="11dp"
+                android:src="@drawable/ic_back"
+                app:tint="@color/sd_dark_green" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/title_profile"
+                    android:textColor="@color/sd_dark_green"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/subtitle_profile"
+                    android:textColor="@color/sd_text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
 
         <ProgressBar
             android:id="@+id/progressBar"
@@ -64,11 +75,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- ============ Identity card ============ -->
+            <!-- Identity card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
+                android:layout_marginTop="20dp"
                 android:background="@drawable/bg_card_dark"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
@@ -76,12 +87,12 @@
 
                 <TextView
                     android:id="@+id/tvInitials"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
                     android:background="@drawable/bg_circle_light"
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center"
-                    android:textColor="@color/brand_dark_green"
+                    android:textColor="@color/sd_dark_green"
                     android:textSize="20sp"
                     android:textStyle="bold"
                     tools:text="BM" />
@@ -108,7 +119,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:alpha="0.85"
+                        android:alpha="0.88"
                         android:textColor="@color/white"
                         android:textSize="13sp"
                         tools:text="bryce@example.com" />
@@ -121,229 +132,122 @@
                         android:background="@drawable/bg_pill_available"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
-                        android:textColor="@color/brand_dark_green"
+                        android:textColor="@color/sd_dark_green"
                         android:textSize="11sp"
                         android:textStyle="bold"
                         tools:text="Email &amp; password" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- ============ Personal details ============ -->
+            <!-- Personal details -->
             <TextView
-                style="@style/DashboardSectionTitle"
-                android:layout_marginTop="26dp"
-                android:text="@string/section_personal_details" />
-
-            <EditText
-                android:id="@+id/etFirstName"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_edittext"
-                android:drawablePadding="12dp"
-                android:drawableStart="@drawable/ic_person"
-                android:gravity="center_vertical"
-                android:hint="@string/hint_first_name"
-                android:imeOptions="actionNext"
-                android:inputType="textPersonName|textCapWords"
-                android:maxLines="1"
-                android:paddingHorizontal="18dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/tvFirstNameError"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/error_red"
-                android:textSize="12sp"
-                android:visibility="gone"
-                tools:text="First name is required" />
-
-            <EditText
-                android:id="@+id/etLastName"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_edittext"
-                android:drawablePadding="12dp"
-                android:drawableStart="@drawable/ic_person"
-                android:gravity="center_vertical"
-                android:hint="@string/hint_last_name"
-                android:imeOptions="actionNext"
-                android:inputType="textPersonName|textCapWords"
-                android:maxLines="1"
-                android:paddingHorizontal="18dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/tvLastNameError"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/error_red"
-                android:textSize="12sp"
-                android:visibility="gone"
-                tools:text="Last name is required" />
-
-            <!-- ============ RFID card ============ -->
-            <TextView
-                style="@style/DashboardSectionTitle"
-                android:layout_marginTop="26dp"
-                android:text="@string/section_rfid_card" />
-
-            <TextView
-                android:id="@+id/tvRfidStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_pill_available"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="6dp"
-                android:textColor="@color/brand_dark_green"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                tools:text="RFID card registered" />
-
-            <EditText
-                android:id="@+id/etRfidCardUid"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_edittext"
-                android:drawablePadding="12dp"
-                android:drawableStart="@drawable/ic_box"
-                android:gravity="center_vertical"
-                android:hint="@string/hint_rfid_card_uid"
-                android:imeOptions="actionDone"
-                android:inputType="textCapCharacters|textNoSuggestions"
-                android:maxLines="1"
-                android:paddingHorizontal="18dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
-                android:textSize="15sp"
-                android:visibility="gone"
-                tools:ignore="MissingConstraints" />
-
-            <Button
-                android:id="@+id/btnReportProblem"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_button_outline"
-                android:paddingHorizontal="18dp"
-                android:text="@string/report_problem_button"
-                android:textAllCaps="false"
-                android:textColor="@color/brand_dark_green"
-                android:textSize="14sp" />
-
-            <Button
-                android:id="@+id/btnReportLost"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_button_outline"
-                android:paddingHorizontal="18dp"
-                android:text="@string/report_lost_button"
-                android:textAllCaps="false"
-                android:textColor="@color/error_red"
-                android:textSize="14sp"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/tvRfidError"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/error_red"
-                android:textSize="12sp"
-                android:visibility="gone"
-                tools:text="Invalid UID" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:layout_marginTop="6dp"
-                android:text="@string/rfid_card_helper"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp"
-                android:visibility="gone" />
-
-            <!-- ============ Preferences ============ -->
-            <TextView
-                style="@style/DashboardSectionTitle"
-                android:layout_marginTop="26dp"
-                android:text="@string/section_preferences" />
+                android:layout_marginTop="24dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/section_personal_details"
+                android:textColor="@color/sd_dark_green"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_card"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
+                android:baselineAligned="false"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
-                    <TextView
+                    <EditText
+                        android:id="@+id/etFirstName"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/pref_due_reminders"
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_field_soft"
+                        android:drawablePadding="10dp"
+                        android:drawableStart="@drawable/ic_person"
+                        android:drawableTint="@color/sd_dark_green"
+                        android:gravity="center_vertical"
+                        android:hint="@string/hint_first_name"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPersonName|textCapWords"
+                        android:maxLines="1"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="@color/sd_dark_green"
+                        android:textColorHint="@color/sd_text_secondary"
+                        android:textSize="14sp" />
 
                     <TextView
-                        android:id="@+id/tvRemindersHint"
-                        android:layout_width="match_parent"
+                        android:id="@+id/tvFirstNameError"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/pref_due_reminders_hint"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:layout_marginStart="6dp"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/sd_red_text"
+                        android:textSize="12sp"
+                        android:visibility="gone"
+                        tools:text="First name is required" />
                 </LinearLayout>
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/switchReminders"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    app:thumbTint="@color/switch_thumb"
-                    app:trackTint="@color/switch_track" />
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/etLastName"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_field_soft"
+                        android:drawablePadding="10dp"
+                        android:drawableStart="@drawable/ic_person"
+                        android:drawableTint="@color/sd_dark_green"
+                        android:gravity="center_vertical"
+                        android:hint="@string/hint_last_name"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPersonName|textCapWords"
+                        android:maxLines="1"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="@color/sd_dark_green"
+                        android:textColorHint="@color/sd_text_secondary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvLastNameError"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/sd_red_text"
+                        android:textSize="12sp"
+                        android:visibility="gone"
+                        tools:text="Last name is required" />
+                </LinearLayout>
             </LinearLayout>
 
-            <!-- ============ Save ============ -->
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp">
+                android:layout_marginTop="16dp">
 
                 <Button
                     android:id="@+id/btnSave"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="54dp"
                     android:background="@drawable/selector_button_primary"
                     app:backgroundTint="@null"
                     android:elevation="0dp"
                     android:text="@string/btn_save_profile"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <ProgressBar
@@ -355,113 +259,234 @@
                     android:visibility="gone" />
             </FrameLayout>
 
-            <!-- ============ Account ============ -->
+            <!-- RFID card panel -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/bg_panel_pale"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/section_rfid_card"
+                        android:textColor="@color/sd_dark_green"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvRfidStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_available"
+                        android:paddingHorizontal="11dp"
+                        android:paddingVertical="5dp"
+                        android:textColor="@color/sd_dark_green"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        tools:text="RFID Active" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnReportProblem"
+                        android:layout_width="0dp"
+                        android:layout_height="96dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_button_outline_soft"
+                        android:drawableTop="@drawable/ic_alert"
+                        android:drawableTint="@color/sd_dark_green"
+                        android:drawablePadding="8dp"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="@string/report_problem_button"
+                        android:textAllCaps="false"
+                        android:textColor="@color/sd_dark_green"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@null" />
+
+                    <Button
+                        android:id="@+id/btnReportLost"
+                        android:layout_width="0dp"
+                        android:layout_height="96dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_button_outline_soft"
+                        android:drawableTop="@drawable/ic_rfid"
+                        android:drawableTint="@color/sd_red_icon"
+                        android:drawablePadding="8dp"
+                        android:gravity="center"
+                        android:padding="10dp"
+                        android:text="@string/report_lost_button"
+                        android:textAllCaps="false"
+                        android:textColor="@color/sd_red_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        app:backgroundTint="@null"
+                        tools:visibility="visible" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvRfidError"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/sd_red_text"
+                    android:textSize="12sp"
+                    android:visibility="gone"
+                    tools:text="Invalid UID" />
+            </LinearLayout>
+
+            <!-- Account -->
             <TextView
-                style="@style/DashboardSectionTitle"
-                android:layout_marginTop="28dp"
-                android:text="@string/section_account" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/section_account"
+                android:textColor="@color/sd_dark_green"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <LinearLayout
-                android:id="@+id/rowChangePassword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
+                android:background="@drawable/bg_card_outline"
+                android:orientation="vertical">
 
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_shield_lock" />
-
-                <TextView
-                    android:layout_width="0dp"
+                <LinearLayout
+                    android:id="@+id/rowChangePassword"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:text="@string/title_change_password"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
 
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_arrow_forward" />
-            </LinearLayout>
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_shield_lock"
+                        app:tint="@color/sd_dark_green" />
 
-            <!-- View Terms & Conditions row -->
-            <LinearLayout
-                android:id="@+id/rowViewTerms"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:text="@string/title_change_password"
+                        android:textColor="@color/sd_dark_green"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_document" />
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_arrow_forward"
+                        app:tint="@color/sd_text_secondary" />
+                </LinearLayout>
 
-                <TextView
-                    android:layout_width="0dp"
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="52dp"
+                    android:background="@color/sd_divider" />
+
+                <LinearLayout
+                    android:id="@+id/rowViewTerms"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:text="@string/btn_view_terms"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
 
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_arrow_forward" />
-            </LinearLayout>
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_document"
+                        app:tint="@color/sd_dark_green" />
 
-            <LinearLayout
-                android:id="@+id/rowLogout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:text="@string/btn_view_terms"
+                        android:textColor="@color/sd_dark_green"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_logout" />
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_arrow_forward"
+                        app:tint="@color/sd_text_secondary" />
+                </LinearLayout>
 
-                <TextView
-                    android:layout_width="0dp"
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="52dp"
+                    android:background="@color/sd_divider" />
+
+                <LinearLayout
+                    android:id="@+id/rowLogout"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:text="@string/btn_logout"
-                    android:textColor="@color/error_red"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_logout"
+                        app:tint="@color/sd_red_icon" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:text="@string/btn_logout"
+                        android:textColor="@color/sd_red_text"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
 
         </LinearLayout>

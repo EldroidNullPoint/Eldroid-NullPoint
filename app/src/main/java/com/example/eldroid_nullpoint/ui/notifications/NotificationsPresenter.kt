@@ -43,6 +43,11 @@ class NotificationsPresenter(
         SmartDockRepository.markNotificationsRead(unreadIds)
     }
 
+    override fun onDeleteClicked(notification: AppNotification) {
+        if (notification.id.isBlank()) return
+        SmartDockRepository.deleteNotification(notification.id)
+    }
+
     private fun startListening() {
         if (listener != null) return
         view?.showLoading()

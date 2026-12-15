@@ -1,10 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.Eldroid_NullPoint" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/brand_dark_green</item>
-        <item name="colorPrimaryDark">@color/brand_dark_green</item>
+        <item name="colorPrimary">@color/sd_forest</item>
+        <item name="colorPrimaryDark">@color/sd_forest</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/brand_green</item>
+        <item name="colorSecondary">@color/sd_emerald</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_regular</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_regular</item>
         <item name="android:windowBackground">@color/white</item>
         <item name="android:statusBarColor">@color/white</item>
         <item name="android:windowLightStatusBar">true</item>
@@ -12,16 +13,10 @@
 
     <style name="Theme.Eldroid_NullPoint" parent="Base.Theme.Eldroid_NullPoint" />
 
-    <!--
-        Landing-page-only variant. The landing screen is the one screen that uses
-        the full-bleed brand dark green, so its system bars have to match it.
-        Applied to LandingActivity in the manifest only - every other screen keeps
-        the white base theme above.
-    -->
     <style name="Theme.Eldroid_NullPoint.Landing">
-        <item name="android:windowBackground">@color/brand_dark_green</item>
-        <item name="android:statusBarColor">@color/brand_dark_green</item>
-        <item name="android:navigationBarColor">@color/brand_dark_green</item>
+        <item name="android:windowBackground">@color/sd_forest</item>
+        <item name="android:statusBarColor">@color/sd_forest</item>
+        <item name="android:navigationBarColor">@color/sd_forest</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

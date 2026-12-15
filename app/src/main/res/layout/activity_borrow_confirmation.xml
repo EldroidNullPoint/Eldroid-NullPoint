@@ -1,281 +1,250 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Borrow confirmation — shown after a successful borrow (in-app or IoT-triggered).
-    Large hero image → green success banner → clean receipt card → single CTA button.
--->
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/field_background"
+    android:background="@color/white"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="32dp">
 
-        <!-- ── Hero image — full width, rounded bottom corners ───────── -->
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/ivPhoto"
-            android:layout_width="match_parent"
-            android:layout_height="220dp"
-            android:background="@color/brand_dark_green"
-            android:contentDescription="@null"
-            android:scaleType="centerCrop"
-            app:shapeAppearanceOverlay="@style/HeroImageShape"
-            tools:src="@drawable/equip_projector" />
-
-        <!-- ── Green success banner ───────────────────────────────────── -->
+        <!-- Hero card: dark forest green -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="-28dp"
-            android:background="@drawable/bg_card_success"
-            android:elevation="4dp"
-            android:gravity="center"
+            android:background="@drawable/bg_status_forest"
+            android:elevation="2dp"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingVertical="18dp"
-            android:paddingHorizontal="20dp">
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="24dp">
 
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_check_circle"
-                app:tint="@color/brand_dark_green" />
+            <FrameLayout
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:background="@drawable/bg_halo_white">
+
+                <FrameLayout
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_icon_white_circle">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_check_circle"
+                        app:tint="@color/sd_forest" />
+                </FrameLayout>
+            </FrameLayout>
 
             <TextView
                 android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="@font/plus_jakarta_sans_extrabold"
+                android:gravity="center"
+                android:text="@string/title_borrow_confirmation"
+                android:textColor="@color/white"
+                android:textSize="22sp" />
+
+            <TextView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/title_borrow_confirmation"
-                android:textColor="@color/brand_dark_green"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:gravity="center"
                 android:text="@string/subtitle_borrow_confirmation"
-                android:textColor="@color/brand_dark_green"
+                android:textColor="@color/sd_mint"
                 android:textSize="13sp" />
-
         </LinearLayout>
 
-        <!-- ── Receipt card ───────────────────────────────────────────── -->
-        <androidx.cardview.widget.CardView
+        <!-- Details card -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="24dp"
             android:layout_marginTop="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:cardBackgroundColor="@color/white">
+            android:background="@drawable/bg_card_outline"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingHorizontal="20dp"
-                android:paddingVertical="18dp">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <!-- Item name -->
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/ivPhoto"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_icon_mint_square"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    app:shapeAppearanceOverlay="@style/EquipmentThumbnailShape"
+                    tools:src="@drawable/equip_projector" />
+
                 <TextView
                     android:id="@+id/tvItemName"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/plus_jakarta_sans_extrabold"
+                    android:textColor="@color/sd_ink"
+                    android:textSize="17sp"
                     tools:text="Epson LCD Projector" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="14dp"
-                    android:background="@color/divider" />
-
-                <!-- Box location row -->
-                <LinearLayout
-                    style="@style/DetailRow">
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_box"
-                        app:tint="@color/text_secondary" />
-                    <TextView
-                        style="@style/DetailRowLabel"
-                        android:text="@string/label_box_location" />
-                    <TextView
-                        android:id="@+id/tvBox"
-                        style="@style/DetailRowValue"
-                        tools:text="Box 1" />
-                </LinearLayout>
-
-                <!-- Borrowed at row -->
-                <LinearLayout
-                    style="@style/DetailRow">
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_clock"
-                        app:tint="@color/text_secondary" />
-                    <TextView
-                        style="@style/DetailRowLabel"
-                        android:text="@string/label_borrowed_time" />
-                    <TextView
-                        android:id="@+id/tvBorrowedAt"
-                        style="@style/DetailRowValue"
-                        tools:text="Sep 15, 9:12 AM" />
-                </LinearLayout>
-
-                <!-- Due time row -->
-                <LinearLayout
-                    style="@style/DetailRow">
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_clock"
-                        app:tint="@color/brand_green" />
-                    <TextView
-                        style="@style/DetailRowLabel"
-                        android:text="@string/label_due_time" />
-                    <TextView
-                        android:id="@+id/tvDueAt"
-                        style="@style/DetailRowValue"
-                        android:textColor="@color/brand_green"
-                        tools:text="Sep 15, 12:12 PM" />
-                </LinearLayout>
-
-                <!-- Purpose row (hidden when blank) -->
-                <LinearLayout
-                    android:id="@+id/rowPurpose"
-                    style="@style/DetailRow"
-                    android:visibility="gone"
-                    tools:visibility="visible">
-                    <TextView
-                        style="@style/DetailRowLabel"
-                        android:text="@string/label_purpose" />
-                    <TextView
-                        android:id="@+id/tvPurpose"
-                        style="@style/DetailRowValue"
-                        android:fontStyle="italic"
-                        tools:text="Class presentation" />
-                </LinearLayout>
-
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
 
-        <!-- ── Reminder hint ──────────────────────────────────────────── -->
-        <LinearLayout
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="14dp"
+                android:background="@color/sd_hairline" />
+
+            <LinearLayout style="@style/DetailRow">
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_box"
+                    app:tint="@color/sd_muted" />
+                <TextView
+                    style="@style/DetailRowLabel"
+                    android:text="@string/label_box_location" />
+                <TextView
+                    android:id="@+id/tvBox"
+                    style="@style/DetailRowValue"
+                    tools:text="Box 1" />
+            </LinearLayout>
+
+            <View style="@style/SdDivider" />
+
+            <LinearLayout style="@style/DetailRow">
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_clock"
+                    app:tint="@color/sd_muted" />
+                <TextView
+                    style="@style/DetailRowLabel"
+                    android:text="@string/label_borrowed_time" />
+                <TextView
+                    android:id="@+id/tvBorrowedAt"
+                    style="@style/DetailRowValue"
+                    tools:text="Sep 15, 9:12 AM" />
+            </LinearLayout>
+
+            <View style="@style/SdDivider" />
+
+            <LinearLayout style="@style/DetailRow">
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_clock"
+                    app:tint="@color/sd_muted" />
+                <TextView
+                    style="@style/DetailRowLabel"
+                    android:text="@string/label_due_time" />
+                <TextView
+                    android:id="@+id/tvDueAt"
+                    style="@style/DetailRowValue"
+                    android:textColor="@color/sd_emerald"
+                    tools:text="Sep 15, 12:12 PM" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowPurpose"
+                style="@style/DetailRow"
+                android:visibility="gone"
+                tools:visibility="visible">
+                <TextView
+                    style="@style/DetailRowLabel"
+                    android:text="@string/label_purpose" />
+                <TextView
+                    android:id="@+id/tvPurpose"
+                    style="@style/DetailRowValue"
+                    android:fontStyle="italic"
+                    tools:text="Class presentation" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Mint info note -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="24dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_card_muted"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_note_mint"
+            android:drawablePadding="10dp"
+            android:drawableStart="@drawable/ic_clock"
+            android:drawableTint="@color/sd_emerald"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="14dp">
+            android:lineSpacingExtra="2dp"
+            android:padding="14dp"
+            android:text="@string/borrow_confirmation_reminder"
+            android:textColor="@color/sd_ink"
+            android:textSize="12sp" />
 
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_clock"
-                app:tint="@color/text_secondary" />
+        <!-- Purpose field -->
+        <EditText
+            android:id="@+id/etBorrowPurpose"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_field"
+            android:drawablePadding="10dp"
+            android:drawableStart="@drawable/ic_document"
+            android:drawableTint="@color/sd_muted"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:hint="@string/borrow_confirm_purpose_hint"
+            android:inputType="textCapSentences"
+            android:maxLength="200"
+            android:maxLines="2"
+            android:minHeight="56dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
+            android:textColor="@color/sd_ink"
+            android:textColorHint="@color/sd_muted"
+            android:textSize="14sp" />
 
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:text="@string/borrow_confirmation_reminder"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp"
-                android:lineSpacingExtra="2dp" />
-        </LinearLayout>
-
-        <!-- ── Action buttons ─────────────────────────────────────────── -->
-        <LinearLayout
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="24dp"
-            android:paddingTop="20dp"
-            android:paddingBottom="32dp">
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
+            android:gravity="center"
+            android:text="@string/borrow_confirm_hint"
+            android:textColor="@color/sd_muted"
+            android:textSize="12sp" />
 
-            <EditText
-                android:id="@+id/etBorrowPurpose"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:background="@drawable/bg_edittext"
-                android:hint="@string/borrow_confirm_purpose_hint"
-                android:inputType="textCapSentences"
-                android:maxLength="200"
-                android:maxLines="2"
-                android:minHeight="48dp"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="10dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
-                android:textSize="14sp" />
+        <Button
+            android:id="@+id/btnConfirmBorrow"
+            style="@style/SdPrimaryButton"
+            android:layout_marginTop="16dp"
+            android:text="@string/btn_confirm_borrow" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:gravity="center"
-                android:text="@string/borrow_confirm_hint"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
-
-            <Button
-                android:id="@+id/btnConfirmBorrow"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@drawable/selector_button_primary"
-                app:backgroundTint="@null"
-                android:elevation="0dp"
-                android:text="@string/btn_confirm_borrow"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnExtendTime"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="10dp"
-                android:elevation="0dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="@string/btn_extend_time"
-                android:textAllCaps="false"
-                android:textColor="@color/brand_dark_green"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:backgroundTint="@color/white"
-                app:cornerRadius="28dp"
-                app:rippleColor="@color/brand_green_light"
-                app:strokeColor="@color/brand_green"
-                app:strokeWidth="2dp" />
-
-        </LinearLayout>
-
+        <Button
+            android:id="@+id/btnExtendTime"
+            style="@style/SdSecondaryButton"
+            android:layout_marginTop="10dp"
+            android:text="@string/btn_extend_time" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

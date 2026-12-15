@@ -7,7 +7,7 @@
     <style name="DashboardSectionTitle">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_extrabold</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
@@ -111,4 +111,73 @@
         <item name="android:textSize">14sp</item>
     </style>
 
+
+    <!-- SmartDock redesign typography helpers -->
+    <style name="SdScreenTitle">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_extrabold</item>
+        <item name="android:textColor">@color/sd_ink</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+    <style name="SdScreenSubtitle">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_medium</item>
+        <item name="android:textColor">@color/sd_muted</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="SdSectionHeading">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_extrabold</item>
+        <item name="android:textColor">@color/sd_ink</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="SdLabel">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:textColor">@color/sd_ink</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="SdBody">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_regular</item>
+        <item name="android:textColor">@color/sd_body</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingMultiplier">1.35</item>
+    </style>
+    <style name="SdNote">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="SdStatLabel">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:textColor">@color/sd_muted</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+    <style name="SdStatValue">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_extrabold</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="SdPrimaryButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/selector_button_primary</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:elevation">3dp</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="SdSecondaryButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/bg_button_outline</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/sd_ink</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="SdDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/sd_hairline</item>
+    </style>
 </resources>

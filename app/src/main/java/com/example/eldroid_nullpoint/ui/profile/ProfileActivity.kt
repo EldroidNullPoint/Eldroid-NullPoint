@@ -57,7 +57,7 @@ class ProfileActivity : AppCompatActivity(), ProfileContract.View {
                 firstName = binding.etFirstName.text.toString().trim(),
                 lastName = binding.etLastName.text.toString().trim(),
                 rfidCardUid = "",
-                notificationsEnabled = binding.switchReminders.isChecked
+                notificationsEnabled = NotificationPrefs.isEnabled(this)
             )
         }
 
@@ -73,11 +73,6 @@ class ProfileActivity : AppCompatActivity(), ProfileContract.View {
         binding.btnReportLost.setOnClickListener { confirmReportLost(user.uid) }
         binding.btnReportProblem.setOnClickListener {
             startActivity(ReportIncidentActivity.intent(this))
-        }
-
-        binding.switchReminders.isChecked = NotificationPrefs.isEnabled(this)
-        binding.switchReminders.setOnCheckedChangeListener { _, checked ->
-            if (checked) requestNotificationPermissionIfNeeded()
         }
 
         // Set email from FirebaseAuth immediately so the screen is never blank
@@ -197,7 +192,6 @@ class ProfileActivity : AppCompatActivity(), ProfileContract.View {
         binding.etFirstName.setText(user.firstName)
         binding.etLastName.setText(user.lastName)
         if (user.email.isNotBlank()) binding.tvEmail.text = user.email
-        binding.switchReminders.isChecked = user.notificationsEnabled
     }
 
     override fun renderName(firstName: String, lastName: String) {

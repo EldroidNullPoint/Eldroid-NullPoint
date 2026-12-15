@@ -12,7 +12,8 @@ import com.example.eldroid_nullpoint.util.TimeFormat
 
 /** Renders the borrower's inbox, newest first; unread rows are emphasised. */
 class NotificationAdapter(
-    private val onItemClick: (AppNotification) -> Unit = {}
+    private val onItemClick: (AppNotification) -> Unit = {},
+    private val onDeleteClick: (AppNotification) -> Unit = {}
 ) : RecyclerView.Adapter<NotificationAdapter.NotificationViewHolder>() {
 
     private val items = mutableListOf<AppNotification>()
@@ -44,6 +45,7 @@ class NotificationAdapter(
             val context = binding.root.context
 
             binding.root.setOnClickListener { onItemClick(notification) }
+            binding.btnDeleteNotification.setOnClickListener { onDeleteClick(notification) }
 
             binding.tvNotificationTitle.text = notification.title
             binding.tvNotificationBody.text = notification.body
@@ -63,14 +65,14 @@ class NotificationAdapter(
             // via the clock, confirmations use the box icon.
             val (icon, background, tint) = when (notification.type) {
                 AppNotification.TYPE_OVERDUE ->
-                    Triple(R.drawable.ic_alert, R.drawable.bg_circle_overdue, R.color.error_red)
+                    Triple(R.drawable.ic_alert, R.drawable.bg_tile_alert, R.color.sd_red_icon)
                 AppNotification.TYPE_DUE_SOON ->
-                    Triple(R.drawable.ic_clock, R.drawable.bg_circle_light, R.color.warning_amber)
+                    Triple(R.drawable.ic_clock, R.drawable.bg_tile_alert, R.color.sd_red_icon)
                 AppNotification.TYPE_WARNING,
                 AppNotification.TYPE_MAINTENANCE ->
-                    Triple(R.drawable.ic_alert, R.drawable.bg_circle_overdue, R.color.error_red)
+                    Triple(R.drawable.ic_alert, R.drawable.bg_tile_alert, R.color.sd_red_icon)
                 else ->
-                    Triple(R.drawable.ic_box, R.drawable.bg_circle_light, R.color.brand_dark_green)
+                    Triple(R.drawable.ic_bell, R.drawable.bg_tile_light, R.color.sd_dark_green)
             }
             binding.ivNotificationIcon.setImageResource(icon)
             binding.ivNotificationIcon.setBackgroundResource(background)

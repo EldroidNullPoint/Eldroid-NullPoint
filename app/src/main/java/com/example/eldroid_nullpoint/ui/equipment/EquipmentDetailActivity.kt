@@ -164,6 +164,8 @@ class EquipmentDetailActivity : AppCompatActivity(), EquipmentDetailContract.Vie
             binding.ivPhoto, equipment.name, equipment.category,
             equipment.imageData, fallbackPaddingDp = 60
         )
+        // Item Details image frame: show the whole photo centred inside the frame.
+        binding.ivPhoto.scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
 
         // ── Status pill ────────────────────────────────────────────
         // Spec §5.1, §16.6: admin-set unavailable states (maintenance, damaged,

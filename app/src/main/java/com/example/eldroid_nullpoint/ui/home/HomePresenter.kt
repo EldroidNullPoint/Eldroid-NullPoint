@@ -158,7 +158,19 @@ class HomePresenter(
 
     private fun renderEquipment(equipment: List<Equipment>) {
         val preview = equipment.take(EQUIPMENT_PREVIEW_LIMIT)
-        view?.renderEquipmentList(preview, hasMore = equipment.size > EQUIPMENT_PREVIEW_LIMIT)
+        // "Actually available": status available, physically present and not under
+        // maintenance/fault. Counted over the WHOLE collection (not the 4-item
+        // preview) and WITHOUT the 15-minute lastUpdatedAt stale check, which is
+        // event-driven now and wrongly dropped the count to 0 on quiet boxes.
+        val availableCount = equipment.count { e ->
+            e.status == Equipment.STATUS_AVAILABLE && !e.isUnderMaintenance && e.occupied != false
+        }
+        view?.renderEquipmentList(
+            preview,
+            hasMore = equipment.size > EQUIPMENT_PREVIEW_LIMIT,
+            availableCount = availableCount,
+            totalCount = equipment.size
+        )
 
         val myItems = equipment
             .filter { it.isBorrowedBy(currentUid) }

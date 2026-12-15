@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.eldroid_nullpoint.R
 import com.example.eldroid_nullpoint.databinding.ActivityHomeBinding
@@ -144,17 +145,20 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
             startActivity(EquipmentDetailActivity.intent(this, equipment.id))
         }
 
-        equipmentAdapter = EquipmentAdapter(currentUid, openDetail)
+        equipmentAdapter = EquipmentAdapter(currentUid, openDetail, R.layout.item_equipment_grid)
         myItemsAdapter = EquipmentAdapter(currentUid, openDetail)
-        activityAdapter = TransactionAdapter { transaction ->
-            if (transaction.equipmentId.isNotBlank()) {
-                // Transactions come from the user's own history — treat as isMine=true
-                // so they can always review their own past loans.
-                startActivity(EquipmentDetailActivity.intent(this, transaction.equipmentId))
-            }
-        }
+        activityAdapter = TransactionAdapter(
+            onItemClick = { transaction ->
+                if (transaction.equipmentId.isNotBlank()) {
+                    // Transactions come from the user's own history - treat as isMine=true
+                    // so they can always review their own past loans.
+                    startActivity(EquipmentDetailActivity.intent(this, transaction.equipmentId))
+                }
+            },
+            groupConsecutive = false
+        )
 
-        binding.rvEquipment.layoutManager = LinearLayoutManager(this)
+        binding.rvEquipment.layoutManager = GridLayoutManager(this, 2)
         binding.rvEquipment.adapter = equipmentAdapter
         binding.rvEquipment.isNestedScrollingEnabled = false
 
@@ -283,21 +287,26 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
         binding.rfidWarning.visibility = if (visible) View.VISIBLE else View.GONE
     }
 
-    override fun renderEquipmentList(equipment: List<Equipment>, hasMore: Boolean) {
+    override fun renderEquipmentList(
+        equipment: List<Equipment>,
+        hasMore: Boolean,
+        availableCount: Int,
+        totalCount: Int
+    ) {
         equipmentAdapter.submit(equipment)
         binding.rvEquipment.visibility = if (equipment.isEmpty()) View.GONE else View.VISIBLE
         binding.emptyEquipmentCard.visibility = if (equipment.isEmpty()) View.VISIBLE else View.GONE
         // "See All" only shown when there are more than 4 items
         binding.btnSeeAllEquipment.visibility = if (hasMore) View.VISIBLE else View.GONE
 
-        if (equipment.isEmpty()) {
+        if (totalCount == 0) {
             binding.tvAvailableCount.visibility = View.GONE
         } else {
             binding.tvAvailableCount.visibility = View.VISIBLE
             binding.tvAvailableCount.text = getString(
                 R.string.available_count,
-                equipment.count { it.isBorrowable() },
-                equipment.size
+                availableCount,
+                totalCount
             )
         }
     }

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="5dp"
+    android:background="@drawable/bg_card_outline"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="88dp"
+        android:background="@drawable/bg_image_well">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivEquipmentPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter"
+            app:shapeAppearanceOverlay="@style/EquipmentThumbnailShape"
+            tools:src="@drawable/equip_projector" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvEquipmentName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:maxLines="1"
+        android:textColor="@color/sd_dark_green"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        tools:text="Epson LCD Projector" />
+
+    <TextView
+        android:id="@+id/tvEquipmentMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/sd_text_secondary"
+        android:textSize="12sp"
+        tools:text="Box 1 · Audio Visual" />
+
+    <TextView
+        android:id="@+id/tvEquipmentStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_pill_available"
+        android:paddingHorizontal="11dp"
+        android:paddingVertical="5dp"
+        android:textColor="@color/sd_dark_green"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        tools:text="Available" />
+
+    <TextView
+        android:id="@+id/tvEquipmentDue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:drawablePadding="6dp"
+        android:drawableStart="@drawable/ic_clock"
+        android:gravity="center_vertical"
+        android:textColor="@color/sd_text_secondary"
+        android:textSize="11sp"
+        android:visibility="gone"
+        tools:text="Sep 10, 3:12 PM · Due in 3h 20m" />
+
+</LinearLayout>
