@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import com.example.eldroid_nullpoint.ui.equipment.BorrowConfirmationActivity
 import com.example.eldroid_nullpoint.ui.equipment.ReturnConfirmationActivity
 import com.example.eldroid_nullpoint.ui.warning.SystemGateActivity
@@ -31,8 +32,10 @@ import java.lang.ref.WeakReference
 object SystemGateManager {
 
     // Tower heartbeat is adaptive: 10 s while a transaction is active, 60 s idle.
-    private const val TOWER_OFFLINE_ACTIVE_MS = 25_000L
-    private const val TOWER_OFFLINE_IDLE_MS = 135_000L
+    // Timeouts are measured with elapsedRealtime since the last snapshot, NOT
+    // the phone wall clock (clock skew must never cause a false offline gate).
+    private const val TOWER_OFFLINE_ACTIVE_MS = 35_000L
+    private const val TOWER_OFFLINE_IDLE_MS = 180_000L
 
     private var appContext: Context? = null
     private var currentActivity = WeakReference<Activity>(null)
@@ -47,8 +50,11 @@ object SystemGateManager {
     @Volatile private var phoneOnline = true
     @Volatile private var towerOnline = true
     @Volatile private var towerDocKnown = false
+    @Volatile private var towerDocExists = false
     @Volatile private var lastTowerSeenAt = 0L
     @Volatile private var towerStatus = "UNKNOWN"
+    @Volatile private var hasSnapshot = false
+    @Volatile private var lastSnapshotElapsed = 0L
     @Volatile private var hasActiveLoan = false
 
     private val recheck = object : Runnable {
@@ -76,11 +82,14 @@ object SystemGateManager {
             .addSnapshotListener { snapshot, _ ->
                 if (snapshot == null) return@addSnapshotListener
                 towerDocKnown = true
+                hasSnapshot = true
+                lastSnapshotElapsed = SystemClock.elapsedRealtime()
                 val data = snapshot.data
                 if (!snapshot.exists() || data == null) {
-                    towerOnline = false
+                    towerDocExists = false
                     lastTowerSeenAt = 0L
                 } else {
+                    towerDocExists = true
                     lastTowerSeenAt = (data["lastSeenAt"] as? Number)?.toLong() ?: 0L
                     towerStatus = data["status"] as? String ?: "UNKNOWN"
                 }
@@ -140,14 +149,15 @@ object SystemGateManager {
     private fun evaluate() {
         if (!started) return
         val ctx = appContext ?: return
-        val now = System.currentTimeMillis()
         val tx = inTransaction()
         val returning = ViolationManager.isSessionActive() && ViolationManager.isReturnTransaction()
         val borrowCtx = tx && !returning
-        if (towerDocKnown) {
+        if (towerDocKnown && hasSnapshot) {
+            // Offline = no fresh heartbeat snapshot for the timeout window,
+            // measured on elapsedRealtime (immune to phone/emulator clock skew).
             val offlineAfter = if (tx) TOWER_OFFLINE_ACTIVE_MS else TOWER_OFFLINE_IDLE_MS
-            towerOnline = towerStatus == "ONLINE" &&
-                lastTowerSeenAt > 0L && now - lastTowerSeenAt <= offlineAfter
+            val sinceSnapshot = SystemClock.elapsedRealtime() - lastSnapshotElapsed
+            towerOnline = towerDocExists && towerStatus == "ONLINE" && sinceSnapshot <= offlineAfter
         } else {
             towerOnline = true
         }
