@@ -56,6 +56,8 @@ object SystemGateManager {
     @Volatile private var hasSnapshot = false
     @Volatile private var lastSnapshotElapsed = 0L
     @Volatile private var hasActiveLoan = false
+    @Volatile private var gateMode: String? = null
+    @Volatile private var gateCause: String? = null
 
     private val recheck = object : Runnable {
         override fun run() {
@@ -135,7 +137,11 @@ object SystemGateManager {
     }
 
     fun onGateDestroyed(activity: SystemGateActivity) {
-        if (gateActivity.get() === activity) gateActivity = WeakReference(null)
+        if (gateActivity.get() === activity) {
+            gateActivity = WeakReference(null)
+            gateMode = null
+            gateCause = null
+        }
     }
 
     private fun inTransaction(): Boolean {
@@ -179,14 +185,33 @@ object SystemGateManager {
         }
 
         if (mode == null) {
+            gateMode = null
+            gateCause = null
             closeGate()
             return
         }
-        if (gateActivity.get()?.isFinishing == false) return
+
+        // Distinguish why the system is unavailable: the borrower's own phone
+        // lost internet vs the SmartDock tower lost power/internet.
+        val cause = if (!phoneOnline) SystemGateActivity.CAUSE_PHONE else SystemGateActivity.CAUSE_TOWER
+
+        val existingGate = gateActivity.get()
+        if (existingGate != null && !existingGate.isFinishing) {
+            // If the reason changed (e.g. phone reconnected but tower still
+            // offline), update the displayed page in place.
+            if (gateMode != mode || gateCause != cause) {
+                gateMode = mode
+                gateCause = cause
+                existingGate.startActivity(SystemGateActivity.intent(ctx, mode, cause))
+            }
+            return
+        }
 
         val activity = currentActivity.get()
         if (activity is SystemGateActivity || activity == null || activity.isFinishing) return
-        activity.startActivity(SystemGateActivity.intent(ctx, mode))
+        gateMode = mode
+        gateCause = cause
+        activity.startActivity(SystemGateActivity.intent(ctx, mode, cause))
         // The actual gate instance attaches on resume.
     }
 
@@ -194,5 +219,7 @@ object SystemGateManager {
         val gate = gateActivity.get() ?: return
         if (!gate.isFinishing) gate.finish()
         gateActivity = WeakReference(null)
+        gateMode = null
+        gateCause = null
     }
 }
