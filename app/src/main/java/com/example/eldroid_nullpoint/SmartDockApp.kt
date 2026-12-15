@@ -14,7 +14,7 @@ class SmartDockApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        MaintenanceManager.start()
+        MaintenanceManager.start(this)
         RfidSessionManager.start(this)
         UserWarningManager.start(this)
         ViolationManager.start(this)

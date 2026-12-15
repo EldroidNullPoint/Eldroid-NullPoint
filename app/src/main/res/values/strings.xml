@@ -324,6 +324,7 @@
     <string name="notification_type_return">Returned</string>
     <string name="notification_type_due_soon">Due soon</string>
     <string name="notification_type_overdue">Overdue</string>
+    <string name="notification_type_maintenance">Maintenance</string>
 
     <!-- Profile -->
     <string name="title_profile">Profile</string>

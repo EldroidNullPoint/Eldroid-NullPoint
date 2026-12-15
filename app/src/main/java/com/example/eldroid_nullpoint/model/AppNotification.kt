@@ -42,6 +42,7 @@ data class AppNotification(
         const val TYPE_DUE_SOON = "due_soon"
         const val TYPE_OVERDUE = "overdue"
         const val TYPE_WARNING = "warning"
+        const val TYPE_MAINTENANCE = "maintenance"
 
         /**
          * Deterministic document id: one notification of each type per loan.

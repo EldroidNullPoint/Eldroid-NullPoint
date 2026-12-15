@@ -85,7 +85,7 @@ service cloud.firestore {
           'incident_review', 'equipment_created', 'equipment_updated',
           'equipment_deleted', 'notification_settings_updated',
           'surveillance_viewed', 'surveillance_downloaded', 'transaction_photo_viewed',
-          'maintenance_toggled', 'report_review'
+          'maintenance_toggled', 'maintenance_scheduled', 'maintenance_schedule_cancelled', 'report_review'
         ]
         && request.resource.data.targetType is string
         && request.resource.data.targetId is string
@@ -559,7 +559,7 @@ service cloud.firestore {
         && request.resource.data.uid is string
         && request.resource.data.read == false
         && request.resource.data.type in [
-          'borrow', 'return', 'due_soon', 'overdue', 'warning'
+          'borrow', 'return', 'due_soon', 'overdue', 'warning', 'maintenance'
         ]
         && request.resource.data.createdAt is number;
 

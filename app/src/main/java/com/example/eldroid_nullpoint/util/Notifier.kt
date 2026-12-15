@@ -44,6 +44,37 @@ object Notifier {
         return NotificationManagerCompat.from(context).areNotificationsEnabled()
     }
 
+    /** Posts the advance announcement for a scheduled maintenance window. */
+    fun showMaintenanceAnnouncement(context: Context, title: String, body: String) {
+        if (!canPost(context)) return
+        ensureChannel(context)
+        val pendingIntent = context.packageManager
+            .getLaunchIntentForPackage(context.packageName)
+            ?.let {
+                PendingIntent.getActivity(
+                    context,
+                    "maintenance".hashCode(),
+                    it,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+            }
+        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_alert)
+            .setColor(ContextCompat.getColor(context, R.color.brand_green))
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+        if (pendingIntent != null) builder.setContentIntent(pendingIntent)
+        try {
+            NotificationManagerCompat.from(context)
+                .notify("smartdock_maintenance_announcement".hashCode(), builder.build())
+        } catch (_: SecurityException) {
+            // Permission revoked between the check and the post - nothing to do.
+        }
+    }
+
     fun show(context: Context, notification: AppNotification) {
         if (!canPost(context)) return
         ensureChannel(context)

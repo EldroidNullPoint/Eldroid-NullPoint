@@ -53,6 +53,7 @@ class NotificationAdapter(
                 AppNotification.TYPE_RETURN -> R.string.notification_type_return
                 AppNotification.TYPE_DUE_SOON -> R.string.notification_type_due_soon
                 AppNotification.TYPE_WARNING -> R.string.notification_type_warning
+                AppNotification.TYPE_MAINTENANCE -> R.string.notification_type_maintenance
                 else -> R.string.notification_type_overdue
             }
             binding.tvNotificationMeta.text =
@@ -65,7 +66,8 @@ class NotificationAdapter(
                     Triple(R.drawable.ic_alert, R.drawable.bg_circle_overdue, R.color.error_red)
                 AppNotification.TYPE_DUE_SOON ->
                     Triple(R.drawable.ic_clock, R.drawable.bg_circle_light, R.color.warning_amber)
-                AppNotification.TYPE_WARNING ->
+                AppNotification.TYPE_WARNING,
+                AppNotification.TYPE_MAINTENANCE ->
                     Triple(R.drawable.ic_alert, R.drawable.bg_circle_overdue, R.color.error_red)
                 else ->
                     Triple(R.drawable.ic_box, R.drawable.bg_circle_light, R.color.brand_dark_green)
