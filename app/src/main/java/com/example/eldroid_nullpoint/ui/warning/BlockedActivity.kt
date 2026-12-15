@@ -175,6 +175,18 @@ class BlockedActivity : AppCompatActivity() {
         binding.tvBlockedTitle.setText(title)
         binding.tvBlockedMessage.setText(message)
         binding.tvBlockedToUnblock.setText(unblock)
+        // The generic sentence was removed; still show a tower note or the admin's custom block reason.
+        when {
+            showTowerNote -> {
+                binding.tvBlockedNote.setText(R.string.blocked_do_not_use_tower)
+                binding.tvBlockedNote.visibility = android.view.View.VISIBLE
+            }
+            statusReason.isNotBlank() && statusReason.length <= 220 -> {
+                binding.tvBlockedNote.text = statusReason
+                binding.tvBlockedNote.visibility = android.view.View.VISIBLE
+            }
+            else -> binding.tvBlockedNote.visibility = android.view.View.GONE
+        }
         if (boxes.isNotBlank()) {
             val formatted = boxes.split(",")
                 .mapNotNull { it.trim().toIntOrNull() }

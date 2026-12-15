@@ -128,6 +128,8 @@ class WrongBoxWarningActivity : AppCompatActivity() {
                 getString(R.string.wrong_box_countdown_helper, expectedBox)
             }
             watchExpectedBox(expectedBox)
+        } else {
+            binding.tvWarningSubtitle.setText(R.string.blocked_generic_body)
         }
     }
 

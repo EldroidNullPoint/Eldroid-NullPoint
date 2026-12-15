@@ -211,7 +211,7 @@
     <string name="section_activity">Recent Activity</string>
     <string name="empty_current_status">You currently have no borrowed items.</string>
     <string name="empty_current_status_hint">Open an available item below, or tap your registered RFID card at the SmartDock tower.</string>
-    <string name="empty_equipment">No items has been registered on the SmartDock tower yet. Add the sample boxes to try the app.</string>
+    <string name="empty_equipment">No items have been registered on the SmartDock tower yet. Add the sample boxes to try the app.</string>
     <string name="empty_activity">No activity yet. Your borrow and return history will appear here.</string>
     <string name="error_load_dashboard">We couldn\'t load your SmartDock data. Check your connection and try again.</string>
     <string name="btn_retry">Try Again</string>

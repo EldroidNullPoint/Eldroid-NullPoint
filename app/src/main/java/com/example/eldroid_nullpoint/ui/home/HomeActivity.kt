@@ -297,7 +297,7 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
         binding.rvEquipment.visibility = if (equipment.isEmpty()) View.GONE else View.VISIBLE
         binding.emptyEquipmentCard.visibility = if (equipment.isEmpty()) View.VISIBLE else View.GONE
         // "See All" only shown when there are more than 4 items
-        binding.btnSeeAllEquipment.visibility = View.VISIBLE
+        binding.btnSeeAllEquipment.visibility = if (totalCount > 0) View.VISIBLE else View.GONE
 
         if (totalCount == 0) {
             binding.tvAvailableCount.visibility = View.GONE
@@ -346,7 +346,7 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
             )
         }
 
-        binding.tvCurrentName.text = item.name.ifBlank { "Unnamed equipment" }
+        binding.tvCurrentName.text = item.name.ifBlank { "Unnamed item" }
         EquipmentImages.bindInto(
             binding.ivCurrentPhoto, item.name, item.category, item.imageData,
             fallbackPaddingDp = 15
