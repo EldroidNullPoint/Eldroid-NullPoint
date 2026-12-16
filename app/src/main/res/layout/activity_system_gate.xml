@@ -1,52 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Full-screen notice when SmartDock can't be used (tower or phone offline).
+     Title and message are set per cause in SystemGateActivity. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:paddingHorizontal="28dp">
+    android:fillViewport="true">
 
-    <FrameLayout
-        android:layout_width="92dp"
-        android:layout_height="92dp"
-        android:background="@drawable/bg_circle_overdue">
-
-        <ImageView
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_gravity="center"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_alert"
-            android:tint="@color/error_red" />
-    </FrameLayout>
-
-    <TextView
-        android:id="@+id/tvGateTitle"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="22dp"
-        android:gravity="center"
-        android:textColor="@color/error_red"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="28dp">
 
-    <TextView
-        android:id="@+id/tvGateMessage"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:gravity="center"
-        android:lineSpacingExtra="3dp"
-        android:textColor="@color/text_primary"
-        android:textSize="16sp" />
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:gravity="center"
-        android:text="@string/surveillance_notice"
-        android:textColor="@color/text_secondary"
-        android:textSize="11sp" />
-</LinearLayout>
+        <FrameLayout
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:background="@drawable/bg_circle_error_soft">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_alert"
+                android:tint="@color/error_red" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvGateTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:gravity="center"
+            android:letterSpacing="0.02"
+            android:textColor="@color/error_red"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            tools:text="SMARTDOCK UNAVAILABLE" />
+
+        <!-- The explanation sits in a card, left-aligned, so the long text reads like a paragraph. -->
+        <TextView
+            android:id="@+id/tvGateMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_card_muted"
+            android:lineSpacingExtra="4dp"
+            android:padding="18dp"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            tools:text="SmartDock is unavailable because the tower lost its internet connection or was powered off. This is not a problem with your phone's connection. The whole system cannot be used right now. Do not take or return items in the SmartDock during this time - go to the administrator's office for assistance." />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Surveillance notice anchored at the bottom, small and secondary. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="top"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginTop="1dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_shield_lock"
+                android:tint="@color/text_secondary" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/surveillance_notice"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
